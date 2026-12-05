@@ -263,18 +263,17 @@
     .popup-btn:hover { background: #1557b0; }
 
     .drive-pill {
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.92);
       color: #0f172a;
       border: 1.5px solid #475569;
       border-radius: 999px;
-      padding: 2px 8px;
-      font-size: 11px;
+      padding: 1px 6px;
+      font-size: 10.5px;
       font-weight: 700;
       white-space: nowrap;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.18);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.16);
       display: inline-flex;
       align-items: center;
-      gap: 3px;
       cursor: pointer;
     }
     .drive-pill:hover {
@@ -674,7 +673,7 @@
       {
         from: 6,
         to: 10,
-        label: "6↔10 約15-20分",
+        label: "15-20分",
         time: "約 15–20 分鐘",
         distance: "約 7.2 公里",
         detail: "從河口湖南岸南下接國道 139 號往西至鳴澤道之驛。",
@@ -683,7 +682,7 @@
       {
         from: 6,
         to: 7,
-        label: "6↔7 約15-20分",
+        label: "15-20分",
         time: "約 15–20 分鐘",
         distance: "約 10 公里",
         detail: "經縣道 21 號沿湖往西前往西湖療癒之里根場。",
@@ -692,7 +691,7 @@
       {
         from: 7,
         to: 9,
-        label: "7↔9 約5-6分",
+        label: "5-6分",
         time: "約 5–6 分鐘",
         distance: "約 4.4 公里",
         detail: "從西湖根場往南穿過青木原樹海即達富岳風穴。",
@@ -701,7 +700,7 @@
       {
         from: 9,
         to: 13,
-        label: "9↔13 約17-20分",
+        label: "17-20分",
         time: "約 17–20 分鐘",
         distance: "約 15.6 公里",
         detail: "沿國道 139 號一路往西南直達朝霧高原道之驛。",
@@ -710,7 +709,7 @@
       {
         from: 13,
         to: 14,
-        label: "13↔14 約10分",
+        label: "10分",
         time: "約 10 分鐘",
         distance: "約 6.5 公里",
         detail: "沿國道 139 號繼續往南即可抵達馬飼野牧場（旁 3–5 分即為 15 富士牛奶樂園）。",
@@ -719,7 +718,7 @@
       {
         from: 3,
         to: 11,
-        label: "3↔11 約6-8分",
+        label: "6-8分",
         time: "約 6–8 分鐘",
         distance: "約 4.5 公里",
         detail: "從河口湖站往東前往新倉山淺間公園停車場。",
@@ -728,7 +727,7 @@
       {
         from: 11,
         to: 12,
-        label: "11↔12 約8-10分",
+        label: "8-10分",
         time: "約 8–10 分鐘",
         distance: "約 3.5 公里",
         detail: "富士吉田市內往南順遊北口本宮冨士淺間神社。",
@@ -737,7 +736,7 @@
       {
         from: 3,
         to: 16,
-        label: "3↔16 約45-60分(高速)",
+        label: "45-60分",
         time: "高速約 45–60 分鐘（一般道約 1.5 小時）",
         distance: "約 60 公里",
         detail: "從河口湖 IC 走中央自動車道至韮崎／須玉 IC 下交流道前往海蒂村。",
@@ -779,9 +778,9 @@
       const labelMarker = L.marker([midLat, midLng], {
         icon: L.divIcon({
           className: "drive-pill-wrap",
-          html: `<div class="drive-pill" style="border-color:${route.color};">🚗 ${route.label}</div>`,
-          iconSize: [140, 24],
-          iconAnchor: [70, 12]
+          html: `<div class="drive-pill" style="border-color:${route.color};">${route.label}</div>`,
+          iconSize: [72, 20],
+          iconAnchor: [36, 10]
         })
       }).bindPopup(popupHtml);
 
