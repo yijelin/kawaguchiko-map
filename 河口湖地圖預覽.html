@@ -262,6 +262,34 @@
     }
     .popup-btn:hover { background: #1557b0; }
 
+    .drive-pill {
+      background: rgba(255, 255, 255, 0.94);
+      color: #0f172a;
+      border: 1.5px solid #475569;
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.18);
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+    }
+    .drive-pill:hover {
+      background: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+    .drive-pill-wrap {
+      background: transparent;
+      border: none;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
     @media (max-width: 768px) {
       body { flex-direction: column-reverse; }
       .sidebar { width: 100%; max-width: 100%; height: 46vh; border-right: none; border-top: 1px solid var(--border); }
@@ -279,6 +307,9 @@
       <div class="view-buttons">
         <button id="btn-core" class="btn active" type="button">河口湖＆朝霧（15 點）</button>
         <button id="btn-all" class="btn" type="button">全部含海蒂村（16 點）</button>
+      </div>
+      <div class="view-buttons">
+        <button id="btn-routes" class="btn active" type="button">🚗 顯示開車時間：開</button>
       </div>
       <div id="filters" class="filters"></div>
     </div>
@@ -638,6 +669,138 @@
       document.getElementById("btn-core").classList.toggle("active", !includeHokuto);
       document.getElementById("btn-all").classList.toggle("active", includeHokuto);
     }
+
+    const DRIVE_ROUTES = [
+      {
+        from: 6,
+        to: 10,
+        label: "6↔10 約15-20分",
+        time: "約 15–20 分鐘",
+        distance: "約 7.2 公里",
+        detail: "從河口湖南岸南下接國道 139 號往西至鳴澤道之驛。",
+        color: "#0f766e"
+      },
+      {
+        from: 6,
+        to: 7,
+        label: "6↔7 約15-20分",
+        time: "約 15–20 分鐘",
+        distance: "約 10 公里",
+        detail: "經縣道 21 號沿湖往西前往西湖療癒之里根場。",
+        color: "#15803d"
+      },
+      {
+        from: 7,
+        to: 9,
+        label: "7↔9 約5-6分",
+        time: "約 5–6 分鐘",
+        distance: "約 4.4 公里",
+        detail: "從西湖根場往南穿過青木原樹海即達富岳風穴。",
+        color: "#2e7d32"
+      },
+      {
+        from: 9,
+        to: 13,
+        label: "9↔13 約17-20分",
+        time: "約 17–20 分鐘",
+        distance: "約 15.6 公里",
+        detail: "沿國道 139 號一路往西南直達朝霧高原道之驛。",
+        color: "#c2410c"
+      },
+      {
+        from: 13,
+        to: 14,
+        label: "13↔14 約10分",
+        time: "約 10 分鐘",
+        distance: "約 6.5 公里",
+        detail: "沿國道 139 號繼續往南即可抵達馬飼野牧場（旁 3–5 分即為 15 富士牛奶樂園）。",
+        color: "#ea580c"
+      },
+      {
+        from: 3,
+        to: 11,
+        label: "3↔11 約6-8分",
+        time: "約 6–8 分鐘",
+        distance: "約 4.5 公里",
+        detail: "從河口湖站往東前往新倉山淺間公園停車場。",
+        color: "#b91c1c"
+      },
+      {
+        from: 11,
+        to: 12,
+        label: "11↔12 約8-10分",
+        time: "約 8–10 分鐘",
+        distance: "約 3.5 公里",
+        detail: "富士吉田市內往南順遊北口本宮冨士淺間神社。",
+        color: "#dc2626"
+      },
+      {
+        from: 3,
+        to: 16,
+        label: "3↔16 約45-60分(高速)",
+        time: "高速約 45–60 分鐘（一般道約 1.5 小時）",
+        distance: "約 60 公里",
+        detail: "從河口湖 IC 走中央自動車道至韮崎／須玉 IC 下交流道前往海蒂村。",
+        color: "#7b1fa2"
+      }
+    ];
+
+    const spotById = Object.fromEntries(SPOTS.map((s) => [s.id, s]));
+    const driveRouteGroup = L.layerGroup().addTo(map);
+    let showDriveRoutes = true;
+
+    DRIVE_ROUTES.forEach((route) => {
+      const a = spotById[route.from];
+      const b = spotById[route.to];
+      if (!a || !b) return;
+
+      const dirUrl = `https://www.google.com/maps/dir/?api=1&origin=${a.lat},${a.lng}&destination=${b.lat},${b.lng}&travelmode=driving`;
+      const popupHtml = `
+        <div class="popup-wrap">
+          <div class="popup-title">🚗 ${a.id}. ${a.name} ↔ ${b.id}. ${b.name}</div>
+          <div class="popup-meta"><strong>開車時間：</strong>${route.time}　<strong>距離：</strong>${route.distance}</div>
+          <div class="popup-note" style="border-left-color:${route.color};">${route.detail}</div>
+          <a class="popup-btn" href="${dirUrl}" target="_blank" rel="noopener noreferrer">開啟 Google Maps 路線導航 ↗</a>
+        </div>
+      `;
+
+      const line = L.polyline(
+        [[a.lat, a.lng], [b.lat, b.lng]],
+        {
+          color: route.color,
+          weight: 2.5,
+          opacity: 0.72,
+          dashArray: "6, 7"
+        }
+      ).bindPopup(popupHtml);
+
+      const midLat = (a.lat + b.lat) / 2;
+      const midLng = (a.lng + b.lng) / 2;
+      const labelMarker = L.marker([midLat, midLng], {
+        icon: L.divIcon({
+          className: "drive-pill-wrap",
+          html: `<div class="drive-pill" style="border-color:${route.color};">🚗 ${route.label}</div>`,
+          iconSize: [140, 24],
+          iconAnchor: [70, 12]
+        })
+      }).bindPopup(popupHtml);
+
+      line.addTo(driveRouteGroup);
+      labelMarker.addTo(driveRouteGroup);
+    });
+
+    document.getElementById("btn-routes").addEventListener("click", (e) => {
+      showDriveRoutes = !showDriveRoutes;
+      if (showDriveRoutes) {
+        driveRouteGroup.addTo(map);
+        e.currentTarget.textContent = "🚗 顯示開車時間：開";
+        e.currentTarget.classList.add("active");
+      } else {
+        map.removeLayer(driveRouteGroup);
+        e.currentTarget.textContent = "🚗 顯示開車時間：關";
+        e.currentTarget.classList.remove("active");
+      }
+    });
 
     document.getElementById("btn-core").addEventListener("click", () => fitView(false));
     document.getElementById("btn-all").addEventListener("click", () => fitView(true));
