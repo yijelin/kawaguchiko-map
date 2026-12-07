@@ -47,6 +47,9 @@
       z-index: 1000;
     }
 
+    .sheet-handle {
+      display: none;
+    }
     .header {
       padding: 13px 16px 10px;
       background: linear-gradient(135deg, #162f54 0%, #244b7a 100%);
@@ -714,17 +717,44 @@
         height: 48dvh;
         transition: height 0.22s ease;
       }
-      body.sheet-collapsed .sidebar { height: 44px; }
-      body.sheet-collapsed #map { height: calc(100vh - 44px); height: calc(100dvh - 44px); }
+      body.sheet-collapsed .sidebar { height: 52px; }
+      body.sheet-collapsed #map { height: calc(100vh - 52px); height: calc(100dvh - 52px); }
       body.sheet-collapsed .tabs,
       body.sheet-collapsed .leg-switcher,
       body.sheet-collapsed #spots-panel,
       body.sheet-collapsed #itin-panel { display: none !important; }
 
-      body.sheet-expanded .sidebar { height: 80vh; height: 80dvh; }
-      body.sheet-expanded #map { height: 20vh; height: 20dvh; }
+      body.sheet-expanded .sidebar {
+        height: 100vh;
+        height: 100dvh;
+        border-top: none;
+        box-shadow: none;
+      }
+      body.sheet-expanded #map {
+        height: 0;
+        min-height: 0;
+        overflow: hidden;
+      }
 
-      .header { padding: 7px 10px; }
+      .sheet-handle {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 6px 0 3px;
+        background: #162f54;
+        cursor: grab;
+        touch-action: none;
+        flex-shrink: 0;
+      }
+      .sheet-handle-bar {
+        width: 40px;
+        height: 4px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.48);
+      }
+
+      .header { padding: 4px 10px 7px; touch-action: none; }
+      .tabs { touch-action: none; }
       .header h1 {
         font-size: 13.5px;
         margin: 0;
@@ -789,12 +819,13 @@
 </head>
 <body>
   <aside class="sidebar">
+    <div id="sheet-handle" class="sheet-handle" title="上滑全螢幕閱讀、下滑回地圖"><span class="sheet-handle-bar"></span></div>
     <div class="header">
       <div class="header-top">
         <h1 id="map-title">2027 日本家族旅遊地圖</h1>
         <div class="sheet-actions">
           <button id="btn-sheet-map" class="sheet-btn" type="button">🗺️ 大地圖</button>
-          <button id="btn-sheet-expand" class="sheet-btn" type="button">📋 展開</button>
+          <button id="btn-sheet-expand" class="sheet-btn" type="button">📋 全螢幕</button>
         </div>
       </div>
       <p id="map-subtitle">依天數配色：🔵 Day 1 ｜ 🟠 Day 2 ｜ 🟢 Day 3 ｜ ⚪ 備用</p>
@@ -3094,7 +3125,7 @@
       }
       if (btnSheetExpand) {
         btnSheetExpand.classList.toggle("active", nextState === "expanded");
-        btnSheetExpand.textContent = nextState === "expanded" ? "◫ 半開" : "📋 展開";
+        btnSheetExpand.textContent = nextState === "expanded" ? "🗺️ 回地圖" : "📋 全螢幕";
       }
       setTimeout(() => map.invalidateSize(), 240);
     }
@@ -3109,6 +3140,65 @@
         setSheetState(sheetState === "expanded" ? "half" : "expanded");
       });
     }
+
+    // 手機上滑全螢幕閱讀、下滑回地圖手勢（支援拖曳把手／標題列／清單內自然滑動）
+    (function initMobileSheetGestures() {
+      const handleEl = document.getElementById("sheet-handle");
+      if (handleEl) {
+        handleEl.addEventListener("click", () => {
+          if (!isMobileView()) return;
+          setSheetState(sheetState === "expanded" ? "half" : (sheetState === "collapsed" ? "half" : "expanded"));
+        });
+      }
+
+      const dragZones = [handleEl, document.querySelector(".header"), document.querySelector(".tabs")].filter(Boolean);
+      dragZones.forEach((zone) => {
+        let startY = 0;
+        let startX = 0;
+        zone.addEventListener("touchstart", (e) => {
+          if (!isMobileView() || e.touches.length !== 1) return;
+          startY = e.touches[0].clientY;
+          startX = e.touches[0].clientX;
+        }, { passive: true });
+        zone.addEventListener("touchend", (e) => {
+          if (!isMobileView() || !e.changedTouches.length) return;
+          const dy = e.changedTouches[0].clientY - startY;
+          const dx = e.changedTouches[0].clientX - startX;
+          if (Math.abs(dy) < 32 || Math.abs(dy) <= Math.abs(dx)) return;
+          if (dy < 0) {
+            setSheetState(sheetState === "collapsed" ? "half" : "expanded");
+          } else {
+            setSheetState(sheetState === "expanded" ? "half" : "collapsed");
+          }
+        }, { passive: true });
+      });
+
+      // 在清單／行程區內：半開時往上滑自動進全螢幕；全螢幕且滑到頂部時往下拉自動退回「上地圖＋下行程」
+      ["spot-list", "itin-panel"].forEach((panelId) => {
+        const el = document.getElementById(panelId);
+        if (!el) return;
+        let startY = 0;
+        let startX = 0;
+        let startTop = 0;
+        el.addEventListener("touchstart", (e) => {
+          if (!isMobileView() || e.touches.length !== 1) return;
+          startY = e.touches[0].clientY;
+          startX = e.touches[0].clientX;
+          startTop = el.scrollTop;
+        }, { passive: true });
+        el.addEventListener("touchend", (e) => {
+          if (!isMobileView() || !e.changedTouches.length) return;
+          const dy = e.changedTouches[0].clientY - startY;
+          const dx = e.changedTouches[0].clientX - startX;
+          if (Math.abs(dy) <= Math.abs(dx)) return;
+          if (sheetState === "half" && dy < -42) {
+            setSheetState("expanded");
+          } else if (sheetState === "expanded" && startTop <= 4 && el.scrollTop <= 4 && dy > 50) {
+            setSheetState("half");
+          }
+        }, { passive: true });
+      });
+    })();
 
     function applyDayMode(mode) {
       activeDayMode = mode;
