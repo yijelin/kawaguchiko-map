@@ -31,6 +31,7 @@
       background: var(--bg);
       display: flex;
       height: 100vh;
+      height: 100dvh;
       overflow: hidden;
     }
 
@@ -42,6 +43,7 @@
       display: flex;
       flex-direction: column;
       height: 100vh;
+      height: 100dvh;
       z-index: 1000;
     }
 
@@ -49,6 +51,33 @@
       padding: 13px 16px 10px;
       background: linear-gradient(135deg, #162f54 0%, #244b7a 100%);
       color: #ffffff;
+    }
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .sheet-actions {
+      display: none;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .sheet-btn {
+      border: 1px solid rgba(255,255,255,0.4);
+      background: rgba(255,255,255,0.16);
+      color: #ffffff;
+      border-radius: 6px;
+      padding: 3.5px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .sheet-btn.active {
+      background: #fbbf24;
+      color: #111827;
+      border-color: #fbbf24;
     }
     .header h1 {
       margin: 0 0 3px;
@@ -418,25 +447,48 @@
       box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
     }
 
-    /* Floating Map Legend (bottom-left) */
+    /* Floating Collapsible Map Legend (bottom-left) */
     .map-legend {
-      background: rgba(255, 255, 255, 0.95);
+      background: rgba(255, 255, 255, 0.96);
       border: 1px solid #cbd5e1;
       border-radius: 10px;
-      padding: 9px 12px;
-      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.14);
+      padding: 8px 11px;
+      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.16);
       font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
       font-size: 12px;
       line-height: 1.5;
       color: #0f172a;
     }
-    .legend-title {
+    .map-legend.collapsed {
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+    .legend-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 0;
+      font-family: inherit;
       font-weight: 800;
       font-size: 12.5px;
+      color: #162f54;
+      cursor: pointer;
+    }
+    .map-legend:not(.collapsed) .legend-toggle {
       margin-bottom: 5px;
       border-bottom: 1px solid #e2e8f0;
       padding-bottom: 4px;
-      color: #162f54;
+    }
+    .map-legend.collapsed .legend-body {
+      display: none;
+    }
+    .legend-caret {
+      font-size: 10.5px;
+      color: #64748b;
     }
     .legend-row {
       display: flex;
@@ -548,17 +600,110 @@
     }
 
     @media (max-width: 768px) {
+      html, body {
+        width: 100%;
+        max-width: 100vw;
+        overflow: hidden;
+      }
       body { flex-direction: column-reverse; }
-      .sidebar { width: 100%; max-width: 100%; height: 48vh; border-right: none; border-top: 1px solid var(--border); }
-      #map { height: 52vh; }
-      .map-legend { padding: 6px 8px; font-size: 10.5px; }
+      .sidebar {
+        width: 100%;
+        max-width: 100vw;
+        min-width: 0;
+        overflow: hidden;
+        height: 52vh;
+        height: 52dvh;
+        border-right: none;
+        border-top: 2px solid #cbd5e1;
+        box-shadow: 0 -4px 14px rgba(15, 23, 42, 0.12);
+        transition: height 0.22s ease;
+      }
+      #map {
+        width: 100%;
+        height: 48vh;
+        height: 48dvh;
+        transition: height 0.22s ease;
+      }
+      body.sheet-collapsed .sidebar { height: 44px; }
+      body.sheet-collapsed #map { height: calc(100vh - 44px); height: calc(100dvh - 44px); }
+      body.sheet-collapsed .tabs,
+      body.sheet-collapsed #spots-panel,
+      body.sheet-collapsed #itin-panel { display: none !important; }
+
+      body.sheet-expanded .sidebar { height: 80vh; height: 80dvh; }
+      body.sheet-expanded #map { height: 20vh; height: 20dvh; }
+
+      .header { padding: 8px 10px; }
+      .header h1 {
+        font-size: 13.5px;
+        margin: 0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .header p { display: none; }
+      .sheet-actions { display: flex; gap: 4px; }
+      .sheet-btn { padding: 3px 6.5px; font-size: 11px; }
+
+      .tabs { padding: 4px 8px 0; gap: 5px; }
+      .tab-btn { font-size: 12px; padding: 5.5px 6px; }
+
+      #spots-panel, #itin-panel, .controls {
+        min-width: 0;
+        max-width: 100%;
+      }
+      .controls { padding: 6px 9px; gap: 5px; }
+      .day-pills {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        max-width: 100%;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 1px;
+      }
+      .day-pills::-webkit-scrollbar { display: none; }
+      .day-btn { flex-shrink: 0; padding: 3.5px 7px; font-size: 11px; }
+
+      .view-buttons {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        max-width: 100%;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 4px;
+      }
+      .view-buttons::-webkit-scrollbar { display: none; }
+      .btn { flex: 1 0 auto; font-size: 10.5px; padding: 4.5px 6px; }
+
+      .panel-body { padding: 6px 9px 14px; }
+      .card { padding: 8px 10px; margin-bottom: 6px; }
+      .group-title { margin: 8px 2px 5px; padding: 3px 7px; font-size: 12px; }
+
+      .map-legend { font-size: 11px; padding: 6px 9px; max-width: 78vw; }
+      .map-legend.collapsed { padding: 5px 10px; }
+      .legend-toggle { font-size: 11.5px; }
+
+      .popup-wrap {
+        min-width: 195px;
+        max-width: 245px;
+        max-height: 200px;
+        overflow-y: auto;
+      }
+      .popup-title { font-size: 13px; }
+      .popup-note { font-size: 11.5px; padding: 5px 7px; margin: 5px 0 6px; }
     }
   </style>
 </head>
 <body>
   <aside class="sidebar">
     <div class="header">
-      <h1>河口湖冬季行程地圖（20 點）</h1>
+      <div class="header-top">
+        <h1>河口湖冬季行程地圖（20 點）</h1>
+        <div class="sheet-actions">
+          <button id="btn-sheet-map" class="sheet-btn" type="button">🗺️ 大地圖</button>
+          <button id="btn-sheet-expand" class="sheet-btn" type="button">📋 展開</button>
+        </div>
+      </div>
       <p>依天數配色：🔵 Day 1 ｜ 🟠 Day 2 ｜ 🟢 Day 3 ｜ ⚪ 未排進行程</p>
     </div>
 
@@ -1085,6 +1230,8 @@
       }
     ];
 
+    const isMobileView = () => window.innerWidth <= 768;
+
     const map = L.map("map", { zoomControl: true }).setView([35.4982, 138.74], 12);
     const gsiAttr = '<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener noreferrer">国土地理院</a>';
 
@@ -1103,21 +1250,39 @@
       )
     };
     baseLayers["日本淡色地圖（國土地理院）"].addTo(map);
-    L.control.layers(baseLayers, null, { position: "topright", collapsed: false }).addTo(map);
+    L.control.layers(baseLayers, null, { position: "topright", collapsed: isMobileView() }).addTo(map);
 
-    // 左下角浮動圖例：一眼看懂每天顏色與灰色未排入點
+    // 左下角可收合浮動圖例：手機預設收合為「🎨 圖例」膠囊，不遮擋地圖與彈窗
     const legendCtrl = L.control({ position: "bottomleft" });
     legendCtrl.onAdd = function () {
       const div = L.DomUtil.create("div", "map-legend");
+      const startCollapsed = isMobileView();
+      if (startCollapsed) div.classList.add("collapsed");
       div.innerHTML = `
-        <div class="legend-title">各天行程圖釘配色</div>
-        <div class="legend-row"><span class="legend-dot" style="background:#1a73e8;"></span><strong>Day 1（1/23 六）</strong>湖畔・美術館・冬花火</div>
-        <div class="legend-row"><span class="legend-dot" style="background:#ea580c;"></span><strong>Day 2（1/24 日）</strong>西湖・風穴・朝霧高原</div>
-        <div class="legend-row"><span class="legend-dot" style="background:#15803d;"></span><strong>Day 3（1/25 一）</strong>富士吉田順光・還車</div>
-        <div class="legend-row"><span class="legend-dot sq" style="background:linear-gradient(135deg,#1a73e8 50%,#15803d 50%);"></span><strong>D1・D3 共用</strong>河口湖站／租還車</div>
-        <div class="legend-row"><span class="legend-dot dashed" style="background:#94a3b8;"></span><span style="color:#64748b;">未排進行程（排除／順路備案）</span></div>
+        <button type="button" class="legend-toggle" aria-expanded="${!startCollapsed}">
+          <span class="legend-label">${startCollapsed ? "🎨 圖例" : "各天行程圖釘配色"}</span>
+          <span class="legend-caret">${startCollapsed ? "▸" : "▾"}</span>
+        </button>
+        <div class="legend-body">
+          <div class="legend-row"><span class="legend-dot" style="background:#1a73e8;"></span><strong>Day 1（1/23 六）</strong>湖畔・美術館・冬花火</div>
+          <div class="legend-row"><span class="legend-dot" style="background:#ea580c;"></span><strong>Day 2（1/24 日）</strong>西湖・風穴・朝霧高原</div>
+          <div class="legend-row"><span class="legend-dot" style="background:#15803d;"></span><strong>Day 3（1/25 一）</strong>富士吉田順光・還車</div>
+          <div class="legend-row"><span class="legend-dot sq" style="background:linear-gradient(135deg,#1a73e8 50%,#15803d 50%);"></span><strong>D1・D3 共用</strong>河口湖站／租還車</div>
+          <div class="legend-row"><span class="legend-dot dashed" style="background:#94a3b8;"></span><span style="color:#64748b;">未排進行程（排除／順路備案）</span></div>
+        </div>
       `;
+      const toggleBtn = div.querySelector(".legend-toggle");
+      const labelEl = div.querySelector(".legend-label");
+      const caretEl = div.querySelector(".legend-caret");
+      toggleBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const isCollapsed = div.classList.toggle("collapsed");
+        toggleBtn.setAttribute("aria-expanded", String(!isCollapsed));
+        labelEl.textContent = isCollapsed ? "🎨 圖例" : "各天行程圖釘配色";
+        caretEl.textContent = isCollapsed ? "▸" : "▾";
+      });
       L.DomEvent.disableClickPropagation(div);
+      L.DomEvent.disableScrollPropagation(div);
       return div;
     };
     legendCtrl.addTo(map);
@@ -1233,12 +1398,18 @@
         icon: createPinIcon(spot),
         zIndexOffset: isUnplanned(spot) ? -200 : (isBookingSpot(spot) ? 400 : 150)
       });
+      const panPad = isMobileView() ? [16, 16] : [40, 40];
       marker.bindPopup(buildPopupHtml(spot), {
         autoPan: true,
-        autoPanPaddingTopLeft: [40, 40],
-        autoPanPaddingBottomRight: [40, 40]
+        autoPanPaddingTopLeft: panPad,
+        autoPanPaddingBottomRight: panPad
       });
-      marker.on("click", () => highlightCard(spot.id));
+      marker.on("click", () => {
+        if (isMobileView() && sheetState === "expanded") {
+          setSheetState("half");
+        }
+        highlightCard(spot.id);
+      });
       markers[spot.id] = marker;
     });
 
@@ -1259,9 +1430,18 @@
         renderAll();
       }
       highlightCard(id);
-      map.stop();
-      map.setView([spot.lat, spot.lng], Math.max(map.getZoom(), 14), { animate: false });
-      markers[id].openPopup();
+      const needsShrink = isMobileView() && sheetState === "expanded";
+      if (needsShrink) {
+        setSheetState("half");
+      }
+      const openTarget = () => {
+        map.stop();
+        map.invalidateSize();
+        map.setView([spot.lat, spot.lng], Math.max(map.getZoom(), 14), { animate: false });
+        markers[id].openPopup();
+      };
+      if (needsShrink) setTimeout(openTarget, 240);
+      else openTarget();
     }
     window.focusSpot = focusSpot;
 
@@ -1397,12 +1577,49 @@
       });
     }
 
+    let sheetState = "half"; // half | collapsed | expanded
+    const btnSheetMap = document.getElementById("btn-sheet-map");
+    const btnSheetExpand = document.getElementById("btn-sheet-expand");
+
+    function setSheetState(nextState) {
+      sheetState = nextState;
+      document.body.classList.toggle("sheet-collapsed", nextState === "collapsed");
+      document.body.classList.toggle("sheet-expanded", nextState === "expanded");
+      if (btnSheetMap) {
+        btnSheetMap.classList.toggle("active", nextState === "collapsed");
+        btnSheetMap.textContent = nextState === "collapsed" ? "📋 顯示清單" : "🗺️ 大地圖";
+      }
+      if (btnSheetExpand) {
+        btnSheetExpand.classList.toggle("active", nextState === "expanded");
+        btnSheetExpand.textContent = nextState === "expanded" ? "◫ 半開" : "📋 展開";
+      }
+      setTimeout(() => map.invalidateSize(), 240);
+    }
+
+    if (btnSheetMap) {
+      btnSheetMap.addEventListener("click", () => {
+        setSheetState(sheetState === "collapsed" ? "half" : "collapsed");
+      });
+    }
+    if (btnSheetExpand) {
+      btnSheetExpand.addEventListener("click", () => {
+        setSheetState(sheetState === "expanded" ? "half" : "expanded");
+      });
+    }
+
     function applyDayMode(mode) {
       activeDayMode = mode;
       syncDayButtons();
       renderAll();
-      if (mode === "all") fitView(false);
-      else fitVisibleSpots();
+      const needsShrink = isMobileView() && sheetState === "expanded";
+      if (needsShrink) setSheetState("half");
+      const fitAction = () => {
+        map.invalidateSize();
+        if (mode === "all") fitView(false);
+        else fitVisibleSpots();
+      };
+      if (needsShrink) setTimeout(fitAction, 240);
+      else fitAction();
     }
     window.applyDayMode = applyDayMode;
 
