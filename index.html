@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>河口湖冬季行程地圖（2027/1/23–1/25）</title>
+  <title>河口湖冬季行程地圖（依天數配色｜2027/1/23–1/25）</title>
   <link
     rel="stylesheet"
     href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
@@ -17,8 +17,10 @@
       --text: #0f172a;
       --muted: #64748b;
       --border: #e2e8f0;
-      --blue: #1a73e8;
-      --navy: #162f54;
+      --d1: #1a73e8;
+      --d2: #ea580c;
+      --d3: #15803d;
+      --gray: #94a3b8;
     }
 
     * { box-sizing: border-box; }
@@ -44,7 +46,7 @@
     }
 
     .header {
-      padding: 14px 16px 10px;
+      padding: 13px 16px 10px;
       background: linear-gradient(135deg, #162f54 0%, #244b7a 100%);
       color: #ffffff;
     }
@@ -61,7 +63,6 @@
       line-height: 1.4;
     }
 
-    /* Sidebar Main Tabs */
     .tabs {
       display: flex;
       border-bottom: 1px solid var(--border);
@@ -128,7 +129,10 @@
       flex-wrap: wrap;
     }
     .day-btn {
-      border: 1px solid #cbd5e1;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border: 1.5px solid #cbd5e1;
       background: #ffffff;
       color: #334155;
       border-radius: 6px;
@@ -138,46 +142,24 @@
       cursor: pointer;
       transition: all 0.15s;
     }
-    .day-btn:hover { background: #f1f5f9; }
-    .day-btn.active {
-      background: #1d4ed8;
-      color: #ffffff;
-      border-color: #1d4ed8;
-    }
-    .day-btn.exclude-btn.active {
-      background: #b91c1c;
-      border-color: #b91c1c;
-    }
-    .day-btn.rec-btn.active {
-      background: #15803d;
-      border-color: #15803d;
-    }
+    .day-btn:hover { background: #f8fafc; }
+    .day-btn.active[data-mode="all"]     { background: #0f172a; color: #fff; border-color: #0f172a; }
+    .day-btn.active[data-mode="planned"] { background: #0f172a; color: #fff; border-color: #0f172a; }
+    .day-btn.active[data-mode="D1"]      { background: var(--d1); color: #fff; border-color: var(--d1); }
+    .day-btn.active[data-mode="D2"]      { background: var(--d2); color: #fff; border-color: var(--d2); }
+    .day-btn.active[data-mode="D3"]      { background: var(--d3); color: #fff; border-color: var(--d3); }
+    .day-btn.active[data-mode="unplanned"] { background: #64748b; color: #fff; border-color: #64748b; }
+    .day-btn.active .dot { border: 1.5px solid #ffffff; }
 
-    .filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-    }
-    .chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 3px 8px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: #fff;
-      font-size: 11.5px;
-      cursor: pointer;
-      user-select: none;
-      transition: opacity 0.15s ease;
-    }
-    .chip.off { opacity: 0.38; }
     .dot {
-      width: 8px;
-      height: 8px;
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
       display: inline-block;
       flex-shrink: 0;
+    }
+    .dot-shared {
+      background: linear-gradient(135deg, var(--d1) 50%, var(--d3) 50%);
     }
 
     .panel-body {
@@ -187,16 +169,20 @@
     }
     .hidden { display: none !important; }
 
-    .region-title {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--muted);
-      margin: 11px 4px 6px;
+    .group-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #1e293b;
+      margin: 12px 2px 6px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      border-left: 4px solid #64748b;
       display: flex;
       align-items: center;
-      gap: 6px;
+      justify-content: space-between;
     }
-    .region-title:first-child { margin-top: 2px; }
+    .group-title:first-child { margin-top: 2px; }
 
     .card {
       padding: 9px 11px;
@@ -207,18 +193,21 @@
       cursor: pointer;
       transition: border-color 0.15s, box-shadow 0.15s;
     }
-    .card.is-excluded {
-      background: #fafafa;
+    .card.is-unplanned {
+      background: #f8fafc;
       border-style: dashed;
-      border-color: #fca5a5;
+      border-color: #cbd5e1;
+      opacity: 0.88;
     }
     .card:hover {
       border-color: #94a3b8;
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+      opacity: 1;
     }
     .card.active {
       border-color: #0f172a;
-      box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.1);
+      box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.12);
+      opacity: 1;
     }
     .card-top {
       display: flex;
@@ -227,8 +216,8 @@
     }
     .badge {
       flex-shrink: 0;
-      width: 23px;
-      height: 23px;
+      width: 24px;
+      height: 24px;
       border-radius: 50%;
       color: #fff;
       font-size: 11.5px;
@@ -238,9 +227,7 @@
       justify-content: center;
       margin-top: 1px;
     }
-    .badge.booking-badge {
-      border-radius: 6px;
-    }
+    .badge.booking-badge { border-radius: 6px; }
     .card-name {
       font-size: 13.5px;
       font-weight: 700;
@@ -252,7 +239,6 @@
       margin-top: 1px;
     }
 
-    /* Status & Day Pills inside Cards / Popups */
     .meta-pills {
       display: flex;
       flex-wrap: wrap;
@@ -272,8 +258,11 @@
     .pill-warn    { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
     .pill-bad     { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
     .pill-anchor  { background: #ffedd5; color: #9a3412; border: 1px solid #fdba74; }
-    .pill-day     { background: #ede9fe; color: #5b21b6; border: 1px solid #c4b5fd; }
-    .pill-exclude { background: #f1f5f9; color: #991b1b; border: 1px dashed #f87171; }
+    .pill-d1      { background: #dbeafe; color: #1d4ed8; border: 1px solid #93c5fd; }
+    .pill-d2      { background: #ffedd5; color: #c2410c; border: 1px solid #fdba74; }
+    .pill-d3      { background: #dcfce7; color: #15803d; border: 1px solid #86efac; }
+    .pill-shared  { background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc; }
+    .pill-gray    { background: #e2e8f0; color: #475569; border: 1px solid #cbd5e1; }
 
     .overlap-box {
       margin-top: 5px;
@@ -286,10 +275,10 @@
       border-radius: 4px;
       font-weight: 600;
     }
-    .overlap-box.is-bad {
-      background: #fef2f2;
-      border-left-color: #dc2626;
-      color: #991b1b;
+    .overlap-box.is-gray {
+      background: #f1f5f9;
+      border-left-color: #64748b;
+      color: #475569;
     }
 
     .card-note {
@@ -312,13 +301,13 @@
       border-radius: 6px;
     }
     .gmaps-link {
-      color: var(--blue);
+      color: var(--d1);
       text-decoration: none;
       font-weight: 600;
     }
     .gmaps-link:hover { text-decoration: underline; }
 
-    /* Itinerary Tab Styles */
+    /* Itinerary Tab Styles (Color-matched to Map Days!) */
     .itin-day {
       border: 1px solid #cbd5e1;
       border-radius: 10px;
@@ -327,7 +316,6 @@
       background: #ffffff;
     }
     .itin-head {
-      background: #162f54;
       color: #ffffff;
       padding: 8px 11px;
       display: flex;
@@ -335,14 +323,16 @@
       align-items: center;
       gap: 6px;
     }
-    .itin-head.wknd { background: #7a2346; }
+    .itin-head.d1 { background: var(--d1); }
+    .itin-head.d2 { background: var(--d2); }
+    .itin-head.d3 { background: var(--d3); }
     .itin-head-title {
       font-size: 13px;
       font-weight: 700;
     }
     .itin-show-btn {
-      background: #fbbf24;
-      color: #111827;
+      background: rgba(255,255,255,0.92);
+      color: #0f172a;
       border: none;
       border-radius: 5px;
       padding: 3px 7px;
@@ -351,7 +341,7 @@
       cursor: pointer;
       white-space: nowrap;
     }
-    .itin-show-btn:hover { background: #f59e0b; }
+    .itin-show-btn:hover { background: #ffffff; }
     .itin-list {
       padding: 8px 10px;
       display: flex;
@@ -369,10 +359,10 @@
       transition: background 0.15s;
     }
     .itin-step.clickable { cursor: pointer; }
-    .itin-step.clickable:hover { background: #eff6ff; }
+    .itin-step.clickable:hover { background: #f1f5f9; }
     .itin-time {
       font-weight: 800;
-      color: #162f54;
+      color: #0f172a;
       white-space: nowrap;
       min-width: 72px;
       font-variant-numeric: tabular-nums;
@@ -398,11 +388,11 @@
 
     /* Map Pins */
     .pin-marker {
-      width: 28px;
-      height: 28px;
+      width: 29px;
+      height: 29px;
       border-radius: 50%;
       color: #fff;
-      font-weight: 700;
+      font-weight: 800;
       font-size: 12px;
       display: flex;
       align-items: center;
@@ -417,28 +407,59 @@
       border-radius: 8px;
       border: 2.5px solid #fef3c7;
       font-size: 14px;
-      box-shadow: 0 3px 8px rgba(180, 83, 9, 0.48);
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.42);
     }
-    .pin-marker.pin-excluded {
-      opacity: 0.62;
+    .pin-marker.pin-unplanned {
+      width: 26px;
+      height: 26px;
+      font-size: 11px;
+      opacity: 0.78;
       border: 2px dashed #ffffff;
-      filter: grayscale(35%);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
     }
-    .pin-x {
-      position: absolute;
-      top: -5px;
-      right: -5px;
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      background: #dc2626;
-      color: #ffffff;
-      font-size: 9px;
-      font-weight: 900;
+
+    /* Floating Map Legend (bottom-left) */
+    .map-legend {
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 9px 12px;
+      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.14);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      font-size: 12px;
+      line-height: 1.5;
+      color: #0f172a;
+    }
+    .legend-title {
+      font-weight: 800;
+      font-size: 12.5px;
+      margin-bottom: 5px;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 4px;
+      color: #162f54;
+    }
+    .legend-row {
       display: flex;
       align-items: center;
-      justify-content: center;
+      gap: 7px;
+      margin-bottom: 3px;
+      white-space: nowrap;
+    }
+    .legend-row:last-child { margin-bottom: 0; }
+    .legend-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
       border: 1.5px solid #ffffff;
+      box-shadow: 0 0 0 1px rgba(15,23,42,0.18);
+      flex-shrink: 0;
+    }
+    .legend-dot.sq {
+      border-radius: 3px;
+    }
+    .legend-dot.dashed {
+      border: 1.5px dashed #475569;
+      box-shadow: none;
     }
 
     .popup-wrap {
@@ -480,11 +501,11 @@
     .drive-pill {
       background: rgba(255, 255, 255, 0.94);
       color: #0f172a;
-      border: 1.5px solid #475569;
+      border: 1.8px solid #475569;
       border-radius: 999px;
       padding: 1px 6px;
       font-size: 10.5px;
-      font-weight: 700;
+      font-weight: 800;
       white-space: nowrap;
       box-shadow: 0 1px 4px rgba(15, 23, 42, 0.16);
       display: inline-flex;
@@ -508,6 +529,7 @@
       body { flex-direction: column-reverse; }
       .sidebar { width: 100%; max-width: 100%; height: 48vh; border-right: none; border-top: 1px solid var(--border); }
       #map { height: 52vh; }
+      .map-legend { padding: 6px 8px; font-size: 10.5px; }
     }
   </style>
 </head>
@@ -515,11 +537,11 @@
   <aside class="sidebar">
     <div class="header">
       <h1>河口湖冬季行程地圖（20 點）</h1>
-      <p>2027/1/23–1/25｜含 1 月冬季評估、兩晚住宿、租還車與冬花火動線</p>
+      <p>依天數配色：🔵 Day 1 ｜ 🟠 Day 2 ｜ 🟢 Day 3 ｜ ⚪ 未排進行程</p>
     </div>
 
     <div class="tabs">
-      <button id="tab-spots" class="tab-btn active" type="button">📍 景點＆冬季評估</button>
+      <button id="tab-spots" class="tab-btn active" type="button">📍 各天景點＆冬季評估</button>
       <button id="tab-itin" class="tab-btn" type="button">📅 3天2夜最佳行程</button>
     </div>
 
@@ -527,43 +549,42 @@
       <div class="controls">
         <div class="day-pills">
           <button class="day-btn active" data-mode="all" type="button">全部</button>
-          <button class="day-btn rec-btn" data-mode="rec" type="button">✅ 只看推薦</button>
-          <button class="day-btn" data-mode="D1" type="button">D1 (1/23)</button>
-          <button class="day-btn" data-mode="D2" type="button">D2 (1/24)</button>
-          <button class="day-btn" data-mode="D3" type="button">D3 (1/25)</button>
-          <button class="day-btn exclude-btn" data-mode="exclude" type="button">❌ 建議排除</button>
+          <button class="day-btn" data-mode="planned" type="button">✅ 只看排定行程</button>
+          <button class="day-btn" data-mode="D1" type="button"><span class="dot" style="background:#1a73e8;"></span>D1 (1/23)</button>
+          <button class="day-btn" data-mode="D2" type="button"><span class="dot" style="background:#ea580c;"></span>D2 (1/24)</button>
+          <button class="day-btn" data-mode="D3" type="button"><span class="dot" style="background:#15803d;"></span>D3 (1/25)</button>
+          <button class="day-btn" data-mode="unplanned" type="button"><span class="dot" style="background:#94a3b8;"></span>未排入</button>
         </div>
         <div class="view-buttons">
           <button id="btn-core" class="btn active" type="button">河口湖＆朝霧（19 點）</button>
           <button id="btn-all" class="btn" type="button">全部含海蒂村（20 點）</button>
           <button id="btn-routes" class="btn active" type="button">🚗 車程：開</button>
         </div>
-        <div id="filters" class="filters"></div>
       </div>
       <div id="spot-list" class="panel-body"></div>
     </div>
 
     <div id="itin-panel" class="panel-body hidden">
       <div class="itin-day">
-        <div class="itin-head wknd">
-          <div class="itin-head-title">Day 1｜1/23（六）抵達・取車・冬花火</div>
+        <div class="itin-head d1">
+          <div class="itin-head-title">🔵 Day 1｜1/23（六）抵達・取車・冬花火</div>
           <button class="itin-show-btn" type="button" onclick="applyDayMode('D1')">地圖看 D1</button>
         </div>
         <div class="itin-list">
           <div class="itin-step clickable" onclick="focusSpot(3)"><span class="itin-time">10:00</span><div>抵 <span class="itin-spot-link">#3 河口湖站</span>，寄放行李</div></div>
-          <div class="itin-step clickable" onclick="focusSpot(1)"><span class="itin-time">10:20–12:30</span><div>步行至湖畔：遊覽船「天晴號」＋ <span class="itin-spot-link">#1 河口湖纜車</span> ＆ <span class="itin-spot-link">#2 天上山公園</span>（視週六排隊與風勢調整）</div></div>
+          <div class="itin-step clickable" onclick="focusSpot(1)"><span class="itin-time">10:20–12:30</span><div>步行至湖畔：遊覽船「天晴號」＋ <span class="itin-spot-link">#1 河口湖纜車</span> ＆ <span class="itin-spot-link">#2 天上山公園</span></div></div>
           <div class="itin-step clickable" onclick="focusSpot(3)"><span class="itin-time">12:30–13:45</span><div><span class="itin-spot-link">#3 河口湖站</span> 周邊午餐（餺飥麵），取回行李</div></div>
           <div class="itin-step clickable" onclick="focusSpot(17)"><span class="itin-time">14:00</span><div><span class="itin-spot-link">#17 ニッポンレンタカー</span> 取車（<strong>務必配雪胎</strong>）</div></div>
           <div class="itin-step clickable" onclick="focusSpot(4)"><span class="itin-time">14:30–16:45</span><div><span class="itin-spot-link">#4 音樂與森林美術館</span>（室內抗寒首選；備案：<span class="itin-spot-link" onclick="event.stopPropagation();focusSpot(5)">#5 富士山世界遺產中心</span>）</div></div>
-          <div class="itin-step clickable" onclick="focusSpot(18)"><span class="itin-time">17:00</span><div>入住 <span class="itin-spot-link">#18 富士晴 House B棟</span>（旁有大超市補給晚餐）</div></div>
+          <div class="itin-step clickable" onclick="focusSpot(18)"><span class="itin-time">17:00</span><div>入住 <span class="itin-spot-link">#18 富士晴 House B棟</span>（旁有大超市補給）</div></div>
           <div class="itin-step clickable" onclick="focusSpot(19)"><span class="itin-time">20:00–20:20</span><div>天氣好前往 <span class="itin-spot-link">#19 大池公園</span> 看冬花火（建議 19:30 出發、零下重裝保暖）</div></div>
         </div>
         <div class="itin-tip">⚠ 富士晴 House 退房後務必通知房東！</div>
       </div>
 
       <div class="itin-day">
-        <div class="itin-head wknd">
-          <div class="itin-head-title">Day 2｜1/24（日）西湖・風穴・朝霧高原</div>
+        <div class="itin-head d2">
+          <div class="itin-head-title">🟠 Day 2｜1/24（日）西湖・風穴・朝霧高原</div>
           <button class="itin-show-btn" type="button" onclick="applyDayMode('D2')">地圖看 D2</button>
         </div>
         <div class="itin-list">
@@ -572,14 +593,14 @@
           <div class="itin-step clickable" onclick="focusSpot(9)"><span class="itin-time">10:40–11:25</span><div><span class="itin-spot-link">#9 富岳風穴</span>（平緩好走看冰柱，取代 #8 鳴澤冰穴）</div></div>
           <div class="itin-step clickable" onclick="focusSpot(13)"><span class="itin-time">11:45–12:45</span><div><span class="itin-spot-link">#13 道の駅 朝霧高原</span>（正面富士山＋午餐＆牛乳霜淇淋）</div></div>
           <div class="itin-step clickable" onclick="focusSpot(15)"><span class="itin-time">13:00–15:15</span><div>朝霧牧場二選一：首推 <span class="itin-spot-link">#15 富士牛奶樂園</span>（1 月溫室採草莓需預約）或 <span class="itin-spot-link" onclick="event.stopPropagation();focusSpot(14)">#14 馬飼野牧場</span></div></div>
-          <div class="itin-step clickable" onclick="focusSpot(10)"><span class="itin-time">15:15–16:30</span><div>開車返河口湖（約 50 分，可視需要順停 <span class="itin-spot-link">#10 道の駅 なるさわ</span>）</div></div>
+          <div class="itin-step clickable" onclick="focusSpot(20)"><span class="itin-time">15:15–16:30</span><div>開車返河口湖（約 50 分，可視需要順停灰色點 <span class="itin-spot-link" onclick="event.stopPropagation();focusSpot(10)">#10 道の駅 なるさわ</span>）</div></div>
           <div class="itin-step clickable" onclick="focusSpot(20)"><span class="itin-time">16:30–20:20</span><div>入住 <span class="itin-spot-link">#20 ホテル美富士園</span> → 泡湯 → 18:00 飯店晚餐 → <strong>20:00 飯店內看冬花火</strong></div></div>
         </div>
       </div>
 
       <div class="itin-day">
-        <div class="itin-head">
-          <div class="itin-head-title">Day 3｜1/25（一）富士吉田順光・14:00 還車</div>
+        <div class="itin-head d3">
+          <div class="itin-head-title">🟢 Day 3｜1/25（一）富士吉田順光・14:00 還車</div>
           <button class="itin-show-btn" type="button" onclick="applyDayMode('D3')">地圖看 D3</button>
         </div>
         <div class="itin-list">
@@ -589,7 +610,7 @@
           <div class="itin-step clickable" onclick="focusSpot(5)"><span class="itin-time">11:30–12:20</span><div><span class="itin-spot-link">#5 富士山世界遺產中心</span>（室內順遊；或早點吃午餐）</div></div>
           <div class="itin-step clickable" onclick="focusSpot(17)"><span class="itin-time">12:25–14:00</span><div>河口湖午餐 → 站前加油 → <strong>14:00 <span class="itin-spot-link">#17 ニッポンレンタカー</span> 還車</strong></div></div>
         </div>
-        <div class="itin-tip">❌ 建議排除：#6 八木崎公園（無花）、#8 鳴澤冰穴（陡滑重複）、#16 海蒂村（無花且來回 2 小時）、#14/#15 擇一即可。</div>
+        <div class="itin-tip">⚪ 灰色未排入點：#6 八木崎公園（無花）、#8 鳴澤冰穴（陡滑重複）、#10 鳴澤道之驛（僅順路補給）、#16 海蒂村（無花且太遠）。</div>
       </div>
     </div>
   </aside>
@@ -602,13 +623,27 @@
     crossorigin=""
   ></script>
   <script>
-    const REGION_COLORS = {
-      "預訂據點（住宿・租車・煙火）": "#b45309",
-      "河口湖周邊": "#1a73e8",
-      "西湖・鳴澤區": "#2e7d32",
-      "富士吉田區": "#d32f2f",
-      "朝霧高原區": "#e65100",
-      "北杜市（遠程）": "#7b1fa2"
+    const DAY_META = {
+      "D1": {
+            "color": "#1a73e8",
+            "label": "Day 1（1/23 六）"
+      },
+      "D2": {
+            "color": "#ea580c",
+            "label": "Day 2（1/24 日）"
+      },
+      "D3": {
+            "color": "#15803d",
+            "label": "Day 3（1/25 一）"
+      },
+      "SHARED": {
+            "color": "#0284c7",
+            "label": "D1・D3 共用據點"
+      },
+      "UNPLANNED": {
+            "color": "#94a3b8",
+            "label": "未排進行程（排除／順路備案）"
+      }
 };
 
     const SPOTS = [
@@ -624,6 +659,7 @@
             "url": "https://www.google.com/maps/search/?api=1&query=%E6%B2%B3%E5%8F%A3%E6%B9%96%20%E5%AF%8C%E5%A3%AB%E5%B1%B1%E3%83%91%E3%83%8E%E3%83%A9%E3%83%9E%E3%83%AD%E3%83%BC%E3%83%97%E3%82%A6%E3%82%A7%E3%82%A4",
             "winter": "⚠️ 冬季留意",
             "dayPlan": "D1（1/23 六）",
+            "dayGroup": "D1",
             "overlap": "步行順遊（與遊覽船碼頭相鄰）"
       },
       {
@@ -638,6 +674,7 @@
             "url": "https://www.google.com/maps/search/?api=1&query=%E6%B2%B3%E5%8F%A3%E6%B9%96%E5%A4%A9%E4%B8%8A%E5%B1%B1%E5%85%AC%E5%9C%92",
             "winter": "⭐ 冬季大推",
             "dayPlan": "D1（1/23 六）",
+            "dayGroup": "D1",
             "overlap": "搭 #1 纜車直達"
       },
       {
@@ -652,6 +689,7 @@
             "url": "https://www.google.com/maps/search/?api=1&query=%E6%B2%B3%E5%8F%A3%E6%B9%96%E9%A7%85",
             "winter": "✅ 冬季適合",
             "dayPlan": "D1・D3（交通）",
+            "dayGroup": "SHARED",
             "overlap": "抵達／午餐／租還車樞紐"
       },
       {
@@ -666,6 +704,7 @@
             "url": "https://www.google.com/maps/search/?api=1&query=%E6%B2%B3%E5%8F%A3%E6%B9%96%E9%9F%B3%E6%A5%BD%E3%81%A8%E6%A3%AE%E3%81%AE%E7%BE%8E%E8%A1%93%E9%A4%A8",
             "winter": "✅ 冬季適合",
             "dayPlan": "D1（1/23 六）",
+            "dayGroup": "D1",
             "overlap": "室內抗寒首選（距車站車程 10 分）"
       },
       {
@@ -680,6 +719,7 @@
             "url": "https://www.google.com/maps/search/?api=1&query=%E5%B1%B1%E6%A2%A8%E7%9C%8C%E7%AB%8B%E5%AF%8C%E5%A3%AB%E5%B1%B1%E4%B8%96%E7%95%8C%E9%81%BA%E7%94%A3%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC",
             "winter": "✅ 冬季適合",
             "dayPlan": "D3（1/25 一）",
+            "dayGroup": "D3",
             "overlap": "室內備案／D3 順遊補點"
       },
       {
@@ -694,6 +734,7 @@
             "url": "https://www.google.com/maps/search/?api=1&query=%E5%85%AB%E6%9C%A8%E5%B4%8E%E5%85%AC%E5%9C%92%20%E6%B2%B3%E5%8F%A3%E6%B9%96",
             "winter": "❌ 冬天不適合",
             "dayPlan": "建議排除",
+            "dayGroup": "UNPLANNED",
             "overlap": "非花季且與 #19 大池公園重疊 → 建議排除"
       },
       {
@@ -708,6 +749,7 @@
             "url": "https://www.google.com/maps/search/?api=1&query=%E8%A5%BF%E6%B9%96%E3%81%84%E3%82%84%E3%81%97%E3%81%AE%E9%87%8C%E6%A0%B9%E5%A0%B4",
             "winter": "⭐ 冬季大推",
             "dayPlan": "D2（1/24 日）",
+            "dayGroup": "D2",
             "overlap": "D2 西線核心必去景點"
       },
       {
@@ -722,6 +764,7 @@
             "url": "https://www.google.com/maps/search/?api=1&query=%E9%B3%B4%E6%B2%A2%E6%B0%B7%E7%A9%B4",
             "winter": "⚠️ 冬季留意",
             "dayPlan": "建議排除",
+            "dayGroup": "UNPLANNED",
             "overlap": "與 #9 富岳風穴重複（僅隔 3 分）→ 建議改去 #9 富岳風穴"
       },
       {
@@ -736,6 +779,7 @@
             "url": "https://www.google.com/maps/search/?api=1&query=%E5%AF%8C%E5%B2%B3%E9%A2%A8%E7%A9%B4",
             "winter": "✅ 冬季適合",
             "dayPlan": "D2（1/24 日）",
+            "dayGroup": "D2",
             "overlap": "洞穴二選一首推（取代 #8 鳴澤冰穴）"
       },
       {
@@ -750,6 +794,7 @@
             "url": "https://www.google.com/maps/search/?api=1&query=%E9%81%93%E3%81%AE%E9%A7%85%E3%81%AA%E3%82%8B%E3%81%95%E3%82%8F",
             "winter": "✅ 冬季適合",
             "dayPlan": "彈性／備案",
+            "dayGroup": "UNPLANNED",
             "overlap": "與 #13 朝霧休息站重複 → 僅當回程順路補給"
       },
       {
@@ -764,6 +809,7 @@
             "url": "https://www.google.com/maps/search/?api=1&query=%E6%96%B0%E5%80%89%E5%B1%B1%E6%B5%85%E9%96%93%E5%85%AC%E5%9C%92",
             "winter": "⭐ 冬季大推",
             "dayPlan": "D3（1/25 一）",
+            "dayGroup": "D3",
             "overlap": "D3 週一上午順光必去（避開週末人潮）"
       },
       {
@@ -778,6 +824,7 @@
             "url": "https://www.google.com/maps/search/?api=1&query=%E5%8C%97%E5%8F%A3%E6%9C%AC%E5%AE%AE%E5%86%A8%E5%A3%AB%E6%B5%85%E9%96%93%E7%A5%9E%E7%A4%BE",
             "winter": "✅ 冬季適合",
             "dayPlan": "D3（1/25 一）",
+            "dayGroup": "D3",
             "overlap": "D3 與 #11 新倉山順路串聯"
       },
       {
@@ -792,6 +839,7 @@
             "url": "https://www.google.com/maps/search/?api=1&query=%E9%81%93%E3%81%AE%E9%A7%85%20%E6%9C%9D%E9%9C%A7%E9%AB%98%E5%8E%9F",
             "winter": "⭐ 冬季大推",
             "dayPlan": "D2（1/24 日）",
+            "dayGroup": "D2",
             "overlap": "休息站首選（取代刻意逛 #10）"
       },
       {
@@ -806,6 +854,7 @@
             "url": "https://www.google.com/maps/search/?api=1&query=%E3%81%BE%E3%81%8B%E3%81%84%E3%81%AE%E7%89%A7%E5%A0%B4",
             "winter": "✅ 冬季適合",
             "dayPlan": "D2（1/24 日）",
+            "dayGroup": "D2",
             "overlap": "與 #15 牛奶樂園僅隔 3 分 → 二選一（偏動物＆盪鞦韆選本點）"
       },
       {
@@ -820,6 +869,7 @@
             "url": "https://www.google.com/maps/search/?api=1&query=%E5%AF%8C%E5%A3%AB%E3%83%9F%E3%83%AB%E3%82%AF%E3%83%A9%E3%83%B3%E3%83%89",
             "winter": "⭐ 冬季大推",
             "dayPlan": "D2（1/24 日）",
+            "dayGroup": "D2",
             "overlap": "與 #14 馬飼野僅隔 3 分 → 二選一（想冬季採草莓首推本點）"
       },
       {
@@ -834,6 +884,7 @@
             "url": "https://www.google.com/maps/search/?api=1&query=%E5%B1%B1%E6%A2%A8%E7%9C%8C%E7%AB%8B%E3%83%95%E3%83%A9%E3%83%AF%E3%83%BC%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%20%E3%83%8F%E3%82%A4%E3%82%B8%E3%81%AE%E6%9D%91",
             "winter": "❌ 冬天不適合",
             "dayPlan": "建議排除",
+            "dayGroup": "UNPLANNED",
             "overlap": "冬季非花季且太遠 → 建議排除（僅適合離開河口湖往松本移動日順路）"
       },
       {
@@ -848,6 +899,7 @@
             "url": "https://www.google.com/maps/search/?api=1&query=%E3%83%8B%E3%83%83%E3%83%9D%E3%83%B3%E3%83%AC%E3%83%B3%E3%82%BF%E3%82%AB%E3%83%BC%20%E6%B2%B3%E5%8F%A3%E6%B9%96%E9%A7%85%E5%89%8D",
             "winter": "🚗 租還車據點",
             "dayPlan": "D1・D3（取還車）",
+            "dayGroup": "SHARED",
             "overlap": "D1 14:00 取車 ／ D3 14:00 還車"
       },
       {
@@ -862,6 +914,7 @@
             "url": "https://www.google.com/maps/search/?api=1&query=%E5%B1%B1%E6%A2%A8%E7%9C%8C%E5%8D%97%E9%83%BD%E7%95%99%E9%83%A1%E5%AF%8C%E5%A3%AB%E6%B2%B3%E5%8F%A3%E6%B9%96%E7%94%BA%E8%88%B9%E6%B4%A5605-1",
             "winter": "🏨 預訂住宿",
             "dayPlan": "D1（1/23 六）",
+            "dayGroup": "D1",
             "overlap": "第 1 晚住宿（退房後要通知房東）"
       },
       {
@@ -876,6 +929,7 @@
             "url": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E6%B1%A0%E5%85%AC%E5%9C%92%20%E6%B2%B3%E5%8F%A3%E6%B9%96",
             "winter": "🎆 冬花火會場",
             "dayPlan": "D1（1/23 六）",
+            "dayGroup": "D1",
             "overlap": "D1 晚上 20:00 看煙火（取代 #6 八木崎公園）"
       },
       {
@@ -890,109 +944,122 @@
             "url": "https://www.google.com/maps/search/?api=1&query=%E3%83%9B%E3%83%86%E3%83%AB%E7%BE%8E%E5%AF%8C%E5%A3%AB%E5%9C%92",
             "winter": "🏨 預訂住宿",
             "dayPlan": "D2（1/24 日）",
+            "dayGroup": "D2",
             "overlap": "第 2 晚住宿（含晚餐＆早餐、飯店內看煙火）"
       }
 ];
 
+    // 依天數上色的點對點開車動線（藍=D1、橘=D2、綠=D3、灰=未排入）
     const DRIVE_ROUTES = [
       {
+        day: "D1",
         from: 17,
         to: 4,
         label: "10分",
         time: "約 10 分鐘",
         distance: "約 4.0 公里",
-        detail: "D1 14:00 取車後經河口湖大橋前往北岸音樂與森林美術館。",
+        detail: "【Day 1】14:00 取車後經河口湖大橋前往北岸音樂與森林美術館。",
         color: "#1a73e8"
       },
       {
+        day: "D2",
         from: 18,
         to: 7,
         label: "20分",
         time: "約 18–22 分鐘",
         distance: "約 11 公里",
-        detail: "D2 早上從富士晴 House 出發，經縣道 21 號沿湖往西前往西湖療癒之里根場。",
-        color: "#15803d"
+        detail: "【Day 2】08:30 從富士晴 House 出發，經縣道 21 號沿湖往西前往西湖療癒之里根場。",
+        color: "#ea580c"
       },
       {
+        day: "D2",
         from: 7,
         to: 9,
         label: "5-6分",
         time: "約 5–6 分鐘",
         distance: "約 4.4 公里",
-        detail: "從西湖根場往南穿過青木原樹海即達富岳風穴。",
-        color: "#2e7d32"
+        detail: "【Day 2】從西湖根場往南穿過青木原樹海即達富岳風穴。",
+        color: "#ea580c"
       },
       {
+        day: "D2",
         from: 9,
         to: 13,
         label: "17-20分",
         time: "約 17–20 分鐘",
         distance: "約 15.6 公里",
-        detail: "沿國道 139 號一路往西南直達朝霧高原道之驛。",
-        color: "#c2410c"
+        detail: "【Day 2】沿國道 139 號一路往西南直達朝霧高原道之驛。",
+        color: "#ea580c"
       },
       {
+        day: "D2",
         from: 13,
         to: 14,
         label: "10分",
         time: "約 10 分鐘",
         distance: "約 6.5 公里",
-        detail: "沿國道 139 號繼續往南抵達馬飼野牧場（旁 3 分即為 #15 富士牛奶樂園）。",
+        detail: "【Day 2】沿國道 139 號繼續往南抵達馬飼野牧場（旁 3 分即為 #15 富士牛奶樂園）。",
         color: "#ea580c"
       },
       {
+        day: "D2",
         from: 14,
         to: 15,
         label: "3分",
         time: "約 3 分鐘",
         distance: "約 1.0 公里",
-        detail: "兩大朝霧牧場幾乎相鄰，建議二選一即可（冬天想採草莓推 #15）。",
+        detail: "【Day 2】兩大朝霧牧場相距僅 3 分鐘，建議二選一（1 月想採草莓首推 #15）。",
         color: "#ea580c"
       },
       {
-        from: 10,
+        day: "D2",
+        from: 13,
         to: 20,
-        label: "18-20分",
-        time: "約 18–20 分鐘",
-        distance: "約 10 公里",
-        detail: "D2 下午自朝霧高原回河口湖，經鳴澤道之驛接河口湖南岸／東岸至美富士園。",
-        color: "#0f766e"
+        label: "35-40分",
+        time: "約 35–40 分鐘（從牧場返程約 50 分）",
+        distance: "約 27 公里",
+        detail: "【Day 2】下午自朝霧高原沿國道 139 號返回河口湖入住美富士園（中途可順停灰色點 #10 鳴澤道之驛）。",
+        color: "#ea580c"
       },
       {
+        day: "D3",
         from: 20,
         to: 11,
         label: "10分",
         time: "約 10 分鐘",
         distance: "約 4.8 公里",
-        detail: "D3 早上從美富士園出發往東前往新倉山淺間公園（週一上午順光）。",
-        color: "#b91c1c"
+        detail: "【Day 3】08:45 從美富士園出發往東前往新倉山淺間公園（週一上午順光）。",
+        color: "#15803d"
       },
       {
+        day: "D3",
         from: 11,
         to: 12,
         label: "8-10分",
         time: "約 8–10 分鐘",
         distance: "約 3.5 公里",
-        detail: "富士吉田市內往南順遊北口本宮冨士淺間神社。",
-        color: "#dc2626"
+        detail: "【Day 3】富士吉田市內往南順遊北口本宮冨士淺間神社。",
+        color: "#15803d"
       },
       {
+        day: "D3",
         from: 12,
         to: 5,
         label: "10分",
         time: "約 10 分鐘",
         distance: "約 3.8 公里",
-        detail: "從北口淺間神社回河口湖方向，順路經富士山世界遺產中心（山梨館）再回站前還車。",
-        color: "#1d4ed8"
+        detail: "【Day 3】回河口湖方向順遊富士山世界遺產中心（山梨館），再往北 5 分即回車站還車。",
+        color: "#15803d"
       },
       {
+        day: "UNPLANNED",
         from: 3,
         to: 16,
         label: "45-60分",
         time: "高速約 45–60 分鐘（一般道約 1.5 小時）",
         distance: "約 60 公里",
-        detail: "海蒂村位於北杜市，單程需 1 小時且 1 月非花季，不建議在 14:00 還車前來回拉車。",
-        color: "#7b1fa2"
+        detail: "【未排入】海蒂村位於北杜市，單程需 1 小時且 1 月非花季，不建議在還車前來回拉車。",
+        color: "#94a3b8"
       }
     ];
 
@@ -1016,8 +1083,24 @@
     baseLayers["日本淡色地圖（國土地理院）"].addTo(map);
     L.control.layers(baseLayers, null, { position: "topright", collapsed: false }).addTo(map);
 
-    const activeRegions = new Set(Object.keys(REGION_COLORS));
-    let activeDayMode = "all"; // all | rec | D1 | D2 | D3 | exclude
+    // 左下角浮動圖例：一眼看懂每天顏色與灰色未排入點
+    const legendCtrl = L.control({ position: "bottomleft" });
+    legendCtrl.onAdd = function () {
+      const div = L.DomUtil.create("div", "map-legend");
+      div.innerHTML = `
+        <div class="legend-title">各天行程圖釘配色</div>
+        <div class="legend-row"><span class="legend-dot" style="background:#1a73e8;"></span><strong>Day 1（1/23 六）</strong>湖畔・美術館・冬花火</div>
+        <div class="legend-row"><span class="legend-dot" style="background:#ea580c;"></span><strong>Day 2（1/24 日）</strong>西湖・風穴・朝霧高原</div>
+        <div class="legend-row"><span class="legend-dot" style="background:#15803d;"></span><strong>Day 3（1/25 一）</strong>富士吉田順光・還車</div>
+        <div class="legend-row"><span class="legend-dot sq" style="background:linear-gradient(135deg,#1a73e8 50%,#15803d 50%);"></span><strong>D1・D3 共用</strong>河口湖站／租還車</div>
+        <div class="legend-row"><span class="legend-dot dashed" style="background:#94a3b8;"></span><span style="color:#64748b;">未排進行程（排除／順路備案）</span></div>
+      `;
+      L.DomEvent.disableClickPropagation(div);
+      return div;
+    };
+    legendCtrl.addTo(map);
+
+    let activeDayMode = "all"; // all | planned | D1 | D2 | D3 | unplanned
     let showDriveRoutes = true;
 
     const spotLayerGroup = L.layerGroup().addTo(map);
@@ -1027,8 +1110,17 @@
     function isBookingSpot(spot) {
       return spot.region === "預訂據點（住宿・租車・煙火）";
     }
-    function isExcludedSpot(spot) {
-      return (spot.dayPlan || "").includes("建議排除") || (spot.winter || "").includes("冬天不適合");
+    function isUnplanned(spot) {
+      return spot.dayGroup === "UNPLANNED";
+    }
+    function getSpotBg(spot) {
+      if (spot.dayGroup === "SHARED") {
+        return "linear-gradient(135deg, #1a73e8 50%, #15803d 50%)";
+      }
+      return (DAY_META[spot.dayGroup] && DAY_META[spot.dayGroup].color) || "#94a3b8";
+    }
+    function getSpotSolidColor(spot) {
+      return (DAY_META[spot.dayGroup] && DAY_META[spot.dayGroup].color) || "#94a3b8";
     }
     function getWinterPillClass(winter) {
       if (!winter) return "pill-ok";
@@ -1038,6 +1130,13 @@
       if (winter.includes("住宿") || winter.includes("租還車") || winter.includes("煙火") || winter.includes("花火")) return "pill-anchor";
       return "pill-ok";
     }
+    function getDayPillClass(dayGroup) {
+      if (dayGroup === "D1") return "pill-d1";
+      if (dayGroup === "D2") return "pill-d2";
+      if (dayGroup === "D3") return "pill-d3";
+      if (dayGroup === "SHARED") return "pill-shared";
+      return "pill-gray";
+    }
     function getPinEmoji(spot) {
       if ((spot.winter || "").includes("住宿")) return "🏨";
       if ((spot.winter || "").includes("租還車")) return "🚗";
@@ -1046,47 +1145,43 @@
     }
 
     function matchesDayMode(spot) {
-      const dp = spot.dayPlan || "";
       if (activeDayMode === "all") return true;
-      if (activeDayMode === "rec") return !isExcludedSpot(spot);
-      if (activeDayMode === "exclude") return isExcludedSpot(spot);
-      if (activeDayMode === "D1") return dp.includes("D1");
-      if (activeDayMode === "D2") return dp.includes("D2") || spot.id === 18 || spot.id === 10;
-      if (activeDayMode === "D3") return dp.includes("D3") || spot.id === 20;
+      if (activeDayMode === "planned") return !isUnplanned(spot);
+      if (activeDayMode === "unplanned") return isUnplanned(spot);
+      if (activeDayMode === "D1") return spot.dayGroup === "D1" || spot.dayGroup === "SHARED";
+      if (activeDayMode === "D2") return spot.dayGroup === "D2" || spot.id === 18;
+      if (activeDayMode === "D3") return spot.dayGroup === "D3" || spot.dayGroup === "SHARED" || spot.id === 20;
       return true;
     }
 
-    function isSpotVisible(spot) {
-      return activeRegions.has(spot.region) && matchesDayMode(spot);
-    }
-
-    function createPinIcon(spot, color) {
+    function createPinIcon(spot) {
       const booking = isBookingSpot(spot);
-      const excluded = isExcludedSpot(spot);
-      const cls = "pin-marker" + (booking ? " pin-booking" : "") + (excluded ? " pin-excluded" : "");
+      const unplanned = isUnplanned(spot);
+      const cls = "pin-marker" + (booking ? " pin-booking" : "") + (unplanned ? " pin-unplanned" : "");
       const label = booking ? getPinEmoji(spot) : spot.id;
-      const xBadge = excluded ? '<span class="pin-x">✕</span>' : '';
-      const size = booking ? 32 : 28;
+      const size = booking ? 32 : (unplanned ? 26 : 29);
+      const bg = getSpotBg(spot);
       return L.divIcon({
         className: "",
-        html: `<div class="${cls}" style="background:${color};">${label}${xBadge}</div>`,
+        html: `<div class="${cls}" style="background:${bg};">${label}</div>`,
         iconSize: [size, size],
         iconAnchor: [size / 2, size / 2],
         popupAnchor: [0, -size / 2]
       });
     }
 
-    function buildPopupHtml(spot, color) {
+    function buildPopupHtml(spot) {
+      const color = getSpotSolidColor(spot);
       const wCls = getWinterPillClass(spot.winter);
-      const dCls = isExcludedSpot(spot) ? "pill-exclude" : "pill-day";
-      const ovCls = isExcludedSpot(spot) ? "overlap-box is-bad" : "overlap-box";
+      const dCls = getDayPillClass(spot.dayGroup);
+      const ovCls = isUnplanned(spot) ? "overlap-box is-gray" : "overlap-box";
       return `
         <div class="popup-wrap">
           <div class="popup-title">${spot.id}. ${spot.name}</div>
           <div class="popup-jp">${spot.jp}</div>
           <div class="meta-pills">
-            ${spot.winter ? `<span class="pill ${wCls}">${spot.winter}</span>` : ""}
             ${spot.dayPlan ? `<span class="pill ${dCls}">${spot.dayPlan}</span>` : ""}
+            ${spot.winter ? `<span class="pill ${wCls}">${spot.winter}</span>` : ""}
           </div>
           ${spot.overlap ? `<div class="${ovCls}">${spot.overlap}</div>` : ""}
           <div class="popup-note" style="border-left-color:${color};">${spot.note}</div>
@@ -1098,12 +1193,11 @@
     const spotById = Object.fromEntries(SPOTS.map((s) => [s.id, s]));
 
     SPOTS.forEach((spot) => {
-      const color = REGION_COLORS[spot.region] || "#475569";
       const marker = L.marker([spot.lat, spot.lng], {
-        icon: createPinIcon(spot, color),
-        zIndexOffset: isBookingSpot(spot) ? 500 : (isExcludedSpot(spot) ? -100 : 100)
+        icon: createPinIcon(spot),
+        zIndexOffset: isUnplanned(spot) ? -200 : (isBookingSpot(spot) ? 400 : 150)
       });
-      marker.bindPopup(buildPopupHtml(spot, color), {
+      marker.bindPopup(buildPopupHtml(spot), {
         autoPan: true,
         autoPanPaddingTopLeft: [40, 40],
         autoPanPaddingBottomRight: [40, 40]
@@ -1123,9 +1217,8 @@
     function focusSpot(id) {
       const spot = spotById[id];
       if (!spot) return;
-      if (!isSpotVisible(spot)) {
+      if (!matchesDayMode(spot)) {
         activeDayMode = "all";
-        activeRegions.add(spot.region);
         syncDayButtons();
         renderAll();
       }
@@ -1136,13 +1229,20 @@
     }
     window.focusSpot = focusSpot;
 
+    function routeMatchesMode(route) {
+      if (activeDayMode === "all") return true;
+      if (activeDayMode === "planned") return route.day !== "UNPLANNED";
+      if (activeDayMode === "unplanned") return route.day === "UNPLANNED";
+      return route.day === activeDayMode;
+    }
+
     function renderMapLayers() {
       spotLayerGroup.clearLayers();
       driveRouteGroup.clearLayers();
 
       const visibleIds = new Set();
       SPOTS.forEach((spot) => {
-        if (isSpotVisible(spot)) {
+        if (matchesDayMode(spot)) {
           markers[spot.id].addTo(spotLayerGroup);
           visibleIds.add(spot.id);
         }
@@ -1150,6 +1250,7 @@
 
       if (showDriveRoutes) {
         DRIVE_ROUTES.forEach((route) => {
+          if (!routeMatchesMode(route)) return;
           if (!visibleIds.has(route.from) || !visibleIds.has(route.to)) return;
           const a = spotById[route.from];
           const b = spotById[route.to];
@@ -1165,8 +1266,8 @@
           `;
           L.polyline([[a.lat, a.lng], [b.lat, b.lng]], {
             color: route.color,
-            weight: 2.6,
-            opacity: 0.76,
+            weight: route.day === "UNPLANNED" ? 2 : 3,
+            opacity: route.day === "UNPLANNED" ? 0.55 : 0.82,
             dashArray: "6, 7"
           }).bindPopup(popupHtml).addTo(driveRouteGroup);
 
@@ -1175,7 +1276,7 @@
           L.marker([midLat, midLng], {
             icon: L.divIcon({
               className: "drive-pill-wrap",
-              html: `<div class="drive-pill" style="border-color:${route.color};">${route.label}</div>`,
+              html: `<div class="drive-pill" style="border-color:${route.color};color:${route.day === "UNPLANNED" ? "#64748b" : "#0f172a"};">${route.label}</div>`,
               iconSize: [72, 20],
               iconAnchor: [36, 10]
             })
@@ -1184,65 +1285,48 @@
       }
     }
 
-    function renderFilters() {
-      const container = document.getElementById("filters");
-      container.innerHTML = "";
-      Object.entries(REGION_COLORS).forEach(([region, color]) => {
-        const count = SPOTS.filter((s) => s.region === region).length;
-        if (count === 0) return;
-        const chip = document.createElement("button");
-        chip.type = "button";
-        chip.className = "chip" + (activeRegions.has(region) ? "" : " off");
-        chip.innerHTML = `<span class="dot" style="background:${color};"></span>${region} (${count})`;
-        chip.addEventListener("click", () => {
-          if (activeRegions.has(region)) activeRegions.delete(region);
-          else activeRegions.add(region);
-          renderAll();
-        });
-        container.appendChild(chip);
-      });
-    }
-
     function renderList() {
       const list = document.getElementById("spot-list");
       list.innerHTML = "";
-      Object.entries(REGION_COLORS).forEach(([region, color]) => {
-        if (!activeRegions.has(region)) return;
-        const groupSpots = SPOTS.filter((s) => s.region === region && matchesDayMode(s));
+      const groupOrder = ["D1", "D2", "D3", "SHARED", "UNPLANNED"];
+      groupOrder.forEach((gk) => {
+        const groupSpots = SPOTS.filter((s) => s.dayGroup === gk && matchesDayMode(s));
         if (groupSpots.length === 0) return;
 
+        const meta = DAY_META[gk];
         const title = document.createElement("div");
-        title.className = "region-title";
-        title.innerHTML = `<span class="dot" style="background:${color};"></span>${region}（${groupSpots.length}）`;
+        title.className = "group-title";
+        title.style.borderLeftColor = meta.color;
+        title.innerHTML = `<span>${meta.label}</span><span style="color:#64748b;font-weight:600;">${groupSpots.length} 點</span>`;
         list.appendChild(title);
 
         groupSpots.forEach((spot) => {
-          const excluded = isExcludedSpot(spot);
+          const unplanned = isUnplanned(spot);
           const booking = isBookingSpot(spot);
           const wCls = getWinterPillClass(spot.winter);
-          const dCls = excluded ? "pill-exclude" : "pill-day";
-          const ovCls = excluded ? "overlap-box is-bad" : "overlap-box";
+          const dCls = getDayPillClass(spot.dayGroup);
+          const ovCls = unplanned ? "overlap-box is-gray" : "overlap-box";
           const badgeText = booking ? getPinEmoji(spot) : spot.id;
 
           const card = document.createElement("div");
-          card.className = "card" + (excluded ? " is-excluded" : "");
+          card.className = "card" + (unplanned ? " is-unplanned" : "");
           card.dataset.id = spot.id;
           card.innerHTML = `
             <div class="card-top">
-              <div class="badge ${booking ? "booking-badge" : ""}" style="background:${color};">${badgeText}</div>
+              <div class="badge ${booking ? "booking-badge" : ""}" style="background:${getSpotBg(spot)};">${badgeText}</div>
               <div>
                 <div class="card-name">${spot.id}. ${spot.name}</div>
                 <div class="card-jp">${spot.jp}</div>
               </div>
             </div>
             <div class="meta-pills">
-              ${spot.winter ? `<span class="pill ${wCls}">${spot.winter}</span>` : ""}
               ${spot.dayPlan ? `<span class="pill ${dCls}">${spot.dayPlan}</span>` : ""}
+              ${spot.winter ? `<span class="pill ${wCls}">${spot.winter}</span>` : ""}
             </div>
             ${spot.overlap ? `<div class="${ovCls}">${spot.overlap}</div>` : ""}
             <div class="card-note">${spot.note}</div>
             <div class="card-actions">
-              <span class="tag">${spot.category}</span>
+              <span class="tag">${spot.region}・${spot.category}</span>
               <a class="gmaps-link" href="${spot.url}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Google Maps ↗</a>
             </div>
           `;
@@ -1253,7 +1337,7 @@
     }
 
     function fitVisibleSpots() {
-      const vis = SPOTS.filter((s) => isSpotVisible(s));
+      const vis = SPOTS.filter((s) => matchesDayMode(s));
       if (vis.length === 0) return;
       const bounds = L.latLngBounds(vis.map((s) => [s.lat, s.lng]));
       map.fitBounds(bounds.pad(0.16), { maxZoom: 14 });
@@ -1277,7 +1361,6 @@
 
     function applyDayMode(mode) {
       activeDayMode = mode;
-      Object.keys(REGION_COLORS).forEach((r) => activeRegions.add(r));
       syncDayButtons();
       renderAll();
       if (mode === "all") fitView(false);
@@ -1286,7 +1369,6 @@
     window.applyDayMode = applyDayMode;
 
     function renderAll() {
-      renderFilters();
       renderList();
       renderMapLayers();
     }
