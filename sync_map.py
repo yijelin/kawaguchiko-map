@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""從河口湖景點清單.csv 單一資料來源，一鍵同步產生 KML、河口湖地圖預覽.html 與 index.html。
+"""從各行程階段的 CSV 單一資料來源，一鍵同步產生各段 KML、河口湖地圖預覽.html 與 index.html。
 
-依「行程天數」自動配色（D1 藍 / D2 橘 / D3 綠 / D1・D3 共用據點 / 未排入灰色），
-讓地圖一眼就能看懂各天動線與未排入點位。
+支援多行程階段切換（目前包含：東京前 3 天、河口湖 3 天 2 夜，未來可輕鬆擴充松本／栂池等階段），
+依「行程天數」自動配色（D1 藍 / D2 橘 / D3 綠 / 共用據點 / 備用灰色），
+並將「餐廳／甜點」以獨立白底彩框圖釘區隔，避免與景點混淆。
 
 使用方式（免安裝第三方套件）：
     python3 sync_map.py
@@ -16,27 +17,184 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-CSV_PATH = ROOT / "河口湖景點清單.csv"
-KML_PATH = ROOT / "河口湖景點地圖.kml"
 PREVIEW_HTML_PATH = ROOT / "河口湖地圖預覽.html"
 INDEX_HTML_PATH = ROOT / "index.html"
 
-# 依行程天數分類配色：(HTML Hex, KML aabbggrr, KML styleId, 顯示名稱)
-DAY_GROUP_STYLES = {
-    "D1":       ("#1a73e8", "ffe8731a", "style-d1",       "Day 1（1/23 六）"),
-    "D2":       ("#ea580c", "ff0c58ea", "style-d2",       "Day 2（1/24 日）"),
-    "D3":       ("#15803d", "ff3d8015", "style-d3",       "Day 3（1/25 一）"),
-    "SHARED":   ("#0284c7", "ffc78402", "style-shared",   "D1・D3 共用據點"),
-    "UNPLANNED":("#94a3b8", "ffb8a394", "style-unplanned","未排進行程（排除／順路備案）"),
+# 統一的各天配色（HTML Hex, KML aabbggrr, KML styleId）
+BASE_COLORS = {
+    "D1":        ("#1a73e8", "ffe8731a", "style-d1"),
+    "D2":        ("#ea580c", "ff0c58ea", "style-d2"),
+    "D3":        ("#15803d", "ff3d8015", "style-d3"),
+    "SHARED":    ("#0284c7", "ffc78402", "style-shared"),
+    "UNPLANNED": ("#94a3b8", "ffb8a394", "style-unplanned"),
 }
+
+# 多階段行程設定（未來新增松本／栂池等行程只需在此擴充一個項目與對應 CSV）
+LEG_CONFIGS = [
+    {
+        "id": "tokyo",
+        "tabLabel": "🗼 東京 (1/20–22)",
+        "title": "東京前 3 天行程地圖",
+        "subtitle": "依天數配色：🔵 D1 新宿/東京站 ｜ 🟠 D2 江之島/鎌倉 ｜ 🟢 D3 淺草/台場 ｜ ⚪ 備用 ｜ 🍽️ 餐廳",
+        "csv": "東京景點清單.csv",
+        "kml": "東京景點地圖.kml",
+        "remoteRegion": "成田機場（遠程）",
+        "coreBtnPrefix": "市區＆江之島",
+        "allBtnPrefix": "全部含成田機場",
+        "routeBtnLabel": "🚆 動線",
+        "itinTabLabel": "📅 東京 3 天行程",
+        "dayLabels": {
+            "D1": "Day 1（1/20 三）",
+            "D2": "Day 2（1/21 四）",
+            "D3": "Day 3（1/22 五）",
+            "SHARED": "D1–D3 住宿據點",
+            "UNPLANNED": "備用景點／餐廳（最右欄備案）",
+        },
+        "dayFilters": [
+            {"mode": "all", "label": "全部"},
+            {"mode": "planned", "label": "✅ 排定行程"},
+            {"mode": "D1", "label": "D1 (1/20)", "dot": "#1a73e8"},
+            {"mode": "D2", "label": "D2 (1/21)", "dot": "#ea580c"},
+            {"mode": "D3", "label": "D3 (1/22)", "dot": "#15803d"},
+            {"mode": "unplanned", "label": "備用景點", "dot": "#94a3b8"},
+            {"mode": "food_only", "label": "🍽️ 只看餐廳"},
+        ],
+        "legendRows": [
+            {"dotStyle": "background:#1a73e8;", "strong": "Day 1（1/20 三）", "text": "成田・新宿・東京車站夜景"},
+            {"dotStyle": "background:#ea580c;", "strong": "Day 2（1/21 四）", "text": "江之島・鎌倉長谷寺・大佛"},
+            {"dotStyle": "background:#15803d;", "strong": "Day 3（1/22 五）", "text": "明治神宮・淺草・水上巴士・台場"},
+            {"dotClass": "sq", "dotStyle": "background:linear-gradient(135deg,#1a73e8 50%,#15803d 50%);", "strong": "住宿據點", "text": "NY Hotel 1 Shinjuku"},
+            {"dotClass": "dashed", "dotStyle": "background:#94a3b8;", "strong": "", "text": "備用景點（增上寺・鐵塔・皇居）", "muted": True},
+            {"dotClass": "food", "dotStyle": "background:#ffffff;border:2px solid #ea580c;", "strong": "🍽️ / 🍡 餐廳甜點", "text": "白底彩框（框色＝該日）"},
+        ],
+        "routes": [
+            {
+                "day": "D1", "fromName": "成田國際機場 第2航廈", "toName": "NY Hotel 1 Shinjuku（新宿住宿）",
+                "label": "Skyliner/N'EX", "time": "約 75–90 分鐘", "distance": "約 75 公里",
+                "detail": "【Day 1】14:00 搭 Skyliner 或 N'EX 前往新宿住宿放行李（新宿三丁目 E1 出口最近）。",
+                "color": "#1a73e8", "mode": "transit",
+            },
+            {
+                "day": "D1", "fromName": "NY Hotel 1 Shinjuku（新宿住宿）", "toName": "東京車站・丸之內冬季燈飾",
+                "label": "丸之內線 18分", "time": "約 18 分鐘", "distance": "約 7 公里",
+                "detail": "【Day 1】17:00 前往東京車站晚餐，18:30–19:30 逛 KITTE／新丸之內大廈看車站夜景＋行幸通冬季點燈。",
+                "color": "#1a73e8", "mode": "transit",
+            },
+            {
+                "day": "UNPLANNED", "fromName": "NY Hotel 1 Shinjuku（新宿住宿）", "toName": "增上寺",
+                "label": "備選・大江戶線", "time": "約 25 分鐘", "distance": "約 6.5 公里",
+                "detail": "【Day 1 備選】新宿西口搭都營大江戶線至大門站步行 5 分→增上寺＋芝公園＋東京鐵塔。",
+                "color": "#94a3b8", "mode": "transit",
+            },
+            {
+                "day": "D2", "fromName": "NY Hotel 1 Shinjuku（新宿住宿）", "toName": "江之島弁天橋＆仲見世商店街",
+                "label": "JR+單軌 75分", "time": "約 75 分鐘（JR 50分＋單軌 14分）", "distance": "約 55 公里",
+                "detail": "【Day 2】新宿搭 JR 湘南新宿線（08:24 或 08:41）至大船站（¥918），轉湘南懸吊式單軌電車至江之島。",
+                "color": "#ea580c", "mode": "transit",
+            },
+            {
+                "day": "D2", "fromName": "江之島弁天橋＆仲見世商店街", "toName": "鎌倉高校前站（江之電）",
+                "label": "江之電 5分", "time": "約 5 分鐘", "distance": "約 2 公里",
+                "detail": "【Day 2】午餐後搭江之電沿海岸線前往鎌倉高校前站。",
+                "color": "#ea580c", "mode": "transit",
+            },
+            {
+                "day": "D2", "fromName": "鎌倉高校前站（江之電）", "toName": "長谷寺",
+                "label": "江之電 10分", "time": "約 10 分鐘", "distance": "約 3.5 公里",
+                "detail": "【Day 2】14:00 抵達長谷站步行赴長谷寺（參觀約 1 小時）。",
+                "color": "#ea580c", "mode": "transit",
+            },
+            {
+                "day": "D2", "fromName": "長谷寺", "toName": "高德院（鎌倉大佛）",
+                "label": "步行 8分", "time": "步行約 8 分鐘", "distance": "約 0.6 公里",
+                "detail": "【Day 2】15:30 參觀鎌倉大佛（約 30 分），隨後赴鎌倉站搭 16:29 JR 返回新宿。",
+                "color": "#ea580c", "mode": "walking",
+            },
+            {
+                "day": "D3", "fromName": "NY Hotel 1 Shinjuku（新宿住宿）", "toName": "明治神宮",
+                "label": "副都心線 10分", "time": "約 10 分鐘", "distance": "約 2.8 公里",
+                "detail": "【Day 3】09:00 出發，新宿三丁目搭東京 Metro 副都心線直達明治神宮前〈原宿〉站。",
+                "color": "#15803d", "mode": "transit",
+            },
+            {
+                "day": "D3", "fromName": "明治神宮", "toName": "淺草寺（雷門・仲見世通・本堂・五重塔）＆淺草神社",
+                "label": "JR+銀座線 35分", "time": "約 30–35 分鐘", "distance": "約 11 公里",
+                "detail": "【Day 3】10:30 原宿搭 JR 山手線轉神田→東京 Metro 銀座線直達淺草站，11:30 淺草午餐。",
+                "color": "#15803d", "mode": "transit",
+            },
+            {
+                "day": "D3", "fromName": "隅田公園＆吾妻橋水上巴士乘船處", "toName": "台場海濱公園・彩虹大橋＆自由女神像",
+                "label": "水上巴士 50分", "time": "約 50–60 分鐘", "distance": "約 10 公里",
+                "detail": "【Day 3】14:10 吾妻橋搭水上巴士沿隅田川直航台場海濱公園，15:10 抵達台場。",
+                "color": "#15803d", "mode": "transit",
+            },
+            {
+                "day": "D3", "fromName": "AQUA CiTY 台場", "toName": "NY Hotel 1 Shinjuku（新宿住宿）",
+                "label": "回新宿 30-45分", "time": "臨海線直通約 30 分／百合海鷗轉車約 45 分", "distance": "約 13 公里",
+                "detail": "【Day 3】19:00 回程：可搭百合海鷗號轉銀座線＋丸之內線直達新宿三丁目，或走至東京 Teleport 站搭臨海線直通 JR 埼京線至新宿。",
+                "color": "#15803d", "mode": "transit",
+            },
+        ],
+    },
+    {
+        "id": "kawaguchiko",
+        "tabLabel": "🗻 河口湖 (1/23–25)",
+        "title": "河口湖冬季行程地圖",
+        "subtitle": "依天數配色：🔵 Day 1 ｜ 🟠 Day 2 ｜ 🟢 Day 3 ｜ ⚪ 未排進行程",
+        "csv": "河口湖景點清單.csv",
+        "kml": "河口湖景點地圖.kml",
+        "remoteRegion": "北杜市（遠程）",
+        "coreBtnPrefix": "河口湖＆朝霧",
+        "allBtnPrefix": "全部含海蒂村",
+        "routeBtnLabel": "🚗 車程",
+        "itinTabLabel": "📅 河口湖 3 天行程",
+        "dayLabels": {
+            "D1": "Day 1（1/23 六）",
+            "D2": "Day 2（1/24 日）",
+            "D3": "Day 3（1/25 一）",
+            "SHARED": "D1・D3 共用據點",
+            "UNPLANNED": "未排進行程（排除／順路備案）",
+        },
+        "dayFilters": [
+            {"mode": "all", "label": "全部"},
+            {"mode": "planned", "label": "✅ 排定行程"},
+            {"mode": "D1", "label": "D1 (1/23)", "dot": "#1a73e8"},
+            {"mode": "D2", "label": "D2 (1/24)", "dot": "#ea580c"},
+            {"mode": "D3", "label": "D3 (1/25)", "dot": "#15803d"},
+            {"mode": "unplanned", "label": "未排入", "dot": "#94a3b8"},
+        ],
+        "legendRows": [
+            {"dotStyle": "background:#1a73e8;", "strong": "Day 1（1/23 六）", "text": "湖畔・美術館・冬花火"},
+            {"dotStyle": "background:#ea580c;", "strong": "Day 2（1/24 日）", "text": "西湖・風穴・朝霧高原"},
+            {"dotStyle": "background:#15803d;", "strong": "Day 3（1/25 一）", "text": "富士吉田順光・還車"},
+            {"dotClass": "sq", "dotStyle": "background:linear-gradient(135deg,#1a73e8 50%,#15803d 50%);", "strong": "D1・D3 共用", "text": "河口湖站／租還車"},
+            {"dotClass": "dashed", "dotStyle": "background:#94a3b8;", "strong": "", "text": "未排進行程（排除／順路備案）", "muted": True},
+        ],
+        "routes": [
+            {"day": "D1", "from": 17, "to": 4, "label": "8-10分", "time": "約 8–10 分鐘", "distance": "約 4.5 公里", "detail": "【Day 1】14:00 ニッポンレンタカー取車後沿湖岸往北至河口湖音樂與森林美術館。", "color": "#1a73e8", "mode": "driving"},
+            {"day": "D1", "from": 4, "to": 18, "label": "6-8分", "time": "約 6–8 分鐘", "distance": "約 3.2 公里", "detail": "【Day 1】16:45 離開美術館前往富士晴 House B棟入住（旁有大超市補給）。", "color": "#1a73e8", "mode": "driving"},
+            {"day": "D1", "from": 18, "to": 19, "label": "5分", "time": "約 5 分鐘（步行約 15 分）", "distance": "約 1.8 公里", "detail": "【Day 1】20:00–20:20 冬季花火主會場（建議 19:30 出發）。", "color": "#1a73e8", "mode": "driving"},
+            {"day": "D2", "from": 18, "to": 7, "label": "20分", "time": "約 20 分鐘", "distance": "約 11 公里", "detail": "【Day 2】08:30 富士晴 House 退房往西直奔西湖療癒之里根場。", "color": "#ea580c", "mode": "driving"},
+            {"day": "D2", "from": 7, "to": 9, "label": "5-6分", "time": "約 5–6 分鐘", "distance": "約 3.5 公里", "detail": "【Day 2】根場南下樹海道路至富岳風穴（平緩好走、看冰柱）。", "color": "#ea580c", "mode": "driving"},
+            {"day": "D2", "from": 9, "to": 13, "label": "17-20分", "time": "約 17–20 分鐘", "distance": "約 14 公里", "detail": "【Day 2】沿國道 139 號南下至道の駅朝霧高原（午餐＋正面富士山）。", "color": "#ea580c", "mode": "driving"},
+            {"day": "D2", "from": 13, "to": 15, "label": "10分", "time": "約 10 分鐘", "distance": "約 7.5 公里", "detail": "【Day 2】13:00 前往富士牛奶樂園（1 月溫室採草莓＋冰淇淋，需預約）。", "color": "#ea580c", "mode": "driving"},
+            {"day": "D2", "from": 15, "to": 14, "label": "3分", "time": "約 3 分鐘", "distance": "約 1.5 公里", "detail": "【Day 2】兩大朝霧牧場相距僅 3 分鐘，建議二選一（1 月想採草莓首推 #15）。", "color": "#ea580c", "mode": "driving"},
+            {"day": "D2", "from": 13, "to": 20, "label": "35-40分", "time": "約 35–40 分鐘（從牧場返程約 50 分）", "distance": "約 27 公里", "detail": "【Day 2】下午自朝霧高原沿國道 139 號返回河口湖入住美富士園（中途可順停灰色點 #10 鳴澤道之驛）。", "color": "#ea580c", "mode": "driving"},
+            {"day": "D3", "from": 20, "to": 11, "label": "10分", "time": "約 10 分鐘", "distance": "約 4.8 公里", "detail": "【Day 3】08:45 從美富士園出發往東前往新倉山淺間公園（週一上午順光）。", "color": "#15803d", "mode": "driving"},
+            {"day": "D3", "from": 11, "to": 12, "label": "8-10分", "time": "約 8–10 分鐘", "distance": "約 3.5 公里", "detail": "【Day 3】富士吉田市內往南順遊北口本宮冨士淺間神社。", "color": "#15803d", "mode": "driving"},
+            {"day": "D3", "from": 12, "to": 5, "label": "10分", "time": "約 10 分鐘", "distance": "約 3.8 公里", "detail": "【Day 3】回河口湖方向順遊富士山世界遺產中心（山梨館），再往北 5 分即回車站還車。", "color": "#15803d", "mode": "driving"},
+            {"day": "UNPLANNED", "from": 3, "to": 16, "label": "45-60分", "time": "高速約 45–60 分鐘（一般道約 1.5 小時）", "distance": "約 60 公里", "detail": "【未排入】海蒂村位於北杜市，單程需 1 小時且 1 月非花季，不建議在還車前來回拉車。", "color": "#94a3b8", "mode": "driving"},
+        ],
+    },
+]
 
 
 def classify_day_group(day_plan: str, winter: str) -> str:
     dp = (day_plan or "").strip()
     w = (winter or "").strip()
-    if "建議排除" in dp or "彈性" in dp or "備案" in dp or "冬天不適合" in w or not dp:
+    if "建議排除" in dp or "彈性" in dp or "備案" in dp or "備選" in dp or "冬天不適合" in w or not dp:
         return "UNPLANNED"
-    if "D1" in dp and "D3" in dp:
+    if "共用" in dp or ("D1" in dp and "D3" in dp):
         return "SHARED"
     if "D1" in dp:
         return "D1"
@@ -47,9 +205,21 @@ def classify_day_group(day_plan: str, winter: str) -> str:
     return "UNPLANNED"
 
 
-def load_spots():
+def detect_item_type(row: dict) -> str:
+    raw = (row.get("類型") or "").strip().lower()
+    if raw in ("spot", "food", "anchor"):
+        return raw
+    region = (row.get("區域") or "").strip()
+    if region.startswith("預訂據點") or "住宿據點" in region:
+        return "anchor"
+    return "spot"
+
+
+def load_leg_spots(cfg: dict):
+    csv_path = ROOT / cfg["csv"]
     spots = []
-    with CSV_PATH.open("r", encoding="utf-8-sig", newline="") as f:
+    spot_num = 0
+    with csv_path.open("r", encoding="utf-8-sig", newline="") as f:
         reader = csv.DictReader(f)
         for idx, row in enumerate(reader, start=1):
             name = (row.get("名稱") or "").strip()
@@ -66,11 +236,20 @@ def load_spots():
             day_plan = (row.get("建議安排") or "").strip()
             overlap = (row.get("重複／取捨說明") or "").strip()
             day_group = classify_day_group(day_plan, winter)
+            item_type = detect_item_type(row)
             if not url:
                 url = "https://www.google.com/maps/search/?api=1&query=" + urllib.parse.quote(jp)
+
+            display_num = None
+            if item_type != "food":
+                spot_num += 1
+                display_num = spot_num
+
             spots.append(
                 {
                     "id": idx,
+                    "displayNum": display_num,
+                    "itemType": item_type,
                     "name": name,
                     "jp": jp,
                     "region": region,
@@ -88,16 +267,40 @@ def load_spots():
     return spots
 
 
-def write_kml(spots):
+def resolve_routes(cfg: dict, spots: list):
+    by_name = {s["name"]: s["id"] for s in spots}
+    resolved = []
+    for r in cfg.get("routes", []):
+        fr = r.get("from") or by_name.get(r.get("fromName", ""))
+        to = r.get("to") or by_name.get(r.get("toName", ""))
+        if not fr or not to:
+            continue
+        resolved.append(
+            {
+                "day": r["day"],
+                "from": fr,
+                "to": to,
+                "label": r["label"],
+                "time": r["time"],
+                "distance": r["distance"],
+                "detail": r["detail"],
+                "color": r["color"],
+                "mode": r.get("mode", "driving"),
+            }
+        )
+    return resolved
+
+
+def write_kml(cfg: dict, spots: list):
+    kml_path = ROOT / cfg["kml"]
     kml = ET.Element("kml", xmlns="http://www.opengis.net/kml/2.2")
     doc = ET.SubElement(kml, "Document")
-    ET.SubElement(doc, "name").text = "河口湖冬季 3 天 2 夜行程地圖（依天數配色）"
+    ET.SubElement(doc, "name").text = f"{cfg['title']}（依天數配色）"
     ET.SubElement(doc, "description").text = (
-        f"由河口湖景點清單.csv 同步產生的 {len(spots)} 個地點標註"
-        "（D1 藍 / D2 橘 / D3 綠 / 未排入灰色）。"
+        f"由 {cfg['csv']} 同步產生的 {len(spots)} 個地點標註。"
     )
 
-    for _, (_, kml_color, style_id, _) in DAY_GROUP_STYLES.items():
+    for key, (_, kml_color, style_id) in BASE_COLORS.items():
         style = ET.SubElement(doc, "Style", id=style_id)
         icon_style = ET.SubElement(style, "IconStyle")
         ET.SubElement(icon_style, "color").text = kml_color
@@ -106,18 +309,20 @@ def write_kml(spots):
         ET.SubElement(icon, "href").text = "http://maps.google.com/mapfiles/kml/pushpin/wht-pushpin.png"
 
     for s in spots:
-        style_id = DAY_GROUP_STYLES[s["dayGroup"]][2]
+        style_id = BASE_COLORS[s["dayGroup"]][2]
         pm = ET.SubElement(doc, "Placemark")
-        ET.SubElement(pm, "name").text = s["name"]
+        prefix = "🍽️ " if s["itemType"] == "food" else ""
+        ET.SubElement(pm, "name").text = f"{prefix}{s['name']}"
         ET.SubElement(pm, "styleUrl").text = f"#{style_id}"
+        day_label = cfg["dayLabels"][s["dayGroup"]]
         desc_parts = [
             f"日文原名：{s['jp']}",
-            f"行程歸屬：{DAY_GROUP_STYLES[s['dayGroup']][3]}｜區域：{s['region']}｜分類：{s['category']}",
+            f"類型：{s['itemType']}｜行程歸屬：{day_label}｜區域：{s['region']}｜分類：{s['category']}",
         ]
         if s["winter"]:
-            desc_parts.append(f"1 月冬季適宜度：{s['winter']}")
+            desc_parts.append(f"標籤：{s['winter']}")
         if s["overlap"]:
-            desc_parts.append(f"重複／取捨：{s['overlap']}")
+            desc_parts.append(f"說明：{s['overlap']}")
         desc_parts.append(f"備註：{s['note']}")
         desc_parts.append(f"Google Maps：{s['url']}")
         ET.SubElement(pm, "description").text = "\n".join(desc_parts)
@@ -125,12 +330,10 @@ def write_kml(spots):
         ext = ET.SubElement(pm, "ExtendedData")
         for k, v in [
             ("日文原名", s["jp"]),
-            ("行程天數", DAY_GROUP_STYLES[s["dayGroup"]][3]),
+            ("類型", s["itemType"]),
+            ("行程天數", day_label),
             ("區域", s["region"]),
             ("分類", s["category"]),
-            ("冬季適宜度", s["winter"]),
-            ("建議安排", s["dayPlan"]),
-            ("重複／取捨說明", s["overlap"]),
             ("備註", s["note"]),
             ("Google Maps 連結", s["url"]),
         ]:
@@ -140,45 +343,65 @@ def write_kml(spots):
         ET.SubElement(point, "coordinates").text = f"{s['lng']:.6f},{s['lat']:.6f},0"
 
     ET.indent(kml, space="  ")
-    ET.ElementTree(kml).write(KML_PATH, encoding="utf-8", xml_declaration=True)
+    ET.ElementTree(kml).write(kml_path, encoding="utf-8", xml_declaration=True)
 
 
-def update_html(spots):
+def build_legs_data():
+    legs = {}
+    for cfg in LEG_CONFIGS:
+        spots = load_leg_spots(cfg)
+        write_kml(cfg, spots)
+        routes = resolve_routes(cfg, spots)
+        total = len(spots)
+        food_count = sum(1 for s in spots if s["itemType"] == "food")
+        spot_count = total - food_count
+        core_count = sum(1 for s in spots if s["region"] != cfg["remoteRegion"])
+        day_meta = {
+            k: {"color": BASE_COLORS[k][0], "label": cfg["dayLabels"][k]}
+            for k in BASE_COLORS
+        }
+        legs[cfg["id"]] = {
+            "id": cfg["id"],
+            "tabLabel": cfg["tabLabel"],
+            "title": cfg["title"],
+            "subtitle": cfg["subtitle"],
+            "remoteRegion": cfg["remoteRegion"],
+            "coreLabel": f"{cfg['coreBtnPrefix']}（{core_count}）",
+            "allLabel": f"{cfg['allBtnPrefix']}（{total}）",
+            "routeBtnLabel": cfg["routeBtnLabel"],
+            "itinTabLabel": cfg["itinTabLabel"],
+            "hasFood": food_count > 0,
+            "spotCount": spot_count,
+            "foodCount": food_count,
+            "totalCount": total,
+            "dayMeta": day_meta,
+            "dayFilters": cfg["dayFilters"],
+            "legendRows": cfg["legendRows"],
+            "spots": spots,
+            "routes": routes,
+        }
+    return legs
+
+
+def update_html(legs_data: dict):
     html = PREVIEW_HTML_PATH.read_text(encoding="utf-8")
-    total = len(spots)
-    core = sum(1 for s in spots if s["region"] != "北杜市（遠程）")
-
-    html = re.sub(r"<h1>河口湖[^<]*（\d+ 點）</h1>", f"<h1>河口湖冬季行程地圖（{total} 點）</h1>", html)
-    html = re.sub(
-        r'(<button id="btn-core"[^>]*>)[^<]+(</button>)',
-        rf"\g<1>河口湖＆朝霧（{core} 點）\g<2>",
-        html,
-    )
-    html = re.sub(
-        r'(<button id="btn-all"[^>]*>)[^<]+(</button>)',
-        rf"\g<1>全部含海蒂村（{total} 點）\g<2>",
-        html,
-    )
-
-    day_meta = {
-        k: {"color": v[0], "label": v[3]}
-        for k, v in DAY_GROUP_STYLES.items()
-    }
-    meta_js = "const DAY_META = " + json.dumps(day_meta, ensure_ascii=False, indent=6) + ";"
-    spots_js = "const SPOTS = " + json.dumps(spots, ensure_ascii=False, indent=6) + ";"
-
-    html = re.sub(r"const DAY_META = \{[\s\S]*?\};", lambda _: meta_js, html, count=1)
-    html = re.sub(r"const SPOTS = \[[\s\S]*?\];", lambda _: spots_js, html, count=1)
-
+    legs_js = "const LEGS_DATA = " + json.dumps(legs_data, ensure_ascii=False, indent=2) + ";"
+    pattern = r"/\* __LEGS_DATA_START__ \*/[\s\S]*?/\* __LEGS_DATA_END__ \*/"
+    replacement = f"/* __LEGS_DATA_START__ */\n    {legs_js}\n    /* __LEGS_DATA_END__ */"
+    if not re.search(pattern, html):
+        raise RuntimeError("Missing /* __LEGS_DATA_START__ */ marker in 河口湖地圖預覽.html")
+    html = re.sub(pattern, lambda _: replacement, html, count=1)
     PREVIEW_HTML_PATH.write_text(html, encoding="utf-8")
     INDEX_HTML_PATH.write_text(html, encoding="utf-8")
 
 
 def main():
-    spots = load_spots()
-    write_kml(spots)
-    update_html(spots)
-    print(f"Synced {len(spots)} spots (day-colored) -> KML, 河口湖地圖預覽.html, index.html")
+    legs_data = build_legs_data()
+    update_html(legs_data)
+    summary = ", ".join(
+        f"{k}: {v['spotCount']} 景點 + {v['foodCount']} 餐廳" for k, v in legs_data.items()
+    )
+    print(f"Synced multi-leg map ({summary}) -> KMLs, 河口湖地圖預覽.html, index.html")
 
 
 if __name__ == "__main__":

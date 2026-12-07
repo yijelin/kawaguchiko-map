@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>河口湖冬季行程地圖（依天數配色｜2027/1/23–1/25）</title>
+  <title>2027 日本家族旅遊互動地圖（東京・河口湖）</title>
   <link
     rel="stylesheet"
     href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
@@ -87,9 +87,42 @@
     }
     .header p {
       margin: 0;
-      font-size: 12px;
+      font-size: 11.5px;
       color: #dbeafe;
       line-height: 1.4;
+    }
+    .leg-switcher {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .leg-switcher::-webkit-scrollbar { display: none; }
+    .leg-btn {
+      flex: 1 0 auto;
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      background: rgba(255, 255, 255, 0.12);
+      color: #e2e8f0;
+      border-radius: 7px;
+      padding: 5px 9px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+      text-align: center;
+    }
+    .leg-btn:hover {
+      background: rgba(255, 255, 255, 0.24);
+      color: #ffffff;
+    }
+    .leg-btn.active {
+      background: #ffffff;
+      color: #162f54;
+      border-color: #ffffff;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.22);
     }
 
     .tabs {
@@ -446,6 +479,59 @@
       border: 2px dashed #ffffff;
       box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
     }
+    /* 餐廳／甜點專用圖釘：白底 + 所屬天數粗彩框 + 🍽️/🍡，一眼與實心景點區分 */
+    .pin-marker.pin-food {
+      width: 27px;
+      height: 27px;
+      border-radius: 9px;
+      background: #ffffff !important;
+      color: #0f172a;
+      font-size: 13.5px;
+      border: 2.5px solid #ea580c;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.28);
+    }
+    .pin-marker.pin-food.pin-unplanned {
+      border-style: dashed;
+      opacity: 0.85;
+    }
+    .badge.food-badge {
+      border-radius: 7px;
+      background: #ffffff !important;
+      border: 2px solid #ea580c;
+      font-size: 13px;
+      color: #0f172a;
+    }
+    .card.is-food {
+      background: #fffdfb;
+      border-color: #fed7aa;
+    }
+    .card.is-food.is-unplanned {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+    }
+    .food-subhead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #9a3412;
+      background: #fff7ed;
+      border: 1px dashed #fdba74;
+      border-radius: 6px;
+      padding: 3px 8px;
+      margin: 7px 0 6px;
+    }
+    .day-btn.active[data-mode="food_only"] {
+      background: #c2410c;
+      color: #ffffff;
+      border-color: #c2410c;
+    }
+    .btn.food-toggle.active {
+      background: #c2410c;
+      color: #ffffff;
+      border-color: #c2410c;
+    }
 
     /* Floating Collapsible Map Legend (bottom-left) */
     .map-legend {
@@ -511,6 +597,10 @@
     }
     .legend-dot.dashed {
       border: 1.5px dashed #475569;
+      box-shadow: none;
+    }
+    .legend-dot.food {
+      border-radius: 4px;
       box-shadow: none;
     }
 
@@ -627,13 +717,14 @@
       body.sheet-collapsed .sidebar { height: 44px; }
       body.sheet-collapsed #map { height: calc(100vh - 44px); height: calc(100dvh - 44px); }
       body.sheet-collapsed .tabs,
+      body.sheet-collapsed .leg-switcher,
       body.sheet-collapsed #spots-panel,
       body.sheet-collapsed #itin-panel { display: none !important; }
 
       body.sheet-expanded .sidebar { height: 80vh; height: 80dvh; }
       body.sheet-expanded #map { height: 20vh; height: 20dvh; }
 
-      .header { padding: 8px 10px; }
+      .header { padding: 7px 10px; }
       .header h1 {
         font-size: 13.5px;
         margin: 0;
@@ -642,6 +733,8 @@
         text-overflow: ellipsis;
       }
       .header p { display: none; }
+      .leg-switcher { margin-top: 6px; gap: 5px; }
+      .leg-btn { padding: 4px 8px; font-size: 11.5px; }
       .sheet-actions { display: flex; gap: 4px; }
       .sheet-btn { padding: 3px 6.5px; font-size: 11px; }
 
@@ -698,40 +791,83 @@
   <aside class="sidebar">
     <div class="header">
       <div class="header-top">
-        <h1>河口湖冬季行程地圖（20 點）</h1>
+        <h1 id="map-title">2027 日本家族旅遊地圖</h1>
         <div class="sheet-actions">
           <button id="btn-sheet-map" class="sheet-btn" type="button">🗺️ 大地圖</button>
           <button id="btn-sheet-expand" class="sheet-btn" type="button">📋 展開</button>
         </div>
       </div>
-      <p>依天數配色：🔵 Day 1 ｜ 🟠 Day 2 ｜ 🟢 Day 3 ｜ ⚪ 未排進行程</p>
+      <p id="map-subtitle">依天數配色：🔵 Day 1 ｜ 🟠 Day 2 ｜ 🟢 Day 3 ｜ ⚪ 備用</p>
+      <div id="leg-switcher" class="leg-switcher"></div>
     </div>
 
     <div class="tabs">
-      <button id="tab-spots" class="tab-btn active" type="button">📍 各天景點＆冬季評估</button>
-      <button id="tab-itin" class="tab-btn" type="button">📅 3天2夜最佳行程</button>
+      <button id="tab-spots" class="tab-btn active" type="button">📍 景點＆餐廳清單</button>
+      <button id="tab-itin" class="tab-btn" type="button">📅 行程總覽</button>
     </div>
 
     <div id="spots-panel" style="display:flex; flex-direction:column; flex:1; overflow:hidden;">
       <div class="controls">
-        <div class="day-pills">
-          <button class="day-btn active" data-mode="all" type="button">全部</button>
-          <button class="day-btn" data-mode="planned" type="button">✅ 只看排定行程</button>
-          <button class="day-btn" data-mode="D1" type="button"><span class="dot" style="background:#1a73e8;"></span>D1 (1/23)</button>
-          <button class="day-btn" data-mode="D2" type="button"><span class="dot" style="background:#ea580c;"></span>D2 (1/24)</button>
-          <button class="day-btn" data-mode="D3" type="button"><span class="dot" style="background:#15803d;"></span>D3 (1/25)</button>
-          <button class="day-btn" data-mode="unplanned" type="button"><span class="dot" style="background:#94a3b8;"></span>未排入</button>
-        </div>
+        <div id="day-pills" class="day-pills"></div>
         <div class="view-buttons">
-          <button id="btn-core" class="btn active" type="button">河口湖＆朝霧（19 點）</button>
-          <button id="btn-all" class="btn" type="button">全部含海蒂村（20 點）</button>
-          <button id="btn-routes" class="btn active" type="button">🚗 車程：開</button>
+          <button id="btn-core" class="btn active" type="button"></button>
+          <button id="btn-all" class="btn" type="button"></button>
+          <button id="btn-routes" class="btn active" type="button">🚗 動線：開</button>
+          <button id="btn-food" class="btn food-toggle active hidden" type="button">🍽️ 餐廳：開</button>
         </div>
       </div>
       <div id="spot-list" class="panel-body"></div>
     </div>
 
     <div id="itin-panel" class="panel-body hidden">
+      <!-- 東京前 3 天行程 -->
+      <div id="itin-tokyo" class="itin-leg-pane">
+        <div class="itin-day">
+          <div class="itin-head d1">
+            <div class="itin-head-title">🔵 Day 1｜1/20（三）抵達成田・新宿・東京站夜景</div>
+            <button class="itin-show-btn" type="button" onclick="applyDayMode('D1')">地圖看 D1</button>
+          </div>
+          <div class="itin-list">
+            <div class="itin-step clickable" onclick="focusByName('成田國際機場 第2航廈')"><span class="itin-time">08:25–12:35</span><div>抵達 <span class="itin-spot-link">成田機場 第 2 航廈</span> → 14:00 搭 Skyliner 或 N'EX 進市區</div></div>
+            <div class="itin-step clickable" onclick="focusByName('NY Hotel 1 Shinjuku（新宿住宿）')"><span class="itin-time">16:00</span><div>入住 <span class="itin-spot-link">🏨 NY Hotel 1 Shinjuku</span>（新宿三丁目 E1 出口），順逛 <span class="itin-spot-link" onclick="event.stopPropagation();focusByName('花園神社')">花園神社</span>・追分糰子・虎屋</div></div>
+            <div class="itin-step clickable" onclick="focusByName('東京車站・丸之內冬季燈飾')"><span class="itin-time">17:00–18:30</span><div><strong>東京車站晚餐</strong>：六厘舍 / 玉丁本店 / 築地壽司清 / 矢場とん / 根室花丸（點地圖白底藍框 🍽️ 查看位置）</div></div>
+            <div class="itin-step clickable" onclick="focusByName('東京車站・丸之內冬季燈飾')"><span class="itin-time">18:30–19:30</span><div><span class="itin-spot-link">東京車站夜景＋丸之內冬季燈飾</span>（KITTE、丸之內／新丸之內大廈、行幸通）→ 19:30 回民宿</div></div>
+          </div>
+          <div class="itin-tip">⚪ D1 備選（灰色點）：改走大江戶線赴 <span class="itin-spot-link" onclick="focusByName('增上寺')">增上寺</span> ＋ <span class="itin-spot-link" onclick="focusByName('芝公園')">芝公園</span> ＋ <span class="itin-spot-link" onclick="focusByName('東京鐵塔（FootTown 2F 餐廳）')">東京鐵塔</span>（晚餐：野田岩鰻魚飯或鐵塔 2F）。</div>
+        </div>
+
+        <div class="itin-day">
+          <div class="itin-head d2">
+            <div class="itin-head-title">🟠 Day 2｜1/21（四）江之島・鎌倉大佛一日遊</div>
+            <button class="itin-show-btn" type="button" onclick="applyDayMode('D2')">地圖看 D2</button>
+          </div>
+          <div class="itin-list">
+            <div class="itin-step clickable" onclick="focusByName('江之島弁天橋＆仲見世商店街')"><span class="itin-time">08:24–09:44</span><div>新宿搭 JR 湘南新宿線→大船（¥918）轉 09:30 湘南懸吊式單軌至 <span class="itin-spot-link">江之島</span></div></div>
+            <div class="itin-step clickable" onclick="focusByName('江島神社（邊津宮・中津宮・奧津宮）＆手扶梯')"><span class="itin-time">09:45–12:30</span><div>弁天橋→仲見世通→<span class="itin-spot-link">江島神社＆手扶梯</span>→<span class="itin-spot-link" onclick="event.stopPropagation();focusByName('江之島 Sea Candle 展望燈塔＆龍戀之鐘')">Sea Candle 燈塔</span>→<span class="itin-spot-link" onclick="event.stopPropagation();focusByName('江之島岩屋洞窟＆稚兒之淵')">岩屋洞窟＆稚兒之淵</span>（甜點：LONCAFE、中村屋羊羹）</div></div>
+            <div class="itin-step clickable" onclick="focusByName('飯糰店 盛盛（可訂位）')"><span class="itin-time">12:30–13:30</span><div><strong>江之島午餐</strong>：<span class="itin-spot-link">🍽️ 飯糰店 盛盛</span> 或 <span class="itin-spot-link" onclick="event.stopPropagation();focusByName('江之島小屋 Enoshima Koya（可訂位）')">🍽️ 江之島小屋</span>（皆可訂位；順買江之島布丁、玉屋羊羹）</div></div>
+            <div class="itin-step clickable" onclick="focusByName('長谷寺')"><span class="itin-time">14:00–16:29</span><div>江之電經 <span class="itin-spot-link" onclick="event.stopPropagation();focusByName('鎌倉高校前站（江之電）')">鎌倉高校前</span> → 14:00 <span class="itin-spot-link">長谷寺</span>（1h）→ 15:30 <span class="itin-spot-link" onclick="event.stopPropagation();focusByName('高德院（鎌倉大佛）')">高德院大佛</span>（30m）→ 16:29 鎌倉站搭 JR 回新宿</div></div>
+            <div class="itin-step clickable" onclick="focusByName('NY Hotel 1 Shinjuku（新宿住宿）')"><span class="itin-time">18:00–19:30</span><div>新宿晚餐（參考新宿餐廳名單）→ 19:30 回民宿</div></div>
+          </div>
+        </div>
+
+        <div class="itin-day">
+          <div class="itin-head d3">
+            <div class="itin-head-title">🟢 Day 3｜1/22（五）明治神宮・淺草・台場</div>
+            <button class="itin-show-btn" type="button" onclick="applyDayMode('D3')">地圖看 D3</button>
+          </div>
+          <div class="itin-list">
+            <div class="itin-step clickable" onclick="focusByName('明治神宮')"><span class="itin-time">09:30–10:30</span><div>副都心線直達 <span class="itin-spot-link">明治神宮</span>（台灣 1500 年扁柏大鳥居；備案：<span class="itin-spot-link" onclick="event.stopPropagation();focusByName('皇居（D3 上午備案）')">皇居</span>）</div></div>
+            <div class="itin-step clickable" onclick="focusByName('駒形前川（淺草鰻魚飯・可訂位）')"><span class="itin-time">11:30–12:30</span><div><strong>淺草午餐</strong>（6 選 1）：駒形前川鰻魚飯 / 大黑家天丼 / 大多福關東煮 / 秋光天婦羅 / 喜久鮨 / 與ろゐ屋拉麵</div></div>
+            <div class="itin-step clickable" onclick="focusByName('淺草寺（雷門・仲見世通・本堂・五重塔）＆淺草神社')"><span class="itin-time">13:00–14:00</span><div><span class="itin-spot-link">淺草寺＆淺草神社</span>（必吃小吃：炸肉餅、花月堂、木村家人形燒、龜十銅鑼燒）</div></div>
+            <div class="itin-step clickable" onclick="focusByName('隅田公園＆吾妻橋水上巴士乘船處')"><span class="itin-time">14:10</span><div><span class="itin-spot-link">隅田公園＆吾妻橋</span> 拍晴空塔、搭乘水上巴士直航台場</div></div>
+            <div class="itin-step clickable" onclick="focusByName('DiverCity Tokyo Plaza（獨角獸鋼彈＆哆啦A夢未來百貨）')"><span class="itin-time">15:10–17:00</span><div><span class="itin-spot-link" onclick="event.stopPropagation();focusByName('台場海濱公園・彩虹大橋＆自由女神像')">台場海濱公園</span> → <span class="itin-spot-link">DiverCity（哆啦A夢未來百貨＆鋼彈燈光秀）</span> → <span class="itin-spot-link" onclick="event.stopPropagation();focusByName('AQUA CiTY 台場')">AQUA CiTY</span>（甜點：Bills / Eggs 'n Things）</div></div>
+            <div class="itin-step clickable" onclick="focusByName('平城苑 台場（AQUA CiTY・可預訂）')"><span class="itin-time">17:00–19:00</span><div><strong>台場晚餐</strong>：<span class="itin-spot-link">🍽️ 平城苑 A5 和牛燒肉</span> / AQUA CiTY 龍蝦拉麵＆壽司街 / DECKS 章魚燒博物館 → 19:00 返新宿</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 河口湖 3 天 2 夜行程 -->
+      <div id="itin-kawaguchiko" class="itin-leg-pane hidden">
       <div class="itin-day">
         <div class="itin-head d1">
           <div class="itin-head-title">🔵 Day 1｜1/23（六）抵達・取車・冬花火</div>
@@ -779,6 +915,7 @@
         </div>
         <div class="itin-tip">⚪ 灰色未排入點：#6 八木崎公園（無花）、#8 鳴澤冰穴（陡滑重複）、#10 鳴澤道之驛（僅順路補給）、#16 海蒂村（無花且太遠）。</div>
       </div>
+      </div>
     </div>
   </aside>
 
@@ -790,449 +927,1663 @@
     crossorigin=""
   ></script>
   <script>
-    const DAY_META = {
+    /* __LEGS_DATA_START__ */
+    const LEGS_DATA = {
+  "tokyo": {
+    "id": "tokyo",
+    "tabLabel": "🗼 東京 (1/20–22)",
+    "title": "東京前 3 天行程地圖",
+    "subtitle": "依天數配色：🔵 D1 新宿/東京站 ｜ 🟠 D2 江之島/鎌倉 ｜ 🟢 D3 淺草/台場 ｜ ⚪ 備用 ｜ 🍽️ 餐廳",
+    "remoteRegion": "成田機場（遠程）",
+    "coreLabel": "市區＆江之島（48）",
+    "allLabel": "全部含成田機場（49）",
+    "routeBtnLabel": "🚆 動線",
+    "itinTabLabel": "📅 東京 3 天行程",
+    "hasFood": true,
+    "spotCount": 22,
+    "foodCount": 27,
+    "totalCount": 49,
+    "dayMeta": {
       "D1": {
-            "color": "#1a73e8",
-            "label": "Day 1（1/23 六）"
+        "color": "#1a73e8",
+        "label": "Day 1（1/20 三）"
       },
       "D2": {
-            "color": "#ea580c",
-            "label": "Day 2（1/24 日）"
+        "color": "#ea580c",
+        "label": "Day 2（1/21 四）"
       },
       "D3": {
-            "color": "#15803d",
-            "label": "Day 3（1/25 一）"
+        "color": "#15803d",
+        "label": "Day 3（1/22 五）"
       },
       "SHARED": {
-            "color": "#0284c7",
-            "label": "D1・D3 共用據點"
+        "color": "#0284c7",
+        "label": "D1–D3 住宿據點"
       },
       "UNPLANNED": {
-            "color": "#94a3b8",
-            "label": "未排進行程（排除／順路備案）"
+        "color": "#94a3b8",
+        "label": "備用景點／餐廳（最右欄備案）"
       }
+    },
+    "dayFilters": [
+      {
+        "mode": "all",
+        "label": "全部"
+      },
+      {
+        "mode": "planned",
+        "label": "✅ 排定行程"
+      },
+      {
+        "mode": "D1",
+        "label": "D1 (1/20)",
+        "dot": "#1a73e8"
+      },
+      {
+        "mode": "D2",
+        "label": "D2 (1/21)",
+        "dot": "#ea580c"
+      },
+      {
+        "mode": "D3",
+        "label": "D3 (1/22)",
+        "dot": "#15803d"
+      },
+      {
+        "mode": "unplanned",
+        "label": "備用景點",
+        "dot": "#94a3b8"
+      },
+      {
+        "mode": "food_only",
+        "label": "🍽️ 只看餐廳"
+      }
+    ],
+    "legendRows": [
+      {
+        "dotStyle": "background:#1a73e8;",
+        "strong": "Day 1（1/20 三）",
+        "text": "成田・新宿・東京車站夜景"
+      },
+      {
+        "dotStyle": "background:#ea580c;",
+        "strong": "Day 2（1/21 四）",
+        "text": "江之島・鎌倉長谷寺・大佛"
+      },
+      {
+        "dotStyle": "background:#15803d;",
+        "strong": "Day 3（1/22 五）",
+        "text": "明治神宮・淺草・水上巴士・台場"
+      },
+      {
+        "dotClass": "sq",
+        "dotStyle": "background:linear-gradient(135deg,#1a73e8 50%,#15803d 50%);",
+        "strong": "住宿據點",
+        "text": "NY Hotel 1 Shinjuku"
+      },
+      {
+        "dotClass": "dashed",
+        "dotStyle": "background:#94a3b8;",
+        "strong": "",
+        "text": "備用景點（增上寺・鐵塔・皇居）",
+        "muted": true
+      },
+      {
+        "dotClass": "food",
+        "dotStyle": "background:#ffffff;border:2px solid #ea580c;",
+        "strong": "🍽️ / 🍡 餐廳甜點",
+        "text": "白底彩框（框色＝該日）"
+      }
+    ],
+    "spots": [
+      {
+        "id": 1,
+        "displayNum": 1,
+        "itemType": "anchor",
+        "name": "NY Hotel 1 Shinjuku（新宿住宿）",
+        "jp": "NY Hotel 1 Shinjuku",
+        "region": "新宿（住宿據點）",
+        "category": "住宿",
+        "lat": 35.6939,
+        "lng": 139.7082,
+        "note": "地址：6-chōme-11 Shinjuku, Shinjuku City, Tokyo 160-0022。1/20 16:00 入住，為東京前 3 天據點；步行可達花園神社、追分糰子與伊勢丹新宿。",
+        "url": "https://www.google.com/maps/search/?api=1&query=6-11+Shinjuku+Shinjuku+City+Tokyo+160-0022",
+        "winter": "🏨 D1–D3 連住",
+        "dayPlan": "D1・D2・D3 共用",
+        "dayGroup": "SHARED",
+        "overlap": "新宿三丁目 E1 出口最近"
+      },
+      {
+        "id": 2,
+        "displayNum": 2,
+        "itemType": "spot",
+        "name": "成田國際機場 第2航廈",
+        "jp": "成田国際空港 第2ターミナル",
+        "region": "成田機場（遠程）",
+        "category": "交通",
+        "lat": 35.772,
+        "lng": 140.3863,
+        "note": "08:25–12:35 抵達成田機場第 2 航廈，通關領行李後約 14:00 搭 Skyliner 或 N'EX 前往新宿住宿。",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E6%88%90%E7%94%B0%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF+%E7%AC%AC2%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB",
+        "winter": "✈️ 抵達起點",
+        "dayPlan": "D1 (1/20 三)",
+        "dayGroup": "D1",
+        "overlap": "14:00 搭 Skyliner 或 N'EX 進市區"
+      },
+      {
+        "id": 3,
+        "displayNum": 3,
+        "itemType": "spot",
+        "name": "花園神社",
+        "jp": "花園神社",
+        "region": "新宿",
+        "category": "神社",
+        "lat": 35.6936,
+        "lng": 139.7052,
+        "note": "地址：東京都新宿区新宿5-17-3。免費入場，24 小時開放（社務所 09:00–20:00，視狀況可能提早至 18:00）。",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E8%8A%B1%E5%9C%92%E7%A5%9E%E7%A4%BE+%E6%96%B0%E5%AE%BF",
+        "winter": "⭐ 冬季適合",
+        "dayPlan": "D1 (1/20 三)",
+        "dayGroup": "D1",
+        "overlap": "民宿步行可達（新宿三丁目 E2 出口）"
+      },
+      {
+        "id": 4,
+        "displayNum": 4,
+        "itemType": "spot",
+        "name": "東京車站・丸之內冬季燈飾",
+        "jp": "東京駅・丸の内イルミネーション",
+        "region": "東京車站・丸之內",
+        "category": "夜景／燈飾",
+        "lat": 35.6812,
+        "lng": 139.7671,
+        "note": "推薦於 KITTE 大樓展望台、丸之內大廈與新丸之內大廈欣賞東京車站夜景；連接皇居外苑與東京車站的「行幸通」同步點燈。[丸之內點燈資訊](https://www.gltjp.com/zh-hant/article/item/20327/)",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E9%A7%85+%E4%B8%B8%E3%81%AE%E5%86%85",
+        "winter": "⭐ 冬季大推",
+        "dayPlan": "D1 (1/20 三)",
+        "dayGroup": "D1",
+        "overlap": "18:30–19:30 夜景＋冬季霓彩燈飾"
+      },
+      {
+        "id": 5,
+        "displayNum": null,
+        "itemType": "food",
+        "name": "追分糰子本鋪 新宿本店",
+        "jp": "追分だんご本舗 新宿本店",
+        "region": "新宿",
+        "category": "甜點／小吃",
+        "lat": 35.6908,
+        "lng": 139.7052,
+        "note": "地址：東京都新宿区新宿3-1-22 NSOビル1F。販售 10:30–19:00；喫茶平日 12:00–18:00（L.O. 17:30）、假日 11:30–18:00。JR 新宿站中央東口步行 6 分。",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E8%BF%BD%E5%88%86%E3%81%A0%E3%82%93%E3%81%94%E6%9C%AC%E8%88%97+%E6%96%B0%E5%AE%BF%E6%9C%AC%E5%BA%97",
+        "winter": "🍡 民宿旁甜點",
+        "dayPlan": "D1 (1/20 三)",
+        "dayGroup": "D1",
+        "overlap": "新宿三丁目站步行 1 分"
+      },
+      {
+        "id": 6,
+        "displayNum": null,
+        "itemType": "food",
+        "name": "虎屋（TORAYA）伊勢丹新宿本館 B1",
+        "jp": "とらや 伊勢丹新宿店",
+        "region": "新宿",
+        "category": "甜點／小吃",
+        "lat": 35.6915,
+        "lng": 139.7046,
+        "note": "百年羊羹專賣店，適合入住新宿民宿後順路採買伴手禮或茶點。",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E3%81%A8%E3%82%89%E3%82%84+%E4%BC%8A%E5%8B%A2%E4%B8%B9%E6%96%B0%E5%AE%BF%E5%BA%97",
+        "winter": "🍡 民宿旁甜點",
+        "dayPlan": "D1 (1/20 三)",
+        "dayGroup": "D1",
+        "overlap": "伊勢丹新宿本館地下一樓"
+      },
+      {
+        "id": 7,
+        "displayNum": null,
+        "itemType": "food",
+        "name": "六厘舍 東京站店",
+        "jp": "六厘舎 東京駅店",
+        "region": "東京車站・丸之內",
+        "category": "晚餐選項",
+        "lat": 35.6808,
+        "lng": 139.7681,
+        "note": "17:00–18:30 東京車站晚餐候選 (1)：人氣濃厚沾麵／拉麵名店。",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E5%85%AD%E5%8E%98%E8%88%8E+%E6%9D%B1%E4%BA%AC%E9%A7%85%E5%BA%97",
+        "winter": "🍽️ 東京車站晚餐",
+        "dayPlan": "D1 (1/20 三)",
+        "dayGroup": "D1",
+        "overlap": "東京車站一番街（拉麵）"
+      },
+      {
+        "id": 8,
+        "displayNum": null,
+        "itemType": "food",
+        "name": "玉丁本店（KITTE 丸之內店）",
+        "jp": "玉丁本店 KITTE丸の内店",
+        "region": "東京車站・丸之內",
+        "category": "晚餐選項",
+        "lat": 35.6797,
+        "lng": 139.7649,
+        "note": "17:00–18:30 東京車站晚餐候選 (2)：名古屋味噌烏龍麵，冬天吃超暖胃，吃完順上 KITTE 看夜景。",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E7%8E%89%E4%B8%81%E6%9C%AC%E5%BA%97+KITTE%E4%B8%B8%E3%81%AE%E5%86%85%E5%BA%97",
+        "winter": "🍽️ 東京車站晚餐",
+        "dayPlan": "D1 (1/20 三)",
+        "dayGroup": "D1",
+        "overlap": "KITTE 丸之內（味噌烏龍麵）"
+      },
+      {
+        "id": 9,
+        "displayNum": null,
+        "itemType": "food",
+        "name": "築地壽司清 東京站一番街店",
+        "jp": "築地寿司清 東京駅一番街店",
+        "region": "東京車站・丸之內",
+        "category": "晚餐選項",
+        "lat": 35.6815,
+        "lng": 139.7683,
+        "note": "17:00–18:30 東京車站晚餐候選 (3)：老字號江戶前壽司。",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E7%AF%89%E5%9C%B0%E5%AF%BF%E5%8F%B8%E6%B8%85+%E6%9D%B1%E4%BA%AC%E9%A7%85%E4%B8%80%E7%95%AA%E8%A1%97%E5%BA%97",
+        "winter": "🍽️ 東京車站晚餐",
+        "dayPlan": "D1 (1/20 三)",
+        "dayGroup": "D1",
+        "overlap": "東京車站一番街（壽司）"
+      },
+      {
+        "id": 10,
+        "displayNum": null,
+        "itemType": "food",
+        "name": "矢場とん 東京站店",
+        "jp": "矢場とん 東京駅グランルーフ店",
+        "region": "東京車站・丸之內",
+        "category": "晚餐選項",
+        "lat": 35.681,
+        "lng": 139.7688,
+        "note": "17:00–18:30 東京車站晚餐候選 (4)：名古屋名物味噌炸豬排。",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E7%9F%A2%E5%A0%B4%E3%81%A8%E3%82%93+%E6%9D%B1%E4%BA%AC%E9%A7%85",
+        "winter": "🍽️ 東京車站晚餐",
+        "dayPlan": "D1 (1/20 三)",
+        "dayGroup": "D1",
+        "overlap": "東京車站（名古屋味噌豬排）"
+      },
+      {
+        "id": 11,
+        "displayNum": null,
+        "itemType": "food",
+        "name": "根室花丸 KITTE 丸之內店",
+        "jp": "回転寿司 根室花まる KITTE丸の内店",
+        "region": "東京車站・丸之內",
+        "category": "晚餐選項",
+        "lat": 35.6795,
+        "lng": 139.7646,
+        "note": "17:00–18:30 東京車站晚餐候選 (5)：北海道超人氣迴轉壽司（建議提早抽整理券）。",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E6%A0%B9%E5%AE%A4%E8%8A%B1%E3%81%BE%E3%82%8B+KITTE%E4%B8%B8%E3%81%AE%E5%86%85%E5%BA%97",
+        "winter": "🍽️ 東京車站晚餐",
+        "dayPlan": "D1 (1/20 三)",
+        "dayGroup": "D1",
+        "overlap": "KITTE 丸之內 5F（迴轉壽司）"
+      },
+      {
+        "id": 12,
+        "displayNum": 5,
+        "itemType": "spot",
+        "name": "增上寺",
+        "jp": "増上寺",
+        "region": "港區（備選）",
+        "category": "寺廟",
+        "lat": 35.6574,
+        "lng": 139.7482,
+        "note": "D1 傍晚備選方案（與芝公園＋東京鐵塔同線）：從新宿三丁目步行至新宿西口站搭大江戶線到大門站步行約 5 分鐘。",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E5%A2%97%E4%B8%8A%E5%AF%BA",
+        "winter": "⚪ D1 備選景點",
+        "dayPlan": "備案（D1 備選）",
+        "dayGroup": "UNPLANNED",
+        "overlap": "新宿西口搭都營大江戶線→大門站步行 5 分"
+      },
+      {
+        "id": 13,
+        "displayNum": 6,
+        "itemType": "spot",
+        "name": "芝公園",
+        "jp": "芝公園",
+        "region": "港區（備選）",
+        "category": "公園",
+        "lat": 35.6553,
+        "lng": 139.7489,
+        "note": "D1 備選方案：與增上寺、東京鐵塔順遊，可拍東京鐵塔全景。",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E8%8A%9D%E5%85%AC%E5%9C%92",
+        "winter": "⚪ D1 備選景點",
+        "dayPlan": "備案（D1 備選）",
+        "dayGroup": "UNPLANNED",
+        "overlap": "增上寺旁・拍東京鐵塔經典機位"
+      },
+      {
+        "id": 14,
+        "displayNum": 7,
+        "itemType": "spot",
+        "name": "東京鐵塔（FootTown 2F 餐廳）",
+        "jp": "東京タワー",
+        "region": "港區（備選）",
+        "category": "地標／夜景",
+        "lat": 35.6586,
+        "lng": 139.7454,
+        "note": "D1 備選方案：若改走港區夜景路線，可在東京鐵塔 2 樓 FootTown 用餐或步行 7 分吃野田岩鰻魚飯。[鐵塔 2F 餐廳一覽](https://zh.tokyotower.co.jp/foottown/)",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E3%82%BF%E3%83%AF%E3%83%BC",
+        "winter": "⚪ D1 備選景點",
+        "dayPlan": "備案（D1 備選）",
+        "dayGroup": "UNPLANNED",
+        "overlap": "2 樓 FootTown 有多間餐廳"
+      },
+      {
+        "id": 15,
+        "displayNum": null,
+        "itemType": "food",
+        "name": "野田岩 麻布飯倉本店",
+        "jp": "五代目 野田岩 麻布飯倉本店",
+        "region": "港區（備選）",
+        "category": "晚餐選項",
+        "lat": 35.6566,
+        "lng": 139.7429,
+        "note": "地址：1-5-4 Higashiazabu, Minato City, Tokyo 106-0044。百年鰻魚飯名店，搭配東京鐵塔備選行程。[Tabelog 頁面](https://tabelog.com/tw/tokyo/A1314/A131401/13002789/)",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E9%87%8E%E7%94%B0%E5%B2%A9+%E9%BA%BB%E5%B8%83%E9%A3%AF%E5%80%89%E6%9C%AC%E5%BA%97",
+        "winter": "🍽️ D1 備選晚餐",
+        "dayPlan": "備案（D1 備選）",
+        "dayGroup": "UNPLANNED",
+        "overlap": "東京鐵塔步行 7 分（鰻魚飯名店）"
+      },
+      {
+        "id": 16,
+        "displayNum": 8,
+        "itemType": "spot",
+        "name": "江之島弁天橋＆仲見世商店街",
+        "jp": "江の島弁天橋・仲見世通り",
+        "region": "江之島",
+        "category": "海岸／老街",
+        "lat": 35.3036,
+        "lng": 139.4819,
+        "note": "08:24 或 08:41 搭 JR 湘南新宿線（逗子行）到大船站，轉 09:30 湘南懸吊式單軌電車（09:44 抵江之島站），過弁天橋逛仲見世商店街。",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E6%B1%9F%E3%81%AE%E5%B3%B6%E5%BC%81%E5%A4%A9%E6%A9%8B",
+        "winter": "⭐ 冬季晴天率高",
+        "dayPlan": "D2 (1/21 四)",
+        "dayGroup": "D2",
+        "overlap": "JR 新宿→大船（50 分 ¥918）轉湘南懸吊單軌"
+      },
+      {
+        "id": 17,
+        "displayNum": 9,
+        "itemType": "spot",
+        "name": "江島神社（邊津宮・中津宮・奧津宮）＆手扶梯",
+        "jp": "江島神社・江の島エスカー",
+        "region": "江之島",
+        "category": "神社",
+        "lat": 35.3001,
+        "lng": 139.4803,
+        "note": "依序走訪江之島 Escar 手扶梯 → 邊津宮 → 中津宮 → 薩繆爾・科金花園 → 奧津宮。",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E6%B1%9F%E5%B3%B6%E7%A5%9E%E7%A4%BE",
+        "winter": "⭐ 冬季適合",
+        "dayPlan": "D2 (1/21 四)",
+        "dayGroup": "D2",
+        "overlap": "善用 Escar 手扶梯省力上山"
+      },
+      {
+        "id": 18,
+        "displayNum": 10,
+        "itemType": "spot",
+        "name": "江之島 Sea Candle 展望燈塔＆龍戀之鐘",
+        "jp": "江の島シーキャンドル",
+        "region": "江之島",
+        "category": "展望台",
+        "lat": 35.2996,
+        "lng": 139.4783,
+        "note": "位於薩繆爾・科金花園內，登展望燈塔俯瞰湘南海岸與富士山，再步行至龍戀之鐘。",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E6%B1%9F%E3%81%AE%E5%B3%B6%E3%82%B7%E3%83%BC%E3%82%AD%E3%83%A3%E3%83%B3%E3%83%89%E3%83%AB",
+        "winter": "⭐ 冬季大推",
+        "dayPlan": "D2 (1/21 四)",
+        "dayGroup": "D2",
+        "overlap": "冬季海風清澈有機會遠眺富士山"
+      },
+      {
+        "id": 19,
+        "displayNum": 11,
+        "itemType": "spot",
+        "name": "江之島岩屋洞窟＆稚兒之淵",
+        "jp": "江の島岩屋・稚児ヶ淵",
+        "region": "江之島",
+        "category": "自然奇觀",
+        "lat": 35.2981,
+        "lng": 139.4744,
+        "note": "海蝕洞窟與絕美礁岩地形；原路或搭弁天丸遊覽船（冬季視海況可能停航）返回江之島弁天橋。",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E6%B1%9F%E3%81%AE%E5%B3%B6%E5%B2%A9%E5%B1%8B",
+        "winter": "⚠ 留意海象",
+        "dayPlan": "D2 (1/21 四)",
+        "dayGroup": "D2",
+        "overlap": "弁天丸遊覽船冬季可能停航"
+      },
+      {
+        "id": 20,
+        "displayNum": 12,
+        "itemType": "spot",
+        "name": "鎌倉高校前站（江之電）",
+        "jp": "鎌倉高校前駅",
+        "region": "鎌倉",
+        "category": "鐵道／拍照",
+        "lat": 35.3067,
+        "lng": 139.5006,
+        "note": "午餐後搭江之電沿湘南海岸前進鎌倉，經經典海景平交道。",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E9%8E%8C%E5%80%89%E9%AB%98%E6%A0%A1%E5%89%8D%E9%A7%85",
+        "winter": "⭐ 冬季適合",
+        "dayPlan": "D2 (1/21 四)",
+        "dayGroup": "D2",
+        "overlap": "江之電：江之島站→鎌倉高校前→長谷→鎌倉"
+      },
+      {
+        "id": 21,
+        "displayNum": 13,
+        "itemType": "spot",
+        "name": "長谷寺",
+        "jp": "長谷寺",
+        "region": "鎌倉",
+        "category": "寺廟",
+        "lat": 35.3124,
+        "lng": 139.5331,
+        "note": "鎌倉最美寺院之一、著名觀音寺，見晴台可俯瞰由比濱海景。",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E9%8E%8C%E5%80%89+%E9%95%B7%E8%B0%B7%E5%AF%BA",
+        "winter": "⭐ 冬季大推",
+        "dayPlan": "D2 (1/21 四)",
+        "dayGroup": "D2",
+        "overlap": "14:00 參觀約 1 小時"
+      },
+      {
+        "id": 22,
+        "displayNum": 14,
+        "itemType": "spot",
+        "name": "高德院（鎌倉大佛）",
+        "jp": "鎌倉大仏殿高徳院",
+        "region": "鎌倉",
+        "category": "古蹟",
+        "lat": 35.3167,
+        "lng": 139.5357,
+        "note": "可入大佛內部參觀；逛完搭江之電到鎌倉站，16:29 搭 JR 返回新宿用晚餐（18:00–19:30）。",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E9%8E%8C%E5%80%89%E5%A4%A7%E4%BB%8F%E6%AE%BF%E9%AB%98%E5%BE%B3%E9%99%A2",
+        "winter": "⭐ 冬季大推",
+        "dayPlan": "D2 (1/21 四)",
+        "dayGroup": "D2",
+        "overlap": "15:30 參觀約 30 分（16:29 鎌倉站搭 JR 回新宿）"
+      },
+      {
+        "id": 23,
+        "displayNum": null,
+        "itemType": "food",
+        "name": "飯糰店 盛盛（可訂位）",
+        "jp": "おにぎり もりもり",
+        "region": "江之島",
+        "category": "午餐選項",
+        "lat": 35.3106,
+        "lng": 139.4876,
+        "note": "地址：神奈川縣藤澤市片瀨海岸1-4-4 Ace Tower 101。週二–日 10:00–17:00（週一休）。從江之島站鎌倉側小檢票口迴轉走 30 秒，鳥居為地標。[Tabelog 訂位](https://tabelog.com/tw/kanagawa/A1404/A140403/14091860/)",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E8%97%A4%E6%B2%A2%E5%B8%82%E7%89%87%E7%80%AC%E6%B5%B7%E5%B2%B81-4-4",
+        "winter": "🍽️ 江之島午餐",
+        "dayPlan": "D2 (1/21 四)",
+        "dayGroup": "D2",
+        "overlap": "江之島站步行 1 分・可訂位"
+      },
+      {
+        "id": 24,
+        "displayNum": null,
+        "itemType": "food",
+        "name": "江之島小屋 Enoshima Koya（可訂位）",
+        "jp": "江の島小屋",
+        "region": "江之島",
+        "category": "午餐選項",
+        "lat": 35.3081,
+        "lng": 139.4823,
+        "note": "地址：神奈川県藤沢市片瀬海岸2-20-12（0466-29-5875），08:00–20:00。午餐推薦甜辣醬本地炸魚排蓋飯、鍋炸醬蓋飯、魚肉碎蓋飯。[AutoReserve 訂位](https://autoreserve.com/zh-hk/restaurants/FUEid7b85iUD4cbknkGQ)",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E6%B1%9F%E3%81%AE%E5%B3%B6%E5%B0%8F%E5%B1%8B",
+        "winter": "🍽️ 江之島午餐",
+        "dayPlan": "D2 (1/21 四)",
+        "dayGroup": "D2",
+        "overlap": "片瀨江之島站步行 5 分・可訂位"
+      },
+      {
+        "id": 25,
+        "displayNum": null,
+        "itemType": "food",
+        "name": "LONCAFE 江之島本店",
+        "jp": "LONCAFE 江の島本店",
+        "region": "江之島",
+        "category": "甜點／小吃",
+        "lat": 35.2995,
+        "lng": 139.4787,
+        "note": "2003 年日本第一家法式吐司專賣店，外酥內嫩，推薦黑松露白醬、焦糖香蕉、蘋果派佐起司等 10 多種口味。",
+        "url": "https://www.google.com/maps/search/?api=1&query=LONCAFE+%E6%B1%9F%E3%81%AE%E5%B3%B6%E6%9C%AC%E5%BA%97",
+        "winter": "🍡 江之島山頂甜點",
+        "dayPlan": "D2 (1/21 四)",
+        "dayGroup": "D2",
+        "overlap": "位於江之島山頂（科金花園內）"
+      },
+      {
+        "id": 26,
+        "displayNum": null,
+        "itemType": "food",
+        "name": "中村屋羊羹店",
+        "jp": "中村屋羊羹店",
+        "region": "江之島",
+        "category": "甜點／小吃",
+        "lat": 35.2997,
+        "lng": 139.4765,
+        "note": "地址：神奈川県藤沢市江の島2-5-25，09:00–18:00。招牌海苔羊羹與北海道紅豆餡女夫饅頭（茶／白兩款）。",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E4%B8%AD%E6%9D%91%E5%B1%8B%E7%BE%8A%E7%BE%B9%E5%BA%97+%E6%B1%9F%E3%81%AE%E5%B3%B6",
+        "winter": "🍡 江之島百年甜點",
+        "dayPlan": "D2 (1/21 四)",
+        "dayGroup": "D2",
+        "overlap": "1902 年創業・海苔羊羹與女夫饅頭"
+      },
+      {
+        "id": 27,
+        "displayNum": null,
+        "itemType": "food",
+        "name": "ENOSHIMA PUDDING（江之島布丁）",
+        "jp": "江ノ島プリン",
+        "region": "江之島",
+        "category": "甜點／小吃",
+        "lat": 35.3095,
+        "lng": 139.4864,
+        "note": "地址：神奈川県藤沢市片瀬海岸1-11-27，10:00–17:00（夏季至 17:30）。",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E6%B1%9F%E3%83%8E%E5%B3%B6%E3%83%97%E3%83%AA%E3%83%B3",
+        "winter": "🍡 江之島甜點",
+        "dayPlan": "D2 (1/21 四)",
+        "dayGroup": "D2",
+        "overlap": "添加湘南大麥的特色布丁"
+      },
+      {
+        "id": 28,
+        "displayNum": null,
+        "itemType": "food",
+        "name": "玉屋總店（Tamaya Youkan）",
+        "jp": "玉屋本店",
+        "region": "江之島",
+        "category": "甜點／小吃",
+        "lat": 35.3098,
+        "lng": 139.4869,
+        "note": "地址：神奈川県藤沢市片瀬海岸1-9-10。外觀復古的日式點心羊羹老店。",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E7%8E%89%E5%B1%8B%E6%9C%AC%E5%BA%97+%E7%89%87%E7%80%AC%E6%B5%B7%E5%B2%B8",
+        "winter": "🍡 江之島甜點",
+        "dayPlan": "D2 (1/21 四)",
+        "dayGroup": "D2",
+        "overlap": "江之電江之島站前 Subana 街"
+      },
+      {
+        "id": 29,
+        "displayNum": 15,
+        "itemType": "spot",
+        "name": "明治神宮",
+        "jp": "明治神宮",
+        "region": "原宿・澀谷",
+        "category": "神社",
+        "lat": 35.6764,
+        "lng": 139.6993,
+        "note": "新宿三丁目搭東京 Metro 副都心線約 10 分至明治神宮前〈原宿〉站。南北參道交會處有台灣 1500 年扁柏製成之日本最大鳥居；10:30 搭 JR 山手線轉銀座線赴淺草（約 30–35 分）。",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E6%98%8E%E6%B2%BB%E7%A5%9E%E5%AE%AE",
+        "winter": "⭐ 冬季適合",
+        "dayPlan": "D3 (1/22 五)",
+        "dayGroup": "D3",
+        "overlap": "09:30–10:30（備案：皇居）"
+      },
+      {
+        "id": 30,
+        "displayNum": 16,
+        "itemType": "spot",
+        "name": "皇居（D3 上午備案）",
+        "jp": "皇居",
+        "region": "千代田（備選）",
+        "category": "古蹟／公園",
+        "lat": 35.6852,
+        "lng": 139.7528,
+        "note": "Day 3 上午若不去明治神宮，可改排皇居散步再搭地鐵前往淺草。",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E7%9A%87%E5%B1%85",
+        "winter": "⚪ D3 上午備案",
+        "dayPlan": "備案（D3 備選）",
+        "dayGroup": "UNPLANNED",
+        "overlap": "明治神宮之替代備案"
+      },
+      {
+        "id": 31,
+        "displayNum": 17,
+        "itemType": "spot",
+        "name": "淺草寺（雷門・仲見世通・本堂・五重塔）＆淺草神社",
+        "jp": "浅草寺・浅草神社",
+        "region": "淺草",
+        "category": "寺廟／老街",
+        "lat": 35.7148,
+        "lng": 139.7967,
+        "note": "動線：淺草站→雷門→仲見世通→寶藏門→本堂→五重塔→淺草神社。",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E6%B5%85%E8%8D%89%E5%AF%BA",
+        "winter": "⭐ 冬季大推",
+        "dayPlan": "D3 (1/22 五)",
+        "dayGroup": "D3",
+        "overlap": "13:00–14:00（冬季本堂 06:30–17:00）"
+      },
+      {
+        "id": 32,
+        "displayNum": 18,
+        "itemType": "spot",
+        "name": "隅田公園＆吾妻橋水上巴士乘船處",
+        "jp": "隅田公園・水上バス浅草乗船場",
+        "region": "淺草",
+        "category": "公園／搭船",
+        "lat": 35.7106,
+        "lng": 139.8001,
+        "note": "隅田公園可拍攝晴空塔全景，14:10 於吾妻橋碼頭搭乘水上巴士直航台場（約 50–60 分）。",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E6%B0%B4%E4%B8%8A%E3%83%90%E3%82%B9+%E6%B5%85%E8%8D%89%E4%B9%97%E8%88%B9%E5%A0%B4",
+        "winter": "⭐ 冬季適合",
+        "dayPlan": "D3 (1/22 五)",
+        "dayGroup": "D3",
+        "overlap": "14:10 吾妻橋搭船前往台場"
+      },
+      {
+        "id": 33,
+        "displayNum": 19,
+        "itemType": "spot",
+        "name": "東京晴空塔",
+        "jp": "東京スカイツリー",
+        "region": "淺草・墨田",
+        "category": "地標",
+        "lat": 35.7101,
+        "lng": 139.8107,
+        "note": "可在隅田公園遠拍晴空塔，或視時間安排順遊。",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E3%82%B9%E3%82%AB%E3%82%A4%E3%83%84%E3%83%AA%E3%83%BC",
+        "winter": "⭐ 冬季適合",
+        "dayPlan": "D3 (1/22 五)",
+        "dayGroup": "D3",
+        "overlap": "淺草寺附近地標（隔隅田川相望）"
+      },
+      {
+        "id": 34,
+        "displayNum": null,
+        "itemType": "food",
+        "name": "駒形前川（淺草鰻魚飯・可訂位）",
+        "jp": "駒形前川 浅草本店",
+        "region": "淺草",
+        "category": "午餐選項",
+        "lat": 35.7082,
+        "lng": 139.7959,
+        "note": "隅田川畔百年鰻魚飯名店，鄰近吾妻橋搭船處。[Tabelog 訂位](https://tabelog.com/tw/tokyo/A1311/A131102/13003666/)",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E9%A7%92%E5%BD%A2%E5%89%8D%E5%B7%9D+%E6%B5%85%E8%8D%89%E6%9C%AC%E5%BA%97",
+        "winter": "🍽️ 淺草午餐",
+        "dayPlan": "D3 (1/22 五)",
+        "dayGroup": "D3",
+        "overlap": "11:30–12:30 淺草午餐候選・可訂位"
+      },
+      {
+        "id": 35,
+        "displayNum": null,
+        "itemType": "food",
+        "name": "大黑家天麩羅 本店",
+        "jp": "大黒家天麩羅 本店",
+        "region": "淺草",
+        "category": "午餐選項",
+        "lat": 35.7124,
+        "lng": 139.7956,
+        "note": "地址：東京都台東区浅草1-38-10（03-3844-1111），11:10–20:30。傳法院通旁經典胡麻油天丼老店。",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%BB%92%E5%AE%B6%E5%A4%A9%E9%BA%A9%E7%BE%85+%E6%9C%AC%E5%BA%97",
+        "winter": "🍽️ 淺草午餐",
+        "dayPlan": "D3 (1/22 五)",
+        "dayGroup": "D3",
+        "overlap": "11:30–12:30 淺草午餐候選（天丼）"
+      },
+      {
+        "id": 36,
+        "displayNum": null,
+        "itemType": "food",
+        "name": "淺草關東煮 大多福（可訂位）",
+        "jp": "浅草おでん 大多福",
+        "region": "淺草",
+        "category": "午餐選項",
+        "lat": 35.7186,
+        "lng": 139.7932,
+        "note": "創業百年關東煮名店，冬天吃超暖心。[Tabelog 訂位](https://tabelog.com/tw/tokyo/A1311/A131102/13003741/)",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E6%B5%85%E8%8D%89%E3%81%8A%E3%81%A7%E3%82%93+%E5%A4%A7%E5%A4%9A%E7%A6%8F",
+        "winter": "🍽️ 淺草午餐",
+        "dayPlan": "D3 (1/22 五)",
+        "dayGroup": "D3",
+        "overlap": "11:30–12:30 淺草午餐候選・可訂位"
+      },
+      {
+        "id": 37,
+        "displayNum": null,
+        "itemType": "food",
+        "name": "天婦羅 秋光（可訂位）",
+        "jp": "下町天丼 秋光",
+        "region": "淺草",
+        "category": "午餐選項",
+        "lat": 35.7136,
+        "lng": 139.7933,
+        "note": "人氣下町天婦羅／五代目天丼。[Tabelog 訂位](https://tabelog.com/tw/tokyo/A1311/A131102/13244823/)",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E4%B8%8B%E7%94%BA%E5%A4%A9%E4%B8%BC+%E7%A7%8B%E5%85%89+%E6%B5%85%E8%8D%89",
+        "winter": "🍽️ 淺草午餐",
+        "dayPlan": "D3 (1/22 五)",
+        "dayGroup": "D3",
+        "overlap": "11:30–12:30 淺草午餐候選・可訂位"
+      },
+      {
+        "id": 38,
+        "displayNum": null,
+        "itemType": "food",
+        "name": "喜久鮨（可訂位）",
+        "jp": "喜久鮨 浅草",
+        "region": "淺草",
+        "category": "午餐選項",
+        "lat": 35.7129,
+        "lng": 139.7945,
+        "note": "淺草在地好評壽司店。[Tabelog 訂位](https://tabelog.com/tw/tokyo/A1311/A131102/13070772/)",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E5%96%9C%E4%B9%85%E9%AE%A8+%E6%B5%85%E8%8D%89",
+        "winter": "🍽️ 淺草午餐",
+        "dayPlan": "D3 (1/22 五)",
+        "dayGroup": "D3",
+        "overlap": "11:30–12:30 淺草午餐候選・可訂位"
+      },
+      {
+        "id": 39,
+        "displayNum": null,
+        "itemType": "food",
+        "name": "淺草名代拉麵 與ろゐ屋（可訂位）",
+        "jp": "浅草名代らーめん 与ろゐ屋",
+        "region": "淺草",
+        "category": "午餐選項",
+        "lat": 35.7134,
+        "lng": 139.7964,
+        "note": "傳法院通旁人氣柚子風味醬油拉麵。[Tabelog 訂位](https://tabelog.com/tw/tokyo/A1311/A131102/13003715/)",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E4%B8%8E%E3%82%8D%E3%82%90%E5%B1%8B+%E6%B5%85%E8%8D%89",
+        "winter": "🍽️ 淺草午餐",
+        "dayPlan": "D3 (1/22 五)",
+        "dayGroup": "D3",
+        "overlap": "11:30–12:30 淺草午餐候選・可訂位"
+      },
+      {
+        "id": 40,
+        "displayNum": null,
+        "itemType": "food",
+        "name": "淺草炸肉餅",
+        "jp": "浅草メンチ",
+        "region": "淺草",
+        "category": "甜點／小吃",
+        "lat": 35.7126,
+        "lng": 139.796,
+        "note": "淺草寺必吃小吃：現炸多汁高座豬肉餅。",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E6%B5%85%E8%8D%89%E3%83%A1%E3%83%B3%E3%83%81",
+        "winter": "🍡 淺草必吃小吃",
+        "dayPlan": "D3 (1/22 五)",
+        "dayGroup": "D3",
+        "overlap": "傳法院通上（與仲見世通垂直）"
+      },
+      {
+        "id": 41,
+        "displayNum": null,
+        "itemType": "food",
+        "name": "淺草花月堂",
+        "jp": "浅草花月堂 本店",
+        "region": "淺草",
+        "category": "甜點／小吃",
+        "lat": 35.7145,
+        "lng": 139.7953,
+        "note": "淺草寺必吃小吃：超大脆皮菠蘿麵包，可夾香草或抹茶冰淇淋。",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E6%B5%85%E8%8D%89%E8%8A%B1%E6%9C%88%E5%A0%82+%E6%9C%AC%E5%BA%97",
+        "winter": "🍡 淺草必吃小吃",
+        "dayPlan": "D3 (1/22 五)",
+        "dayGroup": "D3",
+        "overlap": "淺草寺西參道口"
+      },
+      {
+        "id": 42,
+        "displayNum": null,
+        "itemType": "food",
+        "name": "木村家人形燒本舖",
+        "jp": "木村家本店",
+        "region": "淺草",
+        "category": "甜點／小吃",
+        "lat": 35.7139,
+        "lng": 139.7966,
+        "note": "淺草寺必吃小吃：現烤老字號紅豆人形燒。",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E6%9C%A8%E6%9D%91%E5%AE%B6%E6%9C%AC%E5%BA%97+%E6%B5%85%E8%8D%89+%E4%BA%BA%E5%BD%A2%E7%84%BC",
+        "winter": "🍡 淺草必吃小吃",
+        "dayPlan": "D3 (1/22 五)",
+        "dayGroup": "D3",
+        "overlap": "仲見世通內"
+      },
+      {
+        "id": 43,
+        "displayNum": null,
+        "itemType": "food",
+        "name": "龜十 銅鑼燒",
+        "jp": "亀十 浅草",
+        "region": "淺草",
+        "category": "甜點／小吃",
+        "lat": 35.7113,
+        "lng": 139.7966,
+        "note": "淺草寺必吃小吃：東京三大銅鑼燒名店（紅豆／白豆餡）。",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E4%BA%80%E5%8D%81+%E6%B5%85%E8%8D%89",
+        "winter": "🍡 淺草必吃小吃",
+        "dayPlan": "D3 (1/22 五)",
+        "dayGroup": "D3",
+        "overlap": "雷門對面・排隊名店"
+      },
+      {
+        "id": 44,
+        "displayNum": 20,
+        "itemType": "spot",
+        "name": "台場海濱公園・彩虹大橋＆自由女神像",
+        "jp": "お台場海浜公園・自由の女神像",
+        "region": "台場",
+        "category": "海景／地標",
+        "lat": 35.629,
+        "lng": 139.772,
+        "note": "水上巴士抵達後漫步海濱公園，同框拍攝自由女神像、彩虹大橋與東京灣夕陽。",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E3%81%8A%E5%8F%B0%E5%A0%B4%E6%B5%B7%E6%B5%9C%E5%85%AC%E5%9C%92+%E8%87%AA%E7%94%B1%E3%81%AE%E5%A5%B3%E7%A5%9E%E5%83%8F",
+        "winter": "⭐ 冬季夕陽絕景",
+        "dayPlan": "D3 (1/22 五)",
+        "dayGroup": "D3",
+        "overlap": "15:10 抵達台場散步拍照"
+      },
+      {
+        "id": 45,
+        "displayNum": 21,
+        "itemType": "spot",
+        "name": "DiverCity Tokyo Plaza（獨角獸鋼彈＆哆啦A夢未來百貨）",
+        "jp": "ダイバーシティ東京 プラザ",
+        "region": "台場",
+        "category": "購物／體驗",
+        "lat": 35.6252,
+        "lng": 139.7755,
+        "note": "GU／UNIQLO 爸媽可逛、鋼彈基地＆前方獨角獸鋼彈燈光秀；全球第一家「哆啦A夢未來百貨」可體驗竹蜻蜓、任意門、空氣砲。2F 有美食廣場、3F 有鋼彈主題餐。",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E3%83%80%E3%82%A4%E3%83%90%E3%83%BC%E3%82%B7%E3%83%86%E3%82%A3%E6%9D%B1%E4%BA%AC+%E3%83%97%E3%83%A9%E3%82%B6",
+        "winter": "⭐ 室內好逛",
+        "dayPlan": "D3 (1/22 五)",
+        "dayGroup": "D3",
+        "overlap": "獨角獸鋼彈燈光秀＋全球首家哆啦A夢未來百貨"
+      },
+      {
+        "id": 46,
+        "displayNum": 22,
+        "itemType": "spot",
+        "name": "AQUA CiTY 台場",
+        "jp": "アクアシティお台場",
+        "region": "台場",
+        "category": "購物／餐飲",
+        "lat": 35.6275,
+        "lng": 139.7714,
+        "note": "5F「台場一丁目商店街」有札幌 MISONO（必吃豪華伊勢海老味噌拉麵）；6F 有「東京壽司街」與「鶴橋風月」大阪燒。19:00 搭百合海鷗號或臨海線直通埼京線返新宿。",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E3%82%A2%E3%82%AF%E3%82%A2%E3%82%B7%E3%83%86%E3%82%A3%E3%81%8A%E5%8F%B0%E5%A0%B4",
+        "winter": "⭐ 室內好逛",
+        "dayPlan": "D3 (1/22 五)",
+        "dayGroup": "D3",
+        "overlap": "晚餐＆逛街主力（5F 拉麵／6F 壽司＆大阪燒）"
+      },
+      {
+        "id": 47,
+        "displayNum": null,
+        "itemType": "food",
+        "name": "Bills 台場（DECKS 3F）＆章魚燒博物館",
+        "jp": "bills お台場・DECKS東京ビーチ",
+        "region": "台場",
+        "category": "甜點／小吃",
+        "lat": 35.629,
+        "lng": 139.7754,
+        "note": "世界最好吃鬆餅的東京海景版！同棟 DECKS 2F 有多家和洋定食咖啡廳，3F 另有「台場章魚燒博物館」匯集大阪五大名店。",
+        "url": "https://www.google.com/maps/search/?api=1&query=bills+%E3%81%8A%E5%8F%B0%E5%A0%B4",
+        "winter": "🍡 台場海景鬆餅",
+        "dayPlan": "D3 (1/22 五)",
+        "dayGroup": "D3",
+        "overlap": "DECKS Tokyo Beach 3F"
+      },
+      {
+        "id": 48,
+        "displayNum": null,
+        "itemType": "food",
+        "name": "Eggs 'n Things 台場（AQUA CiTY 2F）",
+        "jp": "Eggs 'n Things お台場店",
+        "region": "台場",
+        "category": "甜點／小吃",
+        "lat": 35.6277,
+        "lng": 139.7717,
+        "note": "夏威夷風招牌火山鮮奶油鬆餅。",
+        "url": "https://www.google.com/maps/search/?api=1&query=Eggs+%27n+Things+%E3%81%8A%E5%8F%B0%E5%A0%B4%E5%BA%97",
+        "winter": "🍡 台場甜點",
+        "dayPlan": "D3 (1/22 五)",
+        "dayGroup": "D3",
+        "overlap": "AQUA CiTY 台場 2F"
+      },
+      {
+        "id": 49,
+        "displayNum": null,
+        "itemType": "food",
+        "name": "平城苑 台場（AQUA CiTY・可預訂）",
+        "jp": "焼肉 平城苑 アクアシティお台場店",
+        "region": "台場",
+        "category": "晚餐選項",
+        "lat": 35.6274,
+        "lng": 139.7711,
+        "note": "A5 和牛燒肉（可預訂）；若想換口味，同棟 5F 有札幌 MISONO 龍蝦拉麵、6F 有東京壽司街與鶴橋風月大阪燒。",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E5%B9%B3%E5%9F%8E%E8%8B%91+%E3%82%A2%E3%82%AF%E3%82%A2%E3%82%B7%E3%83%86%E3%82%A3%E3%81%8A%E5%8F%B0%E5%A0%B4",
+        "winter": "🍽️ 台場晚餐",
+        "dayPlan": "D3 (1/22 五)",
+        "dayGroup": "D3",
+        "overlap": "17:00–18:30 台場晚餐首選・可預訂"
+      }
+    ],
+    "routes": [
+      {
+        "day": "D1",
+        "from": 2,
+        "to": 1,
+        "label": "Skyliner/N'EX",
+        "time": "約 75–90 分鐘",
+        "distance": "約 75 公里",
+        "detail": "【Day 1】14:00 搭 Skyliner 或 N'EX 前往新宿住宿放行李（新宿三丁目 E1 出口最近）。",
+        "color": "#1a73e8",
+        "mode": "transit"
+      },
+      {
+        "day": "D1",
+        "from": 1,
+        "to": 4,
+        "label": "丸之內線 18分",
+        "time": "約 18 分鐘",
+        "distance": "約 7 公里",
+        "detail": "【Day 1】17:00 前往東京車站晚餐，18:30–19:30 逛 KITTE／新丸之內大廈看車站夜景＋行幸通冬季點燈。",
+        "color": "#1a73e8",
+        "mode": "transit"
+      },
+      {
+        "day": "UNPLANNED",
+        "from": 1,
+        "to": 12,
+        "label": "備選・大江戶線",
+        "time": "約 25 分鐘",
+        "distance": "約 6.5 公里",
+        "detail": "【Day 1 備選】新宿西口搭都營大江戶線至大門站步行 5 分→增上寺＋芝公園＋東京鐵塔。",
+        "color": "#94a3b8",
+        "mode": "transit"
+      },
+      {
+        "day": "D2",
+        "from": 1,
+        "to": 16,
+        "label": "JR+單軌 75分",
+        "time": "約 75 分鐘（JR 50分＋單軌 14分）",
+        "distance": "約 55 公里",
+        "detail": "【Day 2】新宿搭 JR 湘南新宿線（08:24 或 08:41）至大船站（¥918），轉湘南懸吊式單軌電車至江之島。",
+        "color": "#ea580c",
+        "mode": "transit"
+      },
+      {
+        "day": "D2",
+        "from": 16,
+        "to": 20,
+        "label": "江之電 5分",
+        "time": "約 5 分鐘",
+        "distance": "約 2 公里",
+        "detail": "【Day 2】午餐後搭江之電沿海岸線前往鎌倉高校前站。",
+        "color": "#ea580c",
+        "mode": "transit"
+      },
+      {
+        "day": "D2",
+        "from": 20,
+        "to": 21,
+        "label": "江之電 10分",
+        "time": "約 10 分鐘",
+        "distance": "約 3.5 公里",
+        "detail": "【Day 2】14:00 抵達長谷站步行赴長谷寺（參觀約 1 小時）。",
+        "color": "#ea580c",
+        "mode": "transit"
+      },
+      {
+        "day": "D2",
+        "from": 21,
+        "to": 22,
+        "label": "步行 8分",
+        "time": "步行約 8 分鐘",
+        "distance": "約 0.6 公里",
+        "detail": "【Day 2】15:30 參觀鎌倉大佛（約 30 分），隨後赴鎌倉站搭 16:29 JR 返回新宿。",
+        "color": "#ea580c",
+        "mode": "walking"
+      },
+      {
+        "day": "D3",
+        "from": 1,
+        "to": 29,
+        "label": "副都心線 10分",
+        "time": "約 10 分鐘",
+        "distance": "約 2.8 公里",
+        "detail": "【Day 3】09:00 出發，新宿三丁目搭東京 Metro 副都心線直達明治神宮前〈原宿〉站。",
+        "color": "#15803d",
+        "mode": "transit"
+      },
+      {
+        "day": "D3",
+        "from": 29,
+        "to": 31,
+        "label": "JR+銀座線 35分",
+        "time": "約 30–35 分鐘",
+        "distance": "約 11 公里",
+        "detail": "【Day 3】10:30 原宿搭 JR 山手線轉神田→東京 Metro 銀座線直達淺草站，11:30 淺草午餐。",
+        "color": "#15803d",
+        "mode": "transit"
+      },
+      {
+        "day": "D3",
+        "from": 32,
+        "to": 44,
+        "label": "水上巴士 50分",
+        "time": "約 50–60 分鐘",
+        "distance": "約 10 公里",
+        "detail": "【Day 3】14:10 吾妻橋搭水上巴士沿隅田川直航台場海濱公園，15:10 抵達台場。",
+        "color": "#15803d",
+        "mode": "transit"
+      },
+      {
+        "day": "D3",
+        "from": 46,
+        "to": 1,
+        "label": "回新宿 30-45分",
+        "time": "臨海線直通約 30 分／百合海鷗轉車約 45 分",
+        "distance": "約 13 公里",
+        "detail": "【Day 3】19:00 回程：可搭百合海鷗號轉銀座線＋丸之內線直達新宿三丁目，或走至東京 Teleport 站搭臨海線直通 JR 埼京線至新宿。",
+        "color": "#15803d",
+        "mode": "transit"
+      }
+    ]
+  },
+  "kawaguchiko": {
+    "id": "kawaguchiko",
+    "tabLabel": "🗻 河口湖 (1/23–25)",
+    "title": "河口湖冬季行程地圖",
+    "subtitle": "依天數配色：🔵 Day 1 ｜ 🟠 Day 2 ｜ 🟢 Day 3 ｜ ⚪ 未排進行程",
+    "remoteRegion": "北杜市（遠程）",
+    "coreLabel": "河口湖＆朝霧（19）",
+    "allLabel": "全部含海蒂村（20）",
+    "routeBtnLabel": "🚗 車程",
+    "itinTabLabel": "📅 河口湖 3 天行程",
+    "hasFood": false,
+    "spotCount": 20,
+    "foodCount": 0,
+    "totalCount": 20,
+    "dayMeta": {
+      "D1": {
+        "color": "#1a73e8",
+        "label": "Day 1（1/23 六）"
+      },
+      "D2": {
+        "color": "#ea580c",
+        "label": "Day 2（1/24 日）"
+      },
+      "D3": {
+        "color": "#15803d",
+        "label": "Day 3（1/25 一）"
+      },
+      "SHARED": {
+        "color": "#0284c7",
+        "label": "D1・D3 共用據點"
+      },
+      "UNPLANNED": {
+        "color": "#94a3b8",
+        "label": "未排進行程（排除／順路備案）"
+      }
+    },
+    "dayFilters": [
+      {
+        "mode": "all",
+        "label": "全部"
+      },
+      {
+        "mode": "planned",
+        "label": "✅ 排定行程"
+      },
+      {
+        "mode": "D1",
+        "label": "D1 (1/23)",
+        "dot": "#1a73e8"
+      },
+      {
+        "mode": "D2",
+        "label": "D2 (1/24)",
+        "dot": "#ea580c"
+      },
+      {
+        "mode": "D3",
+        "label": "D3 (1/25)",
+        "dot": "#15803d"
+      },
+      {
+        "mode": "unplanned",
+        "label": "未排入",
+        "dot": "#94a3b8"
+      }
+    ],
+    "legendRows": [
+      {
+        "dotStyle": "background:#1a73e8;",
+        "strong": "Day 1（1/23 六）",
+        "text": "湖畔・美術館・冬花火"
+      },
+      {
+        "dotStyle": "background:#ea580c;",
+        "strong": "Day 2（1/24 日）",
+        "text": "西湖・風穴・朝霧高原"
+      },
+      {
+        "dotStyle": "background:#15803d;",
+        "strong": "Day 3（1/25 一）",
+        "text": "富士吉田順光・還車"
+      },
+      {
+        "dotClass": "sq",
+        "dotStyle": "background:linear-gradient(135deg,#1a73e8 50%,#15803d 50%);",
+        "strong": "D1・D3 共用",
+        "text": "河口湖站／租還車"
+      },
+      {
+        "dotClass": "dashed",
+        "dotStyle": "background:#94a3b8;",
+        "strong": "",
+        "text": "未排進行程（排除／順路備案）",
+        "muted": true
+      }
+    ],
+    "spots": [
+      {
+        "id": 1,
+        "displayNum": 1,
+        "itemType": "spot",
+        "name": "河口湖纜車（富士山全景纜車 河口湖畔站）",
+        "jp": "河口湖 富士山パノラマロープウェイ 河口湖畔駅",
+        "region": "河口湖周邊",
+        "category": "景點／交通",
+        "lat": 35.50398,
+        "lng": 138.77205,
+        "note": "3 分鐘直達天上山公園，旁邊即是遊覽船「天晴號」碼頭。冬季營業 9:30–16:30；週六上午常排 30–60 分且強風可能停駛，建議視現場人潮搭配遊覽船。",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E6%B2%B3%E5%8F%A3%E6%B9%96%20%E5%AF%8C%E5%A3%AB%E5%B1%B1%E3%83%91%E3%83%8E%E3%83%A9%E3%83%9E%E3%83%AD%E3%83%BC%E3%83%97%E3%82%A6%E3%82%A7%E3%82%A4",
+        "winter": "⚠️ 冬季留意",
+        "dayPlan": "D1（1/23 六）",
+        "dayGroup": "D1",
+        "overlap": "步行順遊（與遊覽船碼頭相鄰）"
+      },
+      {
+        "id": 2,
+        "displayNum": 2,
+        "itemType": "spot",
+        "name": "天上山公園",
+        "jp": "河口湖天上山公園",
+        "region": "河口湖周邊",
+        "category": "景點",
+        "lat": 35.503611,
+        "lng": 138.776662,
+        "note": "富士山全景纜車山頂展望台，1 月晴天率高可俯瞰河口湖與雪白富士山全景。山頂風大且步道易結霜，務必穿防滑鞋與防風外套。",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E6%B2%B3%E5%8F%A3%E6%B9%96%E5%A4%A9%E4%B8%8A%E5%B1%B1%E5%85%AC%E5%9C%92",
+        "winter": "⭐ 冬季大推",
+        "dayPlan": "D1（1/23 六）",
+        "dayGroup": "D1",
+        "overlap": "搭 #1 纜車直達"
+      },
+      {
+        "id": 3,
+        "displayNum": 3,
+        "itemType": "spot",
+        "name": "河口湖站",
+        "jp": "河口湖駅",
+        "region": "河口湖周邊",
+        "category": "交通／餐飲",
+        "lat": 35.4982,
+        "lng": 138.7686,
+        "note": "D1 10:00 抵達寄放行李與午餐據點，周邊多餺飥麵與伴手禮店；步行 2 分即達ニッポンレンタカー取還車。",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E6%B2%B3%E5%8F%A3%E6%B9%96%E9%A7%85",
+        "winter": "✅ 冬季適合",
+        "dayPlan": "D1・D3（交通）",
+        "dayGroup": "SHARED",
+        "overlap": "抵達／午餐／租還車樞紐"
+      },
+      {
+        "id": 4,
+        "displayNum": 4,
+        "itemType": "spot",
+        "name": "河口湖音樂與森林美術館",
+        "jp": "河口湖音楽と森の美術館",
+        "region": "河口湖周邊",
+        "category": "美術館／博物館",
+        "lat": 35.522201,
+        "lng": 138.768759,
+        "note": "河口湖北岸歐風庭園、世界級自動演奏樂器與沙畫音樂劇。1 月雖無戶外玫瑰花，但核心為溫暖室內展演（冬季營業至 17:30，週六日一有開），適合 D1 取車後首站。",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E6%B2%B3%E5%8F%A3%E6%B9%96%E9%9F%B3%E6%A5%BD%E3%81%A8%E6%A3%AE%E3%81%AE%E7%BE%8E%E8%A1%93%E9%A4%A8",
+        "winter": "✅ 冬季適合",
+        "dayPlan": "D1（1/23 六）",
+        "dayGroup": "D1",
+        "overlap": "室內抗寒首選（距車站車程 10 分）"
+      },
+      {
+        "id": 5,
+        "displayNum": 5,
+        "itemType": "spot",
+        "name": "富士山世界遺產中心（山梨館）",
+        "jp": "山梨県立富士山世界遺産センター",
+        "region": "河口湖周邊",
+        "category": "美術館／博物館",
+        "lat": 35.4858,
+        "lng": 138.7708,
+        "note": "山梨縣立本館（非靜岡館），距河口湖站僅 5 分車程。全室內溫暖空間、富士山互動展示與室內觀景台，極佳的雨雪備案或 D3 還車前輕鬆補點。",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E5%B1%B1%E6%A2%A8%E7%9C%8C%E7%AB%8B%E5%AF%8C%E5%A3%AB%E5%B1%B1%E4%B8%96%E7%95%8C%E9%81%BA%E7%94%A3%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC",
+        "winter": "✅ 冬季適合",
+        "dayPlan": "D3（1/25 一）",
+        "dayGroup": "D3",
+        "overlap": "室內備案／D3 順遊補點"
+      },
+      {
+        "id": 6,
+        "displayNum": 6,
+        "itemType": "spot",
+        "name": "八木崎公園",
+        "jp": "八木崎公園",
+        "region": "河口湖周邊",
+        "category": "景點",
+        "lat": 35.5117,
+        "lng": 138.7548,
+        "note": "主打 6–7 月薰衣草與秋楓的湖畔公園。1 月下旬無花可賞且湖畔冷風強，與第一晚看冬花火的 #19 大池公園僅隔 3 分鐘車程。",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E5%85%AB%E6%9C%A8%E5%B4%8E%E5%85%AC%E5%9C%92%20%E6%B2%B3%E5%8F%A3%E6%B9%96",
+        "winter": "❌ 冬天不適合",
+        "dayPlan": "建議排除",
+        "dayGroup": "UNPLANNED",
+        "overlap": "非花季且與 #19 大池公園重疊 → 建議排除"
+      },
+      {
+        "id": 7,
+        "displayNum": 7,
+        "itemType": "spot",
+        "name": "西湖療癒之里根場",
+        "jp": "西湖いやしの里根場",
+        "region": "西湖・鳴澤區",
+        "category": "景點",
+        "lat": 35.505,
+        "lng": 138.6615,
+        "note": "大推薦！傳統茅草合掌屋聚落配雪白富士山背景絕美，可走 10 分鐘接展望台。全年無休，冬季營業 9:30–16:30（提早關門），建議 D2 上午順光前往。",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E8%A5%BF%E6%B9%96%E3%81%84%E3%82%84%E3%81%97%E3%81%AE%E9%87%8C%E6%A0%B9%E5%A0%B4",
+        "winter": "⭐ 冬季大推",
+        "dayPlan": "D2（1/24 日）",
+        "dayGroup": "D2",
+        "overlap": "D2 西線核心必去景點"
+      },
+      {
+        "id": 8,
+        "displayNum": 8,
+        "itemType": "spot",
+        "name": "鳴澤冰穴",
+        "jp": "鳴沢氷穴",
+        "region": "西湖・鳴澤區",
+        "category": "景點",
+        "lat": 35.47479,
+        "lng": 138.66654,
+        "note": "環狀豎井型熔岩洞穴，四歲以下禁止進入；冬季洞內階梯陡峭濕滑極冷，帶家族老小風險較高。",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E9%B3%B4%E6%B2%A2%E6%B0%B7%E7%A9%B4",
+        "winter": "⚠️ 冬季留意",
+        "dayPlan": "建議排除",
+        "dayGroup": "UNPLANNED",
+        "overlap": "與 #9 富岳風穴重複（僅隔 3 分）→ 建議改去 #9 富岳風穴"
+      },
+      {
+        "id": 9,
+        "displayNum": 9,
+        "itemType": "spot",
+        "name": "富岳風穴",
+        "jp": "富岳風穴",
+        "region": "西湖・鳴澤區",
+        "category": "景點",
+        "lat": 35.477694,
+        "lng": 138.657778,
+        "note": "橫向平緩熔岩洞穴，冬天同樣看得到天然冰柱，步道寬敞好走、小孩與長輩皆安全（距西湖根場車程僅 6 分）。",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E5%AF%8C%E5%B2%B3%E9%A2%A8%E7%A9%B4",
+        "winter": "✅ 冬季適合",
+        "dayPlan": "D2（1/24 日）",
+        "dayGroup": "D2",
+        "overlap": "洞穴二選一首推（取代 #8 鳴澤冰穴）"
+      },
+      {
+        "id": 10,
+        "displayNum": 10,
+        "itemType": "spot",
+        "name": "道の駅 なるさわ（鳴澤道之驛）",
+        "jp": "道の駅なるさわ",
+        "region": "西湖・鳴澤區",
+        "category": "休息站",
+        "lat": 35.4779,
+        "lng": 138.692,
+        "note": "國道 139 號沿線休息站，適合 D2 下午從朝霧高原回河口湖途中順停上廁所、補給與買農特產。",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E9%81%93%E3%81%AE%E9%A7%85%E3%81%AA%E3%82%8B%E3%81%95%E3%82%8F",
+        "winter": "✅ 冬季適合",
+        "dayPlan": "彈性／備案",
+        "dayGroup": "UNPLANNED",
+        "overlap": "與 #13 朝霧休息站重複 → 僅當回程順路補給"
+      },
+      {
+        "id": 11,
+        "displayNum": 11,
+        "itemType": "spot",
+        "name": "新倉山淺間公園",
+        "jp": "新倉山浅間公園",
+        "region": "富士吉田區",
+        "category": "景點",
+        "lat": 35.501194,
+        "lng": 138.801389,
+        "note": "五重忠靈塔與雪白富士山經典明信片視角！下午背光務必排上午順光；排在 D3 週一上午可避開週末爆滿人潮。398 階冬天易結霜請穿防滑鞋。",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E6%96%B0%E5%80%89%E5%B1%B1%E6%B5%85%E9%96%93%E5%85%AC%E5%9C%92",
+        "winter": "⭐ 冬季大推",
+        "dayPlan": "D3（1/25 一）",
+        "dayGroup": "D3",
+        "overlap": "D3 週一上午順光必去（避開週末人潮）"
+      },
+      {
+        "id": 12,
+        "displayNum": 12,
+        "itemType": "spot",
+        "name": "北口本宮冨士淺間神社",
+        "jp": "北口本宮冨士浅間神社",
+        "region": "富士吉田區",
+        "category": "神社寺廟",
+        "lat": 35.47075,
+        "lng": 138.792417,
+        "note": "富士山世界遺產構成資產，千年巨杉參道在冬季特別清幽莊嚴；距新倉山僅 8–10 分車程，D3 上午輕鬆順遊。",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E5%8C%97%E5%8F%A3%E6%9C%AC%E5%AE%AE%E5%86%A8%E5%A3%AB%E6%B5%85%E9%96%93%E7%A5%9E%E7%A4%BE",
+        "winter": "✅ 冬季適合",
+        "dayPlan": "D3（1/25 一）",
+        "dayGroup": "D3",
+        "overlap": "D3 與 #11 新倉山順路串聯"
+      },
+      {
+        "id": 13,
+        "displayNum": 13,
+        "itemType": "spot",
+        "name": "道の駅 朝霧高原（朝霧高原道之驛）",
+        "jp": "道の駅 朝霧高原",
+        "region": "朝霧高原區",
+        "category": "休息站",
+        "lat": 35.41331,
+        "lng": 138.59119,
+        "note": "國道 139 號沿線、距富岳風穴車程 17–20 分。1 月晴天近距離正對超震撼富士山，必吃濃郁朝霧牛乳霜淇淋，適合 D2 中午用餐休息。",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E9%81%93%E3%81%AE%E9%A7%85%20%E6%9C%9D%E9%9C%A7%E9%AB%98%E5%8E%9F",
+        "winter": "⭐ 冬季大推",
+        "dayPlan": "D2（1/24 日）",
+        "dayGroup": "D2",
+        "overlap": "休息站首選（取代刻意逛 #10）"
+      },
+      {
+        "id": 14,
+        "displayNum": 14,
+        "itemType": "spot",
+        "name": "馬飼野牧場（まかいの牧場）",
+        "jp": "まかいの牧場",
+        "region": "朝霧高原區",
+        "category": "景點",
+        "lat": 35.337123,
+        "lng": 138.583593,
+        "note": "人氣親子牧場，有富士山景觀盪鞦韆、冬毛動物互動與暖火足湯（冬季週三休，1/24 週日有開）。高原風大較冷須注意保暖。",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E3%81%BE%E3%81%8B%E3%81%84%E3%81%AE%E7%89%A7%E5%A0%B4",
+        "winter": "✅ 冬季適合",
+        "dayPlan": "D2（1/24 日）",
+        "dayGroup": "D2",
+        "overlap": "與 #15 牛奶樂園僅隔 3 分 → 二選一（偏動物＆盪鞦韆選本點）"
+      },
+      {
+        "id": 15,
+        "displayNum": 15,
+        "itemType": "spot",
+        "name": "富士牛奶樂園（富士ミルクランド）",
+        "jp": "富士ミルクランド",
+        "region": "朝霧高原區",
+        "category": "景點",
+        "lat": 35.340528,
+        "lng": 138.593667,
+        "note": "12/8 開季，1 月下旬正值冬季草莓季（紅ほっぺ、かおり野），六日皆有營業！每日 5 場（10:00/11:00/12:00/13:00/14:00，通常 40 分），配合 D2 動線建議訂 13:00 或 14:00。參考 1 月價位：大人 ¥2,500／小學生 ¥2,000／幼兒 ¥1,250／3 歲以下免費。開季初期暫為當日受付制，約 12 月下旬～1 月初於官網陸續開放線上預約，出發前可先填詢問表單確認團體名額；當日專線 080-5777-7049（總機 0544-54-3690）。 [🍓 線上預約系統](https://reserve.489ban.net/client/milkland/0/plan/daytrip) [📢 官網最新公告](https://fujimilkland.com/news/information/) [✉️ 官網詢問表單](https://fujimilkland.com/inquiry/)",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E5%AF%8C%E5%A3%AB%E3%83%9F%E3%83%AB%E3%82%AF%E3%83%A9%E3%83%B3%E3%83%89",
+        "winter": "⭐ 冬季大推",
+        "dayPlan": "D2（1/24 日）",
+        "dayGroup": "D2",
+        "overlap": "與 #14 馬飼野僅隔 3 分 → 二選一（想冬季採草莓首推本點；客滿可無縫改去 #14）"
+      },
+      {
+        "id": 16,
+        "displayNum": 16,
+        "itemType": "spot",
+        "name": "海蒂村（Heidi's Village）",
+        "jp": "山梨県立フラワーセンター ハイジの村",
+        "region": "北杜市（遠程）",
+        "category": "景點",
+        "lat": 35.7808,
+        "lng": 138.4645,
+        "note": "主打春夏花海的歐風花卉村。1 月下旬屋外花壇全休眠（僅溫室有花，1–3 月免費入園），且距河口湖單程 1 小時，14:00 還車前來回拉車 2 小時極不划算。",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E5%B1%B1%E6%A2%A8%E7%9C%8C%E7%AB%8B%E3%83%95%E3%83%A9%E3%83%AF%E3%83%BC%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%20%E3%83%8F%E3%82%A4%E3%82%B8%E3%81%AE%E6%9D%91",
+        "winter": "❌ 冬天不適合",
+        "dayPlan": "建議排除",
+        "dayGroup": "UNPLANNED",
+        "overlap": "冬季非花季且太遠 → 建議排除（僅適合離開河口湖往松本移動日順路）"
+      },
+      {
+        "id": 17,
+        "displayNum": 17,
+        "itemType": "anchor",
+        "name": "ニッポンレンタカー 河口湖駅前（租還車處）",
+        "jp": "ニッポンレンタカー 河口湖駅前営業所",
+        "region": "預訂據點（住宿・租車・煙火）",
+        "category": "租車據點",
+        "lat": 35.498538,
+        "lng": 138.770178,
+        "note": "預訂 D1（1/23）14:00 取車、D3（1/25）14:00 還車。地址：船津 3647-1（若現場已改名移転至「富士山河口湖営業所」船津 3706-7 亦僅隔約 80 公尺）。冬季務必確認配備雪胎！",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E3%83%8B%E3%83%83%E3%83%9D%E3%83%B3%E3%83%AC%E3%83%B3%E3%82%BF%E3%82%AB%E3%83%BC%20%E6%B2%B3%E5%8F%A3%E6%B9%96%E9%A7%85%E5%89%8D",
+        "winter": "🚗 租還車據點",
+        "dayPlan": "D1・D3（取還車）",
+        "dayGroup": "SHARED",
+        "overlap": "D1 14:00 取車 ／ D3 14:00 還車"
+      },
+      {
+        "id": 18,
+        "displayNum": 18,
+        "itemType": "anchor",
+        "name": "富士晴 House B棟（第 1 晚 Airbnb）",
+        "jp": "富士晴 GUEST HOUSE",
+        "region": "預訂據點（住宿・租車・煙火）",
+        "category": "住宿",
+        "lat": 35.504058,
+        "lng": 138.758398,
+        "note": "1/23（六）第 1 晚包棟住宿（船津 605-1），距河口湖站車程 3–5 分、旁有大超市方便採買；距大池公園僅約 500 公尺。⚠ 重要提醒：退房後務必通知房東！",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E5%B1%B1%E6%A2%A8%E7%9C%8C%E5%8D%97%E9%83%BD%E7%95%99%E9%83%A1%E5%AF%8C%E5%A3%AB%E6%B2%B3%E5%8F%A3%E6%B9%96%E7%94%BA%E8%88%B9%E6%B4%A5605-1",
+        "winter": "🏨 預訂住宿",
+        "dayPlan": "D1（1/23 六）",
+        "dayGroup": "D1",
+        "overlap": "第 1 晚住宿（退房後要通知房東）"
+      },
+      {
+        "id": 19,
+        "displayNum": 19,
+        "itemType": "anchor",
+        "name": "大池公園（河口湖冬花火主會場）",
+        "jp": "大池公園",
+        "region": "預訂據點（住宿・租車・煙火）",
+        "category": "煙火會場",
+        "lat": 35.507271,
+        "lng": 138.763144,
+        "note": "河口湖冬花火主會場，1/23（六）20:00–20:20 施放！距富士晴 House 車程僅 2–5 分（步行約 7 分）。冬季夜晚零下氣溫，建議 19:30 前出發並全副武裝保暖。",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E6%B1%A0%E5%85%AC%E5%9C%92%20%E6%B2%B3%E5%8F%A3%E6%B9%96",
+        "winter": "🎆 冬花火會場",
+        "dayPlan": "D1（1/23 六）",
+        "dayGroup": "D1",
+        "overlap": "D1 晚上 20:00 看煙火（取代 #6 八木崎公園）"
+      },
+      {
+        "id": 20,
+        "displayNum": 20,
+        "itemType": "anchor",
+        "name": "ホテル美富士園（第 2 晚溫泉飯店）",
+        "jp": "ホテル美富士園",
+        "region": "預訂據點（住宿・租車・煙火）",
+        "category": "住宿",
+        "lat": 35.513215,
+        "lng": 138.773593,
+        "note": "1/24（日）第 2 晚湖景溫泉飯店（浅川 207，四人房 2 間＋雙人房 1 間），含飯店晚餐與隔日早餐。20:00 可直接在飯店內暖呼呼欣賞冬花火！建議 16:30 前入住泡湯。",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E3%83%9B%E3%83%86%E3%83%AB%E7%BE%8E%E5%AF%8C%E5%A3%AB%E5%9C%92",
+        "winter": "🏨 預訂住宿",
+        "dayPlan": "D2（1/24 日）",
+        "dayGroup": "D2",
+        "overlap": "第 2 晚住宿（含晚餐＆早餐、飯店內看煙火）"
+      }
+    ],
+    "routes": [
+      {
+        "day": "D1",
+        "from": 17,
+        "to": 4,
+        "label": "8-10分",
+        "time": "約 8–10 分鐘",
+        "distance": "約 4.5 公里",
+        "detail": "【Day 1】14:00 ニッポンレンタカー取車後沿湖岸往北至河口湖音樂與森林美術館。",
+        "color": "#1a73e8",
+        "mode": "driving"
+      },
+      {
+        "day": "D1",
+        "from": 4,
+        "to": 18,
+        "label": "6-8分",
+        "time": "約 6–8 分鐘",
+        "distance": "約 3.2 公里",
+        "detail": "【Day 1】16:45 離開美術館前往富士晴 House B棟入住（旁有大超市補給）。",
+        "color": "#1a73e8",
+        "mode": "driving"
+      },
+      {
+        "day": "D1",
+        "from": 18,
+        "to": 19,
+        "label": "5分",
+        "time": "約 5 分鐘（步行約 15 分）",
+        "distance": "約 1.8 公里",
+        "detail": "【Day 1】20:00–20:20 冬季花火主會場（建議 19:30 出發）。",
+        "color": "#1a73e8",
+        "mode": "driving"
+      },
+      {
+        "day": "D2",
+        "from": 18,
+        "to": 7,
+        "label": "20分",
+        "time": "約 20 分鐘",
+        "distance": "約 11 公里",
+        "detail": "【Day 2】08:30 富士晴 House 退房往西直奔西湖療癒之里根場。",
+        "color": "#ea580c",
+        "mode": "driving"
+      },
+      {
+        "day": "D2",
+        "from": 7,
+        "to": 9,
+        "label": "5-6分",
+        "time": "約 5–6 分鐘",
+        "distance": "約 3.5 公里",
+        "detail": "【Day 2】根場南下樹海道路至富岳風穴（平緩好走、看冰柱）。",
+        "color": "#ea580c",
+        "mode": "driving"
+      },
+      {
+        "day": "D2",
+        "from": 9,
+        "to": 13,
+        "label": "17-20分",
+        "time": "約 17–20 分鐘",
+        "distance": "約 14 公里",
+        "detail": "【Day 2】沿國道 139 號南下至道の駅朝霧高原（午餐＋正面富士山）。",
+        "color": "#ea580c",
+        "mode": "driving"
+      },
+      {
+        "day": "D2",
+        "from": 13,
+        "to": 15,
+        "label": "10分",
+        "time": "約 10 分鐘",
+        "distance": "約 7.5 公里",
+        "detail": "【Day 2】13:00 前往富士牛奶樂園（1 月溫室採草莓＋冰淇淋，需預約）。",
+        "color": "#ea580c",
+        "mode": "driving"
+      },
+      {
+        "day": "D2",
+        "from": 15,
+        "to": 14,
+        "label": "3分",
+        "time": "約 3 分鐘",
+        "distance": "約 1.5 公里",
+        "detail": "【Day 2】兩大朝霧牧場相距僅 3 分鐘，建議二選一（1 月想採草莓首推 #15）。",
+        "color": "#ea580c",
+        "mode": "driving"
+      },
+      {
+        "day": "D2",
+        "from": 13,
+        "to": 20,
+        "label": "35-40分",
+        "time": "約 35–40 分鐘（從牧場返程約 50 分）",
+        "distance": "約 27 公里",
+        "detail": "【Day 2】下午自朝霧高原沿國道 139 號返回河口湖入住美富士園（中途可順停灰色點 #10 鳴澤道之驛）。",
+        "color": "#ea580c",
+        "mode": "driving"
+      },
+      {
+        "day": "D3",
+        "from": 20,
+        "to": 11,
+        "label": "10分",
+        "time": "約 10 分鐘",
+        "distance": "約 4.8 公里",
+        "detail": "【Day 3】08:45 從美富士園出發往東前往新倉山淺間公園（週一上午順光）。",
+        "color": "#15803d",
+        "mode": "driving"
+      },
+      {
+        "day": "D3",
+        "from": 11,
+        "to": 12,
+        "label": "8-10分",
+        "time": "約 8–10 分鐘",
+        "distance": "約 3.5 公里",
+        "detail": "【Day 3】富士吉田市內往南順遊北口本宮冨士淺間神社。",
+        "color": "#15803d",
+        "mode": "driving"
+      },
+      {
+        "day": "D3",
+        "from": 12,
+        "to": 5,
+        "label": "10分",
+        "time": "約 10 分鐘",
+        "distance": "約 3.8 公里",
+        "detail": "【Day 3】回河口湖方向順遊富士山世界遺產中心（山梨館），再往北 5 分即回車站還車。",
+        "color": "#15803d",
+        "mode": "driving"
+      },
+      {
+        "day": "UNPLANNED",
+        "from": 3,
+        "to": 16,
+        "label": "45-60分",
+        "time": "高速約 45–60 分鐘（一般道約 1.5 小時）",
+        "distance": "約 60 公里",
+        "detail": "【未排入】海蒂村位於北杜市，單程需 1 小時且 1 月非花季，不建議在還車前來回拉車。",
+        "color": "#94a3b8",
+        "mode": "driving"
+      }
+    ]
+  }
 };
-
-    const SPOTS = [
-      {
-            "id": 1,
-            "name": "河口湖纜車（富士山全景纜車 河口湖畔站）",
-            "jp": "河口湖 富士山パノラマロープウェイ 河口湖畔駅",
-            "region": "河口湖周邊",
-            "category": "景點／交通",
-            "lat": 35.50398,
-            "lng": 138.77205,
-            "note": "3 分鐘直達天上山公園，旁邊即是遊覽船「天晴號」碼頭。冬季營業 9:30–16:30；週六上午常排 30–60 分且強風可能停駛，建議視現場人潮搭配遊覽船。",
-            "url": "https://www.google.com/maps/search/?api=1&query=%E6%B2%B3%E5%8F%A3%E6%B9%96%20%E5%AF%8C%E5%A3%AB%E5%B1%B1%E3%83%91%E3%83%8E%E3%83%A9%E3%83%9E%E3%83%AD%E3%83%BC%E3%83%97%E3%82%A6%E3%82%A7%E3%82%A4",
-            "winter": "⚠️ 冬季留意",
-            "dayPlan": "D1（1/23 六）",
-            "dayGroup": "D1",
-            "overlap": "步行順遊（與遊覽船碼頭相鄰）"
-      },
-      {
-            "id": 2,
-            "name": "天上山公園",
-            "jp": "河口湖天上山公園",
-            "region": "河口湖周邊",
-            "category": "景點",
-            "lat": 35.503611,
-            "lng": 138.776662,
-            "note": "富士山全景纜車山頂展望台，1 月晴天率高可俯瞰河口湖與雪白富士山全景。山頂風大且步道易結霜，務必穿防滑鞋與防風外套。",
-            "url": "https://www.google.com/maps/search/?api=1&query=%E6%B2%B3%E5%8F%A3%E6%B9%96%E5%A4%A9%E4%B8%8A%E5%B1%B1%E5%85%AC%E5%9C%92",
-            "winter": "⭐ 冬季大推",
-            "dayPlan": "D1（1/23 六）",
-            "dayGroup": "D1",
-            "overlap": "搭 #1 纜車直達"
-      },
-      {
-            "id": 3,
-            "name": "河口湖站",
-            "jp": "河口湖駅",
-            "region": "河口湖周邊",
-            "category": "交通／餐飲",
-            "lat": 35.4982,
-            "lng": 138.7686,
-            "note": "D1 10:00 抵達寄放行李與午餐據點，周邊多餺飥麵與伴手禮店；步行 2 分即達ニッポンレンタカー取還車。",
-            "url": "https://www.google.com/maps/search/?api=1&query=%E6%B2%B3%E5%8F%A3%E6%B9%96%E9%A7%85",
-            "winter": "✅ 冬季適合",
-            "dayPlan": "D1・D3（交通）",
-            "dayGroup": "SHARED",
-            "overlap": "抵達／午餐／租還車樞紐"
-      },
-      {
-            "id": 4,
-            "name": "河口湖音樂與森林美術館",
-            "jp": "河口湖音楽と森の美術館",
-            "region": "河口湖周邊",
-            "category": "美術館／博物館",
-            "lat": 35.522201,
-            "lng": 138.768759,
-            "note": "河口湖北岸歐風庭園、世界級自動演奏樂器與沙畫音樂劇。1 月雖無戶外玫瑰花，但核心為溫暖室內展演（冬季營業至 17:30，週六日一有開），適合 D1 取車後首站。",
-            "url": "https://www.google.com/maps/search/?api=1&query=%E6%B2%B3%E5%8F%A3%E6%B9%96%E9%9F%B3%E6%A5%BD%E3%81%A8%E6%A3%AE%E3%81%AE%E7%BE%8E%E8%A1%93%E9%A4%A8",
-            "winter": "✅ 冬季適合",
-            "dayPlan": "D1（1/23 六）",
-            "dayGroup": "D1",
-            "overlap": "室內抗寒首選（距車站車程 10 分）"
-      },
-      {
-            "id": 5,
-            "name": "富士山世界遺產中心（山梨館）",
-            "jp": "山梨県立富士山世界遺産センター",
-            "region": "河口湖周邊",
-            "category": "美術館／博物館",
-            "lat": 35.4858,
-            "lng": 138.7708,
-            "note": "山梨縣立本館（非靜岡館），距河口湖站僅 5 分車程。全室內溫暖空間、富士山互動展示與室內觀景台，極佳的雨雪備案或 D3 還車前輕鬆補點。",
-            "url": "https://www.google.com/maps/search/?api=1&query=%E5%B1%B1%E6%A2%A8%E7%9C%8C%E7%AB%8B%E5%AF%8C%E5%A3%AB%E5%B1%B1%E4%B8%96%E7%95%8C%E9%81%BA%E7%94%A3%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC",
-            "winter": "✅ 冬季適合",
-            "dayPlan": "D3（1/25 一）",
-            "dayGroup": "D3",
-            "overlap": "室內備案／D3 順遊補點"
-      },
-      {
-            "id": 6,
-            "name": "八木崎公園",
-            "jp": "八木崎公園",
-            "region": "河口湖周邊",
-            "category": "景點",
-            "lat": 35.5117,
-            "lng": 138.7548,
-            "note": "主打 6–7 月薰衣草與秋楓的湖畔公園。1 月下旬無花可賞且湖畔冷風強，與第一晚看冬花火的 #19 大池公園僅隔 3 分鐘車程。",
-            "url": "https://www.google.com/maps/search/?api=1&query=%E5%85%AB%E6%9C%A8%E5%B4%8E%E5%85%AC%E5%9C%92%20%E6%B2%B3%E5%8F%A3%E6%B9%96",
-            "winter": "❌ 冬天不適合",
-            "dayPlan": "建議排除",
-            "dayGroup": "UNPLANNED",
-            "overlap": "非花季且與 #19 大池公園重疊 → 建議排除"
-      },
-      {
-            "id": 7,
-            "name": "西湖療癒之里根場",
-            "jp": "西湖いやしの里根場",
-            "region": "西湖・鳴澤區",
-            "category": "景點",
-            "lat": 35.505,
-            "lng": 138.6615,
-            "note": "大推薦！傳統茅草合掌屋聚落配雪白富士山背景絕美，可走 10 分鐘接展望台。全年無休，冬季營業 9:30–16:30（提早關門），建議 D2 上午順光前往。",
-            "url": "https://www.google.com/maps/search/?api=1&query=%E8%A5%BF%E6%B9%96%E3%81%84%E3%82%84%E3%81%97%E3%81%AE%E9%87%8C%E6%A0%B9%E5%A0%B4",
-            "winter": "⭐ 冬季大推",
-            "dayPlan": "D2（1/24 日）",
-            "dayGroup": "D2",
-            "overlap": "D2 西線核心必去景點"
-      },
-      {
-            "id": 8,
-            "name": "鳴澤冰穴",
-            "jp": "鳴沢氷穴",
-            "region": "西湖・鳴澤區",
-            "category": "景點",
-            "lat": 35.47479,
-            "lng": 138.66654,
-            "note": "環狀豎井型熔岩洞穴，四歲以下禁止進入；冬季洞內階梯陡峭濕滑極冷，帶家族老小風險較高。",
-            "url": "https://www.google.com/maps/search/?api=1&query=%E9%B3%B4%E6%B2%A2%E6%B0%B7%E7%A9%B4",
-            "winter": "⚠️ 冬季留意",
-            "dayPlan": "建議排除",
-            "dayGroup": "UNPLANNED",
-            "overlap": "與 #9 富岳風穴重複（僅隔 3 分）→ 建議改去 #9 富岳風穴"
-      },
-      {
-            "id": 9,
-            "name": "富岳風穴",
-            "jp": "富岳風穴",
-            "region": "西湖・鳴澤區",
-            "category": "景點",
-            "lat": 35.477694,
-            "lng": 138.657778,
-            "note": "橫向平緩熔岩洞穴，冬天同樣看得到天然冰柱，步道寬敞好走、小孩與長輩皆安全（距西湖根場車程僅 6 分）。",
-            "url": "https://www.google.com/maps/search/?api=1&query=%E5%AF%8C%E5%B2%B3%E9%A2%A8%E7%A9%B4",
-            "winter": "✅ 冬季適合",
-            "dayPlan": "D2（1/24 日）",
-            "dayGroup": "D2",
-            "overlap": "洞穴二選一首推（取代 #8 鳴澤冰穴）"
-      },
-      {
-            "id": 10,
-            "name": "道の駅 なるさわ（鳴澤道之驛）",
-            "jp": "道の駅なるさわ",
-            "region": "西湖・鳴澤區",
-            "category": "休息站",
-            "lat": 35.4779,
-            "lng": 138.692,
-            "note": "國道 139 號沿線休息站，適合 D2 下午從朝霧高原回河口湖途中順停上廁所、補給與買農特產。",
-            "url": "https://www.google.com/maps/search/?api=1&query=%E9%81%93%E3%81%AE%E9%A7%85%E3%81%AA%E3%82%8B%E3%81%95%E3%82%8F",
-            "winter": "✅ 冬季適合",
-            "dayPlan": "彈性／備案",
-            "dayGroup": "UNPLANNED",
-            "overlap": "與 #13 朝霧休息站重複 → 僅當回程順路補給"
-      },
-      {
-            "id": 11,
-            "name": "新倉山淺間公園",
-            "jp": "新倉山浅間公園",
-            "region": "富士吉田區",
-            "category": "景點",
-            "lat": 35.501194,
-            "lng": 138.801389,
-            "note": "五重忠靈塔與雪白富士山經典明信片視角！下午背光務必排上午順光；排在 D3 週一上午可避開週末爆滿人潮。398 階冬天易結霜請穿防滑鞋。",
-            "url": "https://www.google.com/maps/search/?api=1&query=%E6%96%B0%E5%80%89%E5%B1%B1%E6%B5%85%E9%96%93%E5%85%AC%E5%9C%92",
-            "winter": "⭐ 冬季大推",
-            "dayPlan": "D3（1/25 一）",
-            "dayGroup": "D3",
-            "overlap": "D3 週一上午順光必去（避開週末人潮）"
-      },
-      {
-            "id": 12,
-            "name": "北口本宮冨士淺間神社",
-            "jp": "北口本宮冨士浅間神社",
-            "region": "富士吉田區",
-            "category": "神社寺廟",
-            "lat": 35.47075,
-            "lng": 138.792417,
-            "note": "富士山世界遺產構成資產，千年巨杉參道在冬季特別清幽莊嚴；距新倉山僅 8–10 分車程，D3 上午輕鬆順遊。",
-            "url": "https://www.google.com/maps/search/?api=1&query=%E5%8C%97%E5%8F%A3%E6%9C%AC%E5%AE%AE%E5%86%A8%E5%A3%AB%E6%B5%85%E9%96%93%E7%A5%9E%E7%A4%BE",
-            "winter": "✅ 冬季適合",
-            "dayPlan": "D3（1/25 一）",
-            "dayGroup": "D3",
-            "overlap": "D3 與 #11 新倉山順路串聯"
-      },
-      {
-            "id": 13,
-            "name": "道の駅 朝霧高原（朝霧高原道之驛）",
-            "jp": "道の駅 朝霧高原",
-            "region": "朝霧高原區",
-            "category": "休息站",
-            "lat": 35.41331,
-            "lng": 138.59119,
-            "note": "國道 139 號沿線、距富岳風穴車程 17–20 分。1 月晴天近距離正對超震撼富士山，必吃濃郁朝霧牛乳霜淇淋，適合 D2 中午用餐休息。",
-            "url": "https://www.google.com/maps/search/?api=1&query=%E9%81%93%E3%81%AE%E9%A7%85%20%E6%9C%9D%E9%9C%A7%E9%AB%98%E5%8E%9F",
-            "winter": "⭐ 冬季大推",
-            "dayPlan": "D2（1/24 日）",
-            "dayGroup": "D2",
-            "overlap": "休息站首選（取代刻意逛 #10）"
-      },
-      {
-            "id": 14,
-            "name": "馬飼野牧場（まかいの牧場）",
-            "jp": "まかいの牧場",
-            "region": "朝霧高原區",
-            "category": "景點",
-            "lat": 35.337123,
-            "lng": 138.583593,
-            "note": "人氣親子牧場，有富士山景觀盪鞦韆、冬毛動物互動與暖火足湯（冬季週三休，1/24 週日有開）。高原風大較冷須注意保暖。",
-            "url": "https://www.google.com/maps/search/?api=1&query=%E3%81%BE%E3%81%8B%E3%81%84%E3%81%AE%E7%89%A7%E5%A0%B4",
-            "winter": "✅ 冬季適合",
-            "dayPlan": "D2（1/24 日）",
-            "dayGroup": "D2",
-            "overlap": "與 #15 牛奶樂園僅隔 3 分 → 二選一（偏動物＆盪鞦韆選本點）"
-      },
-      {
-            "id": 15,
-            "name": "富士牛奶樂園（富士ミルクランド）",
-            "jp": "富士ミルクランド",
-            "region": "朝霧高原區",
-            "category": "景點",
-            "lat": 35.340528,
-            "lng": 138.593667,
-            "note": "12/8 開季，1 月下旬正值冬季草莓季（紅ほっぺ、かおり野），六日皆有營業！每日 5 場（10:00/11:00/12:00/13:00/14:00，通常 40 分），配合 D2 動線建議訂 13:00 或 14:00。參考 1 月價位：大人 ¥2,500／小學生 ¥2,000／幼兒 ¥1,250／3 歲以下免費。開季初期暫為當日受付制，約 12 月下旬～1 月初於官網陸續開放線上預約，出發前可先填詢問表單確認團體名額；當日專線 080-5777-7049（總機 0544-54-3690）。 [🍓 線上預約系統](https://reserve.489ban.net/client/milkland/0/plan/daytrip) [📢 官網最新公告](https://fujimilkland.com/news/information/) [✉️ 官網詢問表單](https://fujimilkland.com/inquiry/)",
-            "url": "https://www.google.com/maps/search/?api=1&query=%E5%AF%8C%E5%A3%AB%E3%83%9F%E3%83%AB%E3%82%AF%E3%83%A9%E3%83%B3%E3%83%89",
-            "winter": "⭐ 冬季大推",
-            "dayPlan": "D2（1/24 日）",
-            "dayGroup": "D2",
-            "overlap": "與 #14 馬飼野僅隔 3 分 → 二選一（想冬季採草莓首推本點；客滿可無縫改去 #14）"
-      },
-      {
-            "id": 16,
-            "name": "海蒂村（Heidi's Village）",
-            "jp": "山梨県立フラワーセンター ハイジの村",
-            "region": "北杜市（遠程）",
-            "category": "景點",
-            "lat": 35.7808,
-            "lng": 138.4645,
-            "note": "主打春夏花海的歐風花卉村。1 月下旬屋外花壇全休眠（僅溫室有花，1–3 月免費入園），且距河口湖單程 1 小時，14:00 還車前來回拉車 2 小時極不划算。",
-            "url": "https://www.google.com/maps/search/?api=1&query=%E5%B1%B1%E6%A2%A8%E7%9C%8C%E7%AB%8B%E3%83%95%E3%83%A9%E3%83%AF%E3%83%BC%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%20%E3%83%8F%E3%82%A4%E3%82%B8%E3%81%AE%E6%9D%91",
-            "winter": "❌ 冬天不適合",
-            "dayPlan": "建議排除",
-            "dayGroup": "UNPLANNED",
-            "overlap": "冬季非花季且太遠 → 建議排除（僅適合離開河口湖往松本移動日順路）"
-      },
-      {
-            "id": 17,
-            "name": "ニッポンレンタカー 河口湖駅前（租還車處）",
-            "jp": "ニッポンレンタカー 河口湖駅前営業所",
-            "region": "預訂據點（住宿・租車・煙火）",
-            "category": "租車據點",
-            "lat": 35.498538,
-            "lng": 138.770178,
-            "note": "預訂 D1（1/23）14:00 取車、D3（1/25）14:00 還車。地址：船津 3647-1（若現場已改名移転至「富士山河口湖営業所」船津 3706-7 亦僅隔約 80 公尺）。冬季務必確認配備雪胎！",
-            "url": "https://www.google.com/maps/search/?api=1&query=%E3%83%8B%E3%83%83%E3%83%9D%E3%83%B3%E3%83%AC%E3%83%B3%E3%82%BF%E3%82%AB%E3%83%BC%20%E6%B2%B3%E5%8F%A3%E6%B9%96%E9%A7%85%E5%89%8D",
-            "winter": "🚗 租還車據點",
-            "dayPlan": "D1・D3（取還車）",
-            "dayGroup": "SHARED",
-            "overlap": "D1 14:00 取車 ／ D3 14:00 還車"
-      },
-      {
-            "id": 18,
-            "name": "富士晴 House B棟（第 1 晚 Airbnb）",
-            "jp": "富士晴 GUEST HOUSE",
-            "region": "預訂據點（住宿・租車・煙火）",
-            "category": "住宿",
-            "lat": 35.504058,
-            "lng": 138.758398,
-            "note": "1/23（六）第 1 晚包棟住宿（船津 605-1），距河口湖站車程 3–5 分、旁有大超市方便採買；距大池公園僅約 500 公尺。⚠ 重要提醒：退房後務必通知房東！",
-            "url": "https://www.google.com/maps/search/?api=1&query=%E5%B1%B1%E6%A2%A8%E7%9C%8C%E5%8D%97%E9%83%BD%E7%95%99%E9%83%A1%E5%AF%8C%E5%A3%AB%E6%B2%B3%E5%8F%A3%E6%B9%96%E7%94%BA%E8%88%B9%E6%B4%A5605-1",
-            "winter": "🏨 預訂住宿",
-            "dayPlan": "D1（1/23 六）",
-            "dayGroup": "D1",
-            "overlap": "第 1 晚住宿（退房後要通知房東）"
-      },
-      {
-            "id": 19,
-            "name": "大池公園（河口湖冬花火主會場）",
-            "jp": "大池公園",
-            "region": "預訂據點（住宿・租車・煙火）",
-            "category": "煙火會場",
-            "lat": 35.507271,
-            "lng": 138.763144,
-            "note": "河口湖冬花火主會場，1/23（六）20:00–20:20 施放！距富士晴 House 車程僅 2–5 分（步行約 7 分）。冬季夜晚零下氣溫，建議 19:30 前出發並全副武裝保暖。",
-            "url": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E6%B1%A0%E5%85%AC%E5%9C%92%20%E6%B2%B3%E5%8F%A3%E6%B9%96",
-            "winter": "🎆 冬花火會場",
-            "dayPlan": "D1（1/23 六）",
-            "dayGroup": "D1",
-            "overlap": "D1 晚上 20:00 看煙火（取代 #6 八木崎公園）"
-      },
-      {
-            "id": 20,
-            "name": "ホテル美富士園（第 2 晚溫泉飯店）",
-            "jp": "ホテル美富士園",
-            "region": "預訂據點（住宿・租車・煙火）",
-            "category": "住宿",
-            "lat": 35.513215,
-            "lng": 138.773593,
-            "note": "1/24（日）第 2 晚湖景溫泉飯店（浅川 207，四人房 2 間＋雙人房 1 間），含飯店晚餐與隔日早餐。20:00 可直接在飯店內暖呼呼欣賞冬花火！建議 16:30 前入住泡湯。",
-            "url": "https://www.google.com/maps/search/?api=1&query=%E3%83%9B%E3%83%86%E3%83%AB%E7%BE%8E%E5%AF%8C%E5%A3%AB%E5%9C%92",
-            "winter": "🏨 預訂住宿",
-            "dayPlan": "D2（1/24 日）",
-            "dayGroup": "D2",
-            "overlap": "第 2 晚住宿（含晚餐＆早餐、飯店內看煙火）"
-      }
-];
-
-    // 依天數上色的點對點開車動線（藍=D1、橘=D2、綠=D3、灰=未排入）
-    const DRIVE_ROUTES = [
-      {
-        day: "D1",
-        from: 17,
-        to: 4,
-        label: "10分",
-        time: "約 10 分鐘",
-        distance: "約 4.0 公里",
-        detail: "【Day 1】14:00 取車後經河口湖大橋前往北岸音樂與森林美術館。",
-        color: "#1a73e8"
-      },
-      {
-        day: "D2",
-        from: 18,
-        to: 7,
-        label: "20分",
-        time: "約 18–22 分鐘",
-        distance: "約 11 公里",
-        detail: "【Day 2】08:30 從富士晴 House 出發，經縣道 21 號沿湖往西前往西湖療癒之里根場。",
-        color: "#ea580c"
-      },
-      {
-        day: "D2",
-        from: 7,
-        to: 9,
-        label: "5-6分",
-        time: "約 5–6 分鐘",
-        distance: "約 4.4 公里",
-        detail: "【Day 2】從西湖根場往南穿過青木原樹海即達富岳風穴。",
-        color: "#ea580c"
-      },
-      {
-        day: "D2",
-        from: 9,
-        to: 13,
-        label: "17-20分",
-        time: "約 17–20 分鐘",
-        distance: "約 15.6 公里",
-        detail: "【Day 2】沿國道 139 號一路往西南直達朝霧高原道之驛。",
-        color: "#ea580c"
-      },
-      {
-        day: "D2",
-        from: 13,
-        to: 14,
-        label: "10分",
-        time: "約 10 分鐘",
-        distance: "約 6.5 公里",
-        detail: "【Day 2】沿國道 139 號繼續往南抵達馬飼野牧場（旁 3 分即為 #15 富士牛奶樂園）。",
-        color: "#ea580c"
-      },
-      {
-        day: "D2",
-        from: 14,
-        to: 15,
-        label: "3分",
-        time: "約 3 分鐘",
-        distance: "約 1.0 公里",
-        detail: "【Day 2】兩大朝霧牧場相距僅 3 分鐘，建議二選一（1 月想採草莓首推 #15）。",
-        color: "#ea580c"
-      },
-      {
-        day: "D2",
-        from: 13,
-        to: 20,
-        label: "35-40分",
-        time: "約 35–40 分鐘（從牧場返程約 50 分）",
-        distance: "約 27 公里",
-        detail: "【Day 2】下午自朝霧高原沿國道 139 號返回河口湖入住美富士園（中途可順停灰色點 #10 鳴澤道之驛）。",
-        color: "#ea580c"
-      },
-      {
-        day: "D3",
-        from: 20,
-        to: 11,
-        label: "10分",
-        time: "約 10 分鐘",
-        distance: "約 4.8 公里",
-        detail: "【Day 3】08:45 從美富士園出發往東前往新倉山淺間公園（週一上午順光）。",
-        color: "#15803d"
-      },
-      {
-        day: "D3",
-        from: 11,
-        to: 12,
-        label: "8-10分",
-        time: "約 8–10 分鐘",
-        distance: "約 3.5 公里",
-        detail: "【Day 3】富士吉田市內往南順遊北口本宮冨士淺間神社。",
-        color: "#15803d"
-      },
-      {
-        day: "D3",
-        from: 12,
-        to: 5,
-        label: "10分",
-        time: "約 10 分鐘",
-        distance: "約 3.8 公里",
-        detail: "【Day 3】回河口湖方向順遊富士山世界遺產中心（山梨館），再往北 5 分即回車站還車。",
-        color: "#15803d"
-      },
-      {
-        day: "UNPLANNED",
-        from: 3,
-        to: 16,
-        label: "45-60分",
-        time: "高速約 45–60 分鐘（一般道約 1.5 小時）",
-        distance: "約 60 公里",
-        detail: "【未排入】海蒂村位於北杜市，單程需 1 小時且 1 月非花季，不建議在還車前來回拉車。",
-        color: "#94a3b8"
-      }
-    ];
+    /* __LEGS_DATA_END__ */
 
     const isMobileView = () => window.innerWidth <= 768;
 
-    const map = L.map("map", { zoomControl: true }).setView([35.4982, 138.74], 12);
+    const map = L.map("map", { zoomControl: true }).setView([35.6812, 139.7671], 11);
     const gsiAttr = '<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener noreferrer">国土地理院</a>';
 
     const baseLayers = {
@@ -1252,7 +2603,8 @@
     baseLayers["日本淡色地圖（國土地理院）"].addTo(map);
     L.control.layers(baseLayers, null, { position: "topright", collapsed: isMobileView() }).addTo(map);
 
-    // 左下角可收合浮動圖例：手機預設收合為「🎨 圖例」膠囊，不遮擋地圖與彈窗
+    // 左下角可收合浮動圖例（隨行程階段動態更新）
+    let legendBodyEl = null;
     const legendCtrl = L.control({ position: "bottomleft" });
     legendCtrl.onAdd = function () {
       const div = L.DomUtil.create("div", "map-legend");
@@ -1263,14 +2615,9 @@
           <span class="legend-label">${startCollapsed ? "🎨 圖例" : "各天行程圖釘配色"}</span>
           <span class="legend-caret">${startCollapsed ? "▸" : "▾"}</span>
         </button>
-        <div class="legend-body">
-          <div class="legend-row"><span class="legend-dot" style="background:#1a73e8;"></span><strong>Day 1（1/23 六）</strong>湖畔・美術館・冬花火</div>
-          <div class="legend-row"><span class="legend-dot" style="background:#ea580c;"></span><strong>Day 2（1/24 日）</strong>西湖・風穴・朝霧高原</div>
-          <div class="legend-row"><span class="legend-dot" style="background:#15803d;"></span><strong>Day 3（1/25 一）</strong>富士吉田順光・還車</div>
-          <div class="legend-row"><span class="legend-dot sq" style="background:linear-gradient(135deg,#1a73e8 50%,#15803d 50%);"></span><strong>D1・D3 共用</strong>河口湖站／租還車</div>
-          <div class="legend-row"><span class="legend-dot dashed" style="background:#94a3b8;"></span><span style="color:#64748b;">未排進行程（排除／順路備案）</span></div>
-        </div>
+        <div class="legend-body"></div>
       `;
+      legendBodyEl = div.querySelector(".legend-body");
       const toggleBtn = div.querySelector(".legend-toggle");
       const labelEl = div.querySelector(".legend-label");
       const caretEl = div.querySelector(".legend-caret");
@@ -1287,34 +2634,49 @@
     };
     legendCtrl.addTo(map);
 
-    let activeDayMode = "all"; // all | planned | D1 | D2 | D3 | unplanned
-    let showDriveRoutes = true;
+    const legIds = Object.keys(LEGS_DATA);
+    const urlLeg = new URLSearchParams(window.location.search).get("leg") || window.location.hash.replace("#", "");
+    let activeLegId = LEGS_DATA[urlLeg] ? urlLeg : (legIds[0] || "tokyo");
+    let activeDayMode = "all"; // all | planned | D1 | D2 | D3 | unplanned | food_only
+    let showRoutes = true;
+    let showFood = true;
+    let sheetState = "half"; // half | collapsed | expanded
 
     const spotLayerGroup = L.layerGroup().addTo(map);
-    const driveRouteGroup = L.layerGroup().addTo(map);
-    const markers = {};
+    const routeLayerGroup = L.layerGroup().addTo(map);
+    let markers = {};
+    let spotById = {};
 
-    function isBookingSpot(spot) {
-      return spot.region === "預訂據點（住宿・租車・煙火）";
+    function getLeg() {
+      return LEGS_DATA[activeLegId];
+    }
+    function isAnchorSpot(spot) {
+      return spot.itemType === "anchor";
+    }
+    function isFoodSpot(spot) {
+      return spot.itemType === "food";
     }
     function isUnplanned(spot) {
       return spot.dayGroup === "UNPLANNED";
     }
     function getSpotBg(spot) {
+      const meta = getLeg().dayMeta;
       if (spot.dayGroup === "SHARED") {
         return "linear-gradient(135deg, #1a73e8 50%, #15803d 50%)";
       }
-      return (DAY_META[spot.dayGroup] && DAY_META[spot.dayGroup].color) || "#94a3b8";
+      return (meta[spot.dayGroup] && meta[spot.dayGroup].color) || "#94a3b8";
     }
     function getSpotSolidColor(spot) {
-      return (DAY_META[spot.dayGroup] && DAY_META[spot.dayGroup].color) || "#94a3b8";
+      const meta = getLeg().dayMeta;
+      return (meta[spot.dayGroup] && meta[spot.dayGroup].color) || "#94a3b8";
     }
     function getWinterPillClass(winter) {
       if (!winter) return "pill-ok";
-      if (winter.includes("大推")) return "pill-star";
+      if (winter.includes("大推") || winter.includes("晴天") || winter.includes("夕陽")) return "pill-star";
       if (winter.includes("不適合")) return "pill-bad";
       if (winter.includes("留意")) return "pill-warn";
-      if (winter.includes("住宿") || winter.includes("租還車") || winter.includes("煙火") || winter.includes("花火")) return "pill-anchor";
+      if (winter.includes("住宿") || winter.includes("連住") || winter.includes("租還車") || winter.includes("煙火") || winter.includes("花火") || winter.includes("抵達")) return "pill-anchor";
+      if (winter.includes("備選") || winter.includes("備案")) return "pill-gray";
       return "pill-ok";
     }
     function getDayPillClass(dayGroup) {
@@ -1324,29 +2686,61 @@
       if (dayGroup === "SHARED") return "pill-shared";
       return "pill-gray";
     }
-    function getPinEmoji(spot) {
-      if ((spot.winter || "").includes("住宿")) return "🏨";
-      if ((spot.winter || "").includes("租還車")) return "🚗";
-      if ((spot.winter || "").includes("煙火") || (spot.winter || "").includes("花火")) return "🎆";
-      return String(spot.id);
+    function getFoodEmoji(spot) {
+      const c = (spot.category || "") + " " + (spot.winter || "");
+      if (c.includes("甜點") || c.includes("小吃") || c.includes("鬆餅") || c.includes("布丁")) return "🍡";
+      return "🍽️";
+    }
+    function getPinLabel(spot) {
+      if (isFoodSpot(spot)) return getFoodEmoji(spot);
+      if (isAnchorSpot(spot)) {
+        if ((spot.winter || "").includes("住宿") || (spot.winter || "").includes("連住")) return "🏨";
+        if ((spot.winter || "").includes("租還車")) return "🚗";
+        if ((spot.winter || "").includes("煙火") || (spot.winter || "").includes("花火")) return "🎆";
+        return "📌";
+      }
+      return String(spot.displayNum || spot.id);
     }
 
     function matchesDayMode(spot) {
+      const food = isFoodSpot(spot);
+      if (activeDayMode === "food_only") return food;
+      if (food && !showFood) return false;
       if (activeDayMode === "all") return true;
       if (activeDayMode === "planned") return !isUnplanned(spot);
       if (activeDayMode === "unplanned") return isUnplanned(spot);
       if (activeDayMode === "D1") return spot.dayGroup === "D1" || spot.dayGroup === "SHARED";
-      if (activeDayMode === "D2") return spot.dayGroup === "D2" || spot.id === 18;
-      if (activeDayMode === "D3") return spot.dayGroup === "D3" || spot.dayGroup === "SHARED" || spot.id === 20;
+      if (activeDayMode === "D2") {
+        if (activeLegId === "kawaguchiko") return spot.dayGroup === "D2" || spot.id === 18;
+        return spot.dayGroup === "D2" || spot.dayGroup === "SHARED";
+      }
+      if (activeDayMode === "D3") {
+        if (activeLegId === "kawaguchiko") return spot.dayGroup === "D3" || spot.dayGroup === "SHARED" || spot.id === 20;
+        return spot.dayGroup === "D3" || spot.dayGroup === "SHARED";
+      }
       return true;
     }
 
     function createPinIcon(spot) {
-      const booking = isBookingSpot(spot);
+      const anchor = isAnchorSpot(spot);
+      const food = isFoodSpot(spot);
       const unplanned = isUnplanned(spot);
-      const cls = "pin-marker" + (booking ? " pin-booking" : "") + (unplanned ? " pin-unplanned" : "");
-      const label = booking ? getPinEmoji(spot) : spot.id;
-      const size = booking ? 32 : (unplanned ? 26 : 29);
+      const color = getSpotSolidColor(spot);
+      const label = getPinLabel(spot);
+
+      if (food) {
+        const cls = "pin-marker pin-food" + (unplanned ? " pin-unplanned" : "");
+        return L.divIcon({
+          className: "",
+          html: `<div class="${cls}" style="border-color:${color};">${label}</div>`,
+          iconSize: [27, 27],
+          iconAnchor: [13.5, 13.5],
+          popupAnchor: [0, -14]
+        });
+      }
+
+      const cls = "pin-marker" + (anchor ? " pin-booking" : "") + (unplanned ? " pin-unplanned" : "");
+      const size = anchor ? 32 : (unplanned ? 26 : 29);
       const bg = getSpotBg(spot);
       return L.divIcon({
         className: "",
@@ -1375,9 +2769,12 @@
       const dCls = getDayPillClass(spot.dayGroup);
       const ovCls = isUnplanned(spot) ? "overlap-box is-gray" : "overlap-box";
       const parsed = parseNoteAndLinks(spot.note);
+      const titlePrefix = isFoodSpot(spot)
+        ? `${getFoodEmoji(spot)} `
+        : (spot.displayNum ? `${spot.displayNum}. ` : "");
       return `
         <div class="popup-wrap">
-          <div class="popup-title">${spot.id}. ${spot.name}</div>
+          <div class="popup-title">${titlePrefix}${spot.name}</div>
           <div class="popup-jp">${spot.jp}</div>
           <div class="meta-pills">
             ${spot.dayPlan ? `<span class="pill ${dCls}">${spot.dayPlan}</span>` : ""}
@@ -1391,27 +2788,95 @@
       `;
     }
 
-    const spotById = Object.fromEntries(SPOTS.map((s) => [s.id, s]));
-
-    SPOTS.forEach((spot) => {
-      const marker = L.marker([spot.lat, spot.lng], {
-        icon: createPinIcon(spot),
-        zIndexOffset: isUnplanned(spot) ? -200 : (isBookingSpot(spot) ? 400 : 150)
-      });
+    function rebuildMarkersForLeg() {
+      markers = {};
+      spotById = {};
+      const leg = getLeg();
       const panPad = isMobileView() ? [16, 16] : [40, 40];
-      marker.bindPopup(buildPopupHtml(spot), {
-        autoPan: true,
-        autoPanPaddingTopLeft: panPad,
-        autoPanPaddingBottomRight: panPad
+      leg.spots.forEach((spot) => {
+        spotById[spot.id] = spot;
+        let z = 150;
+        if (isAnchorSpot(spot)) z = 400;
+        else if (isFoodSpot(spot)) z = isUnplanned(spot) ? -120 : 60;
+        else if (isUnplanned(spot)) z = -200;
+
+        const marker = L.marker([spot.lat, spot.lng], {
+          icon: createPinIcon(spot),
+          zIndexOffset: z
+        });
+        marker.bindPopup(buildPopupHtml(spot), {
+          autoPan: true,
+          autoPanPaddingTopLeft: panPad,
+          autoPanPaddingBottomRight: panPad
+        });
+        marker.on("click", () => {
+          if (isMobileView() && sheetState === "expanded") {
+            setSheetState("half");
+          }
+          highlightCard(spot.id);
+        });
+        markers[spot.id] = marker;
       });
-      marker.on("click", () => {
-        if (isMobileView() && sheetState === "expanded") {
-          setSheetState("half");
-        }
-        highlightCard(spot.id);
+    }
+
+    function renderLegendForLeg() {
+      if (!legendBodyEl) return;
+      const leg = getLeg();
+      legendBodyEl.innerHTML = leg.legendRows.map((row) => {
+        const dotCls = "legend-dot" + (row.dotClass ? " " + row.dotClass : "");
+        const strongHtml = row.strong ? `<strong>${row.strong}</strong>` : "";
+        const textHtml = row.muted ? `<span style="color:#64748b;">${row.text}</span>` : row.text;
+        return `<div class="legend-row"><span class="${dotCls}" style="${row.dotStyle}"></span>${strongHtml}${textHtml}</div>`;
+      }).join("");
+    }
+
+    function renderLegSwitcher() {
+      const wrap = document.getElementById("leg-switcher");
+      wrap.innerHTML = legIds.map((id) => {
+        const l = LEGS_DATA[id];
+        return `<button type="button" class="leg-btn ${id === activeLegId ? "active" : ""}" data-leg="${id}">${l.tabLabel}</button>`;
+      }).join("");
+      wrap.querySelectorAll(".leg-btn").forEach((btn) => {
+        btn.addEventListener("click", () => switchLeg(btn.dataset.leg));
       });
-      markers[spot.id] = marker;
-    });
+    }
+
+    function renderDayPills() {
+      const leg = getLeg();
+      const wrap = document.getElementById("day-pills");
+      wrap.innerHTML = leg.dayFilters.map((f) => {
+        const dotHtml = f.dot ? `<span class="dot" style="background:${f.dot};"></span>` : "";
+        return `<button class="day-btn ${f.mode === activeDayMode ? "active" : ""}" data-mode="${f.mode}" type="button">${dotHtml}${f.label}</button>`;
+      }).join("");
+      wrap.querySelectorAll(".day-btn").forEach((btn) => {
+        btn.addEventListener("click", () => applyDayMode(btn.dataset.mode));
+      });
+    }
+
+    function syncDayButtons() {
+      document.querySelectorAll(".day-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.mode === activeDayMode);
+      });
+    }
+
+    function syncFoodButton() {
+      const leg = getLeg();
+      const btnFood = document.getElementById("btn-food");
+      if (!leg.hasFood) {
+        btnFood.classList.add("hidden");
+        return;
+      }
+      btnFood.classList.remove("hidden");
+      btnFood.classList.toggle("active", showFood);
+      btnFood.textContent = showFood ? `🍽️ 餐廳：開` : `🍽️ 餐廳：關`;
+    }
+
+    function syncRouteButton() {
+      const leg = getLeg();
+      const btnRoutes = document.getElementById("btn-routes");
+      btnRoutes.classList.toggle("active", showRoutes);
+      btnRoutes.textContent = `${leg.routeBtnLabel}：${showRoutes ? "開" : "關"}`;
+    }
 
     function highlightCard(id) {
       document.querySelectorAll(".card").forEach((el) => {
@@ -1424,6 +2889,11 @@
     function focusSpot(id) {
       const spot = spotById[id];
       if (!spot) return;
+      if (isFoodSpot(spot) && !showFood) {
+        showFood = true;
+        syncFoodButton();
+        renderAll();
+      }
       if (!matchesDayMode(spot)) {
         activeDayMode = "all";
         syncDayButtons();
@@ -1445,7 +2915,15 @@
     }
     window.focusSpot = focusSpot;
 
+    function focusByName(name) {
+      const leg = getLeg();
+      const target = leg.spots.find((s) => s.name === name) || leg.spots.find((s) => s.name.includes(name));
+      if (target) focusSpot(target.id);
+    }
+    window.focusByName = focusByName;
+
     function routeMatchesMode(route) {
+      if (activeDayMode === "food_only") return false;
       if (activeDayMode === "all") return true;
       if (activeDayMode === "planned") return route.day !== "UNPLANNED";
       if (activeDayMode === "unplanned") return route.day === "UNPLANNED";
@@ -1454,27 +2932,30 @@
 
     function renderMapLayers() {
       spotLayerGroup.clearLayers();
-      driveRouteGroup.clearLayers();
+      routeLayerGroup.clearLayers();
+      const leg = getLeg();
 
       const visibleIds = new Set();
-      SPOTS.forEach((spot) => {
+      leg.spots.forEach((spot) => {
         if (matchesDayMode(spot)) {
           markers[spot.id].addTo(spotLayerGroup);
           visibleIds.add(spot.id);
         }
       });
 
-      if (showDriveRoutes) {
-        DRIVE_ROUTES.forEach((route) => {
+      if (showRoutes) {
+        leg.routes.forEach((route) => {
           if (!routeMatchesMode(route)) return;
           if (!visibleIds.has(route.from) || !visibleIds.has(route.to)) return;
           const a = spotById[route.from];
           const b = spotById[route.to];
           if (!a || !b) return;
-          const dirUrl = `https://www.google.com/maps/dir/?api=1&origin=${a.lat},${a.lng}&destination=${b.lat},${b.lng}&travelmode=driving`;
+          const travelMode = route.mode || "driving";
+          const dirUrl = `https://www.google.com/maps/dir/?api=1&origin=${a.lat},${a.lng}&destination=${b.lat},${b.lng}&travelmode=${travelMode}`;
+          const iconPrefix = travelMode === "driving" ? "🚗" : "🚆";
           const popupHtml = `
             <div class="popup-wrap">
-              <div class="popup-title">🚗 ${a.id}. ${a.name} ↔ ${b.id}. ${b.name}</div>
+              <div class="popup-title">${iconPrefix} ${a.name} ↔ ${b.name}</div>
               <div class="meta-pills"><span class="pill pill-warn">${route.time}</span><span class="pill pill-ok">${route.distance}</span></div>
               <div class="popup-note" style="border-left-color:${route.color};">${route.detail}</div>
               <a class="popup-btn" href="${dirUrl}" target="_blank" rel="noopener noreferrer">開啟 Google Maps 路線導航 ↗</a>
@@ -1485,7 +2966,7 @@
             weight: route.day === "UNPLANNED" ? 2 : 3,
             opacity: route.day === "UNPLANNED" ? 0.55 : 0.82,
             dashArray: "6, 7"
-          }).bindPopup(popupHtml).addTo(driveRouteGroup);
+          }).bindPopup(popupHtml).addTo(routeLayerGroup);
 
           const midLat = (a.lat + b.lat) / 2;
           const midLng = (a.lng + b.lng) / 2;
@@ -1493,91 +2974,113 @@
             icon: L.divIcon({
               className: "drive-pill-wrap",
               html: `<div class="drive-pill" style="border-color:${route.color};color:${route.day === "UNPLANNED" ? "#64748b" : "#0f172a"};">${route.label}</div>`,
-              iconSize: [72, 20],
-              iconAnchor: [36, 10]
+              iconSize: [86, 20],
+              iconAnchor: [43, 10]
             })
-          }).bindPopup(popupHtml).addTo(driveRouteGroup);
+          }).bindPopup(popupHtml).addTo(routeLayerGroup);
         });
       }
+    }
+
+    function buildCardEl(spot) {
+      const unplanned = isUnplanned(spot);
+      const anchor = isAnchorSpot(spot);
+      const food = isFoodSpot(spot);
+      const wCls = getWinterPillClass(spot.winter);
+      const dCls = getDayPillClass(spot.dayGroup);
+      const ovCls = unplanned ? "overlap-box is-gray" : "overlap-box";
+      const badgeText = getPinLabel(spot);
+      const badgeCls = "badge" + (anchor ? " booking-badge" : "") + (food ? " food-badge" : "");
+      const badgeStyle = food
+        ? `border-color:${getSpotSolidColor(spot)};`
+        : `background:${getSpotBg(spot)};`;
+      const namePrefix = food ? "" : (spot.displayNum ? `${spot.displayNum}. ` : "");
+
+      const parsed = parseNoteAndLinks(spot.note);
+      const card = document.createElement("div");
+      card.className = "card" + (unplanned ? " is-unplanned" : "") + (food ? " is-food" : "");
+      card.dataset.id = spot.id;
+      card.innerHTML = `
+        <div class="card-top">
+          <div class="${badgeCls}" style="${badgeStyle}">${badgeText}</div>
+          <div>
+            <div class="card-name">${namePrefix}${spot.name}</div>
+            <div class="card-jp">${spot.jp}</div>
+          </div>
+        </div>
+        <div class="meta-pills">
+          ${spot.dayPlan ? `<span class="pill ${dCls}">${spot.dayPlan}</span>` : ""}
+          ${spot.winter ? `<span class="pill ${wCls}">${spot.winter}</span>` : ""}
+        </div>
+        ${spot.overlap ? `<div class="${ovCls}">${spot.overlap}</div>` : ""}
+        <div class="card-note">${parsed.text}</div>
+        ${parsed.linksHtml}
+        <div class="card-actions">
+          <span class="tag">${spot.region}・${spot.category}</span>
+          <a class="gmaps-link" href="${spot.url}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Google Maps ↗</a>
+        </div>
+      `;
+      card.addEventListener("click", () => focusSpot(spot.id));
+      return card;
     }
 
     function renderList() {
       const list = document.getElementById("spot-list");
       list.innerHTML = "";
-      const groupOrder = ["D1", "D2", "D3", "SHARED", "UNPLANNED"];
+      const leg = getLeg();
+      const groupOrder = ["SHARED", "D1", "D2", "D3", "UNPLANNED"];
       groupOrder.forEach((gk) => {
-        const groupSpots = SPOTS.filter((s) => s.dayGroup === gk && matchesDayMode(s));
+        const groupSpots = leg.spots.filter((s) => s.dayGroup === gk && matchesDayMode(s));
         if (groupSpots.length === 0) return;
 
-        const meta = DAY_META[gk];
+        const meta = leg.dayMeta[gk];
+        const sightItems = groupSpots.filter((s) => !isFoodSpot(s));
+        const foodItems = groupSpots.filter((s) => isFoodSpot(s));
+        const countLabel = (sightItems.length && foodItems.length)
+          ? `${sightItems.length} 景點・${foodItems.length} 餐廳`
+          : (foodItems.length ? `${foodItems.length} 餐廳` : `${sightItems.length} 點`);
+
         const title = document.createElement("div");
         title.className = "group-title";
         title.style.borderLeftColor = meta.color;
-        title.innerHTML = `<span>${meta.label}</span><span style="color:#64748b;font-weight:600;">${groupSpots.length} 點</span>`;
+        title.innerHTML = `<span>${meta.label}</span><span style="color:#64748b;font-weight:600;">${countLabel}</span>`;
         list.appendChild(title);
 
-        groupSpots.forEach((spot) => {
-          const unplanned = isUnplanned(spot);
-          const booking = isBookingSpot(spot);
-          const wCls = getWinterPillClass(spot.winter);
-          const dCls = getDayPillClass(spot.dayGroup);
-          const ovCls = unplanned ? "overlap-box is-gray" : "overlap-box";
-          const badgeText = booking ? getPinEmoji(spot) : spot.id;
+        sightItems.forEach((spot) => list.appendChild(buildCardEl(spot)));
 
-          const parsed = parseNoteAndLinks(spot.note);
-          const card = document.createElement("div");
-          card.className = "card" + (unplanned ? " is-unplanned" : "");
-          card.dataset.id = spot.id;
-          card.innerHTML = `
-            <div class="card-top">
-              <div class="badge ${booking ? "booking-badge" : ""}" style="background:${getSpotBg(spot)};">${badgeText}</div>
-              <div>
-                <div class="card-name">${spot.id}. ${spot.name}</div>
-                <div class="card-jp">${spot.jp}</div>
-              </div>
-            </div>
-            <div class="meta-pills">
-              ${spot.dayPlan ? `<span class="pill ${dCls}">${spot.dayPlan}</span>` : ""}
-              ${spot.winter ? `<span class="pill ${wCls}">${spot.winter}</span>` : ""}
-            </div>
-            ${spot.overlap ? `<div class="${ovCls}">${spot.overlap}</div>` : ""}
-            <div class="card-note">${parsed.text}</div>
-            ${parsed.linksHtml}
-            <div class="card-actions">
-              <span class="tag">${spot.region}・${spot.category}</span>
-              <a class="gmaps-link" href="${spot.url}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Google Maps ↗</a>
-            </div>
-          `;
-          card.addEventListener("click", () => focusSpot(spot.id));
-          list.appendChild(card);
-        });
+        if (foodItems.length > 0) {
+          if (sightItems.length > 0) {
+            const sub = document.createElement("div");
+            sub.className = "food-subhead";
+            sub.innerHTML = `<span>🍽️ 該日餐廳・甜點選項</span><span>${foodItems.length} 間</span>`;
+            list.appendChild(sub);
+          }
+          foodItems.forEach((spot) => list.appendChild(buildCardEl(spot)));
+        }
       });
     }
 
     function fitVisibleSpots() {
-      const vis = SPOTS.filter((s) => matchesDayMode(s));
-      if (vis.length === 0) return;
-      const bounds = L.latLngBounds(vis.map((s) => [s.lat, s.lng]));
+      const leg = getLeg();
+      const vis = leg.spots.filter((s) => matchesDayMode(s) && s.region !== leg.remoteRegion);
+      const fallback = vis.length > 0 ? vis : leg.spots.filter((s) => matchesDayMode(s));
+      if (fallback.length === 0) return;
+      const bounds = L.latLngBounds(fallback.map((s) => [s.lat, s.lng]));
       map.fitBounds(bounds.pad(0.16), { maxZoom: 14 });
     }
 
-    function fitView(includeHokuto) {
-      const targetSpots = includeHokuto
-        ? SPOTS
-        : SPOTS.filter((s) => s.region !== "北杜市（遠程）");
+    function fitView(includeRemote) {
+      const leg = getLeg();
+      const targetSpots = includeRemote
+        ? leg.spots
+        : leg.spots.filter((s) => s.region !== leg.remoteRegion);
+      if (targetSpots.length === 0) return;
       const bounds = L.latLngBounds(targetSpots.map((s) => [s.lat, s.lng]));
-      map.fitBounds(bounds.pad(0.14));
-      document.getElementById("btn-core").classList.toggle("active", !includeHokuto);
-      document.getElementById("btn-all").classList.toggle("active", includeHokuto);
+      map.fitBounds(bounds.pad(0.14), { maxZoom: 14 });
+      document.getElementById("btn-core").classList.toggle("active", !includeRemote);
+      document.getElementById("btn-all").classList.toggle("active", includeRemote);
     }
 
-    function syncDayButtons() {
-      document.querySelectorAll(".day-btn").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.mode === activeDayMode);
-      });
-    }
-
-    let sheetState = "half"; // half | collapsed | expanded
     const btnSheetMap = document.getElementById("btn-sheet-map");
     const btnSheetExpand = document.getElementById("btn-sheet-expand");
 
@@ -1609,6 +3112,10 @@
 
     function applyDayMode(mode) {
       activeDayMode = mode;
+      if (mode === "food_only" && !showFood) {
+        showFood = true;
+        syncFoodButton();
+      }
       syncDayButtons();
       renderAll();
       const needsShrink = isMobileView() && sheetState === "expanded";
@@ -1628,17 +3135,52 @@
       renderMapLayers();
     }
 
-    document.querySelectorAll(".day-btn").forEach((btn) => {
-      btn.addEventListener("click", () => applyDayMode(btn.dataset.mode));
-    });
+    function switchLeg(legId) {
+      if (!LEGS_DATA[legId]) return;
+      activeLegId = legId;
+      activeDayMode = "all";
+      showFood = true;
+      const leg = getLeg();
+
+      document.getElementById("map-title").textContent = leg.hasFood
+        ? `${leg.title}（${leg.spotCount} 景點・${leg.foodCount} 餐廳）`
+        : `${leg.title}（${leg.totalCount} 點）`;
+      document.getElementById("map-subtitle").textContent = leg.subtitle;
+      document.getElementById("tab-itin").textContent = leg.itinTabLabel;
+      document.getElementById("btn-core").textContent = leg.coreLabel;
+      document.getElementById("btn-all").textContent = leg.allLabel;
+
+      document.querySelectorAll(".itin-leg-pane").forEach((el) => {
+        el.classList.toggle("hidden", el.id !== `itin-${legId}`);
+      });
+
+      renderLegSwitcher();
+      renderDayPills();
+      syncRouteButton();
+      syncFoodButton();
+      renderLegendForLeg();
+      rebuildMarkersForLeg();
+      renderAll();
+      map.closePopup();
+      fitView(false);
+    }
+    window.switchLeg = switchLeg;
 
     document.getElementById("btn-core").addEventListener("click", () => fitView(false));
     document.getElementById("btn-all").addEventListener("click", () => fitView(true));
-    document.getElementById("btn-routes").addEventListener("click", (e) => {
-      showDriveRoutes = !showDriveRoutes;
-      e.currentTarget.textContent = showDriveRoutes ? "🚗 車程：開" : "🚗 車程：關";
-      e.currentTarget.classList.toggle("active", showDriveRoutes);
+    document.getElementById("btn-routes").addEventListener("click", () => {
+      showRoutes = !showRoutes;
+      syncRouteButton();
       renderMapLayers();
+    });
+    document.getElementById("btn-food").addEventListener("click", () => {
+      showFood = !showFood;
+      if (!showFood && activeDayMode === "food_only") {
+        activeDayMode = "all";
+        syncDayButtons();
+      }
+      syncFoodButton();
+      renderAll();
     });
 
     document.getElementById("tab-spots").addEventListener("click", () => {
@@ -1654,8 +3196,7 @@
       document.getElementById("spots-panel").classList.add("hidden");
     });
 
-    renderAll();
-    fitView(false);
+    switchLeg(activeLegId);
   </script>
 </body>
 </html>

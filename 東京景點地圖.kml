@@ -1,0 +1,1816 @@
+<?xml version='1.0' encoding='utf-8'?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>東京前 3 天行程地圖（依天數配色）</name>
+    <description>由 東京景點清單.csv 同步產生的 49 個地點標註。</description>
+    <Style id="style-d1">
+      <IconStyle>
+        <color>ffe8731a</color>
+        <scale>1.1</scale>
+        <Icon>
+          <href>http://maps.google.com/mapfiles/kml/pushpin/wht-pushpin.png</href>
+        </Icon>
+      </IconStyle>
+    </Style>
+    <Style id="style-d2">
+      <IconStyle>
+        <color>ff0c58ea</color>
+        <scale>1.1</scale>
+        <Icon>
+          <href>http://maps.google.com/mapfiles/kml/pushpin/wht-pushpin.png</href>
+        </Icon>
+      </IconStyle>
+    </Style>
+    <Style id="style-d3">
+      <IconStyle>
+        <color>ff3d8015</color>
+        <scale>1.1</scale>
+        <Icon>
+          <href>http://maps.google.com/mapfiles/kml/pushpin/wht-pushpin.png</href>
+        </Icon>
+      </IconStyle>
+    </Style>
+    <Style id="style-shared">
+      <IconStyle>
+        <color>ffc78402</color>
+        <scale>1.1</scale>
+        <Icon>
+          <href>http://maps.google.com/mapfiles/kml/pushpin/wht-pushpin.png</href>
+        </Icon>
+      </IconStyle>
+    </Style>
+    <Style id="style-unplanned">
+      <IconStyle>
+        <color>ffb8a394</color>
+        <scale>1.1</scale>
+        <Icon>
+          <href>http://maps.google.com/mapfiles/kml/pushpin/wht-pushpin.png</href>
+        </Icon>
+      </IconStyle>
+    </Style>
+    <Placemark>
+      <name>NY Hotel 1 Shinjuku（新宿住宿）</name>
+      <styleUrl>#style-shared</styleUrl>
+      <description>日文原名：NY Hotel 1 Shinjuku
+類型：anchor｜行程歸屬：D1–D3 住宿據點｜區域：新宿（住宿據點）｜分類：住宿
+標籤：🏨 D1–D3 連住
+說明：新宿三丁目 E1 出口最近
+備註：地址：6-chōme-11 Shinjuku, Shinjuku City, Tokyo 160-0022。1/20 16:00 入住，為東京前 3 天據點；步行可達花園神社、追分糰子與伊勢丹新宿。
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=6-11+Shinjuku+Shinjuku+City+Tokyo+160-0022</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>NY Hotel 1 Shinjuku</value>
+        </Data>
+        <Data name="類型">
+          <value>anchor</value>
+        </Data>
+        <Data name="行程天數">
+          <value>D1–D3 住宿據點</value>
+        </Data>
+        <Data name="區域">
+          <value>新宿（住宿據點）</value>
+        </Data>
+        <Data name="分類">
+          <value>住宿</value>
+        </Data>
+        <Data name="備註">
+          <value>地址：6-chōme-11 Shinjuku, Shinjuku City, Tokyo 160-0022。1/20 16:00 入住，為東京前 3 天據點；步行可達花園神社、追分糰子與伊勢丹新宿。</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=6-11+Shinjuku+Shinjuku+City+Tokyo+160-0022</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>139.708200,35.693900,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>成田國際機場 第2航廈</name>
+      <styleUrl>#style-d1</styleUrl>
+      <description>日文原名：成田国際空港 第2ターミナル
+類型：spot｜行程歸屬：Day 1（1/20 三）｜區域：成田機場（遠程）｜分類：交通
+標籤：✈️ 抵達起點
+說明：14:00 搭 Skyliner 或 N'EX 進市區
+備註：08:25–12:35 抵達成田機場第 2 航廈，通關領行李後約 14:00 搭 Skyliner 或 N'EX 前往新宿住宿。
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E6%88%90%E7%94%B0%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF+%E7%AC%AC2%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>成田国際空港 第2ターミナル</value>
+        </Data>
+        <Data name="類型">
+          <value>spot</value>
+        </Data>
+        <Data name="行程天數">
+          <value>Day 1（1/20 三）</value>
+        </Data>
+        <Data name="區域">
+          <value>成田機場（遠程）</value>
+        </Data>
+        <Data name="分類">
+          <value>交通</value>
+        </Data>
+        <Data name="備註">
+          <value>08:25–12:35 抵達成田機場第 2 航廈，通關領行李後約 14:00 搭 Skyliner 或 N'EX 前往新宿住宿。</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=%E6%88%90%E7%94%B0%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF+%E7%AC%AC2%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>140.386300,35.772000,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>花園神社</name>
+      <styleUrl>#style-d1</styleUrl>
+      <description>日文原名：花園神社
+類型：spot｜行程歸屬：Day 1（1/20 三）｜區域：新宿｜分類：神社
+標籤：⭐ 冬季適合
+說明：民宿步行可達（新宿三丁目 E2 出口）
+備註：地址：東京都新宿区新宿5-17-3。免費入場，24 小時開放（社務所 09:00–20:00，視狀況可能提早至 18:00）。
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E8%8A%B1%E5%9C%92%E7%A5%9E%E7%A4%BE+%E6%96%B0%E5%AE%BF</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>花園神社</value>
+        </Data>
+        <Data name="類型">
+          <value>spot</value>
+        </Data>
+        <Data name="行程天數">
+          <value>Day 1（1/20 三）</value>
+        </Data>
+        <Data name="區域">
+          <value>新宿</value>
+        </Data>
+        <Data name="分類">
+          <value>神社</value>
+        </Data>
+        <Data name="備註">
+          <value>地址：東京都新宿区新宿5-17-3。免費入場，24 小時開放（社務所 09:00–20:00，視狀況可能提早至 18:00）。</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=%E8%8A%B1%E5%9C%92%E7%A5%9E%E7%A4%BE+%E6%96%B0%E5%AE%BF</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>139.705200,35.693600,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>東京車站・丸之內冬季燈飾</name>
+      <styleUrl>#style-d1</styleUrl>
+      <description>日文原名：東京駅・丸の内イルミネーション
+類型：spot｜行程歸屬：Day 1（1/20 三）｜區域：東京車站・丸之內｜分類：夜景／燈飾
+標籤：⭐ 冬季大推
+說明：18:30–19:30 夜景＋冬季霓彩燈飾
+備註：推薦於 KITTE 大樓展望台、丸之內大廈與新丸之內大廈欣賞東京車站夜景；連接皇居外苑與東京車站的「行幸通」同步點燈。[丸之內點燈資訊](https://www.gltjp.com/zh-hant/article/item/20327/)
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E6%9D%B1%E4%BA%AC%E9%A7%85+%E4%B8%B8%E3%81%AE%E5%86%85</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>東京駅・丸の内イルミネーション</value>
+        </Data>
+        <Data name="類型">
+          <value>spot</value>
+        </Data>
+        <Data name="行程天數">
+          <value>Day 1（1/20 三）</value>
+        </Data>
+        <Data name="區域">
+          <value>東京車站・丸之內</value>
+        </Data>
+        <Data name="分類">
+          <value>夜景／燈飾</value>
+        </Data>
+        <Data name="備註">
+          <value>推薦於 KITTE 大樓展望台、丸之內大廈與新丸之內大廈欣賞東京車站夜景；連接皇居外苑與東京車站的「行幸通」同步點燈。[丸之內點燈資訊](https://www.gltjp.com/zh-hant/article/item/20327/)</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=%E6%9D%B1%E4%BA%AC%E9%A7%85+%E4%B8%B8%E3%81%AE%E5%86%85</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>139.767100,35.681200,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>🍽️ 追分糰子本鋪 新宿本店</name>
+      <styleUrl>#style-d1</styleUrl>
+      <description>日文原名：追分だんご本舗 新宿本店
+類型：food｜行程歸屬：Day 1（1/20 三）｜區域：新宿｜分類：甜點／小吃
+標籤：🍡 民宿旁甜點
+說明：新宿三丁目站步行 1 分
+備註：地址：東京都新宿区新宿3-1-22 NSOビル1F。販售 10:30–19:00；喫茶平日 12:00–18:00（L.O. 17:30）、假日 11:30–18:00。JR 新宿站中央東口步行 6 分。
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E8%BF%BD%E5%88%86%E3%81%A0%E3%82%93%E3%81%94%E6%9C%AC%E8%88%97+%E6%96%B0%E5%AE%BF%E6%9C%AC%E5%BA%97</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>追分だんご本舗 新宿本店</value>
+        </Data>
+        <Data name="類型">
+          <value>food</value>
+        </Data>
+        <Data name="行程天數">
+          <value>Day 1（1/20 三）</value>
+        </Data>
+        <Data name="區域">
+          <value>新宿</value>
+        </Data>
+        <Data name="分類">
+          <value>甜點／小吃</value>
+        </Data>
+        <Data name="備註">
+          <value>地址：東京都新宿区新宿3-1-22 NSOビル1F。販售 10:30–19:00；喫茶平日 12:00–18:00（L.O. 17:30）、假日 11:30–18:00。JR 新宿站中央東口步行 6 分。</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=%E8%BF%BD%E5%88%86%E3%81%A0%E3%82%93%E3%81%94%E6%9C%AC%E8%88%97+%E6%96%B0%E5%AE%BF%E6%9C%AC%E5%BA%97</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>139.705200,35.690800,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>🍽️ 虎屋（TORAYA）伊勢丹新宿本館 B1</name>
+      <styleUrl>#style-d1</styleUrl>
+      <description>日文原名：とらや 伊勢丹新宿店
+類型：food｜行程歸屬：Day 1（1/20 三）｜區域：新宿｜分類：甜點／小吃
+標籤：🍡 民宿旁甜點
+說明：伊勢丹新宿本館地下一樓
+備註：百年羊羹專賣店，適合入住新宿民宿後順路採買伴手禮或茶點。
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E3%81%A8%E3%82%89%E3%82%84+%E4%BC%8A%E5%8B%A2%E4%B8%B9%E6%96%B0%E5%AE%BF%E5%BA%97</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>とらや 伊勢丹新宿店</value>
+        </Data>
+        <Data name="類型">
+          <value>food</value>
+        </Data>
+        <Data name="行程天數">
+          <value>Day 1（1/20 三）</value>
+        </Data>
+        <Data name="區域">
+          <value>新宿</value>
+        </Data>
+        <Data name="分類">
+          <value>甜點／小吃</value>
+        </Data>
+        <Data name="備註">
+          <value>百年羊羹專賣店，適合入住新宿民宿後順路採買伴手禮或茶點。</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=%E3%81%A8%E3%82%89%E3%82%84+%E4%BC%8A%E5%8B%A2%E4%B8%B9%E6%96%B0%E5%AE%BF%E5%BA%97</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>139.704600,35.691500,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>🍽️ 六厘舍 東京站店</name>
+      <styleUrl>#style-d1</styleUrl>
+      <description>日文原名：六厘舎 東京駅店
+類型：food｜行程歸屬：Day 1（1/20 三）｜區域：東京車站・丸之內｜分類：晚餐選項
+標籤：🍽️ 東京車站晚餐
+說明：東京車站一番街（拉麵）
+備註：17:00–18:30 東京車站晚餐候選 (1)：人氣濃厚沾麵／拉麵名店。
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E5%85%AD%E5%8E%98%E8%88%8E+%E6%9D%B1%E4%BA%AC%E9%A7%85%E5%BA%97</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>六厘舎 東京駅店</value>
+        </Data>
+        <Data name="類型">
+          <value>food</value>
+        </Data>
+        <Data name="行程天數">
+          <value>Day 1（1/20 三）</value>
+        </Data>
+        <Data name="區域">
+          <value>東京車站・丸之內</value>
+        </Data>
+        <Data name="分類">
+          <value>晚餐選項</value>
+        </Data>
+        <Data name="備註">
+          <value>17:00–18:30 東京車站晚餐候選 (1)：人氣濃厚沾麵／拉麵名店。</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=%E5%85%AD%E5%8E%98%E8%88%8E+%E6%9D%B1%E4%BA%AC%E9%A7%85%E5%BA%97</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>139.768100,35.680800,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>🍽️ 玉丁本店（KITTE 丸之內店）</name>
+      <styleUrl>#style-d1</styleUrl>
+      <description>日文原名：玉丁本店 KITTE丸の内店
+類型：food｜行程歸屬：Day 1（1/20 三）｜區域：東京車站・丸之內｜分類：晚餐選項
+標籤：🍽️ 東京車站晚餐
+說明：KITTE 丸之內（味噌烏龍麵）
+備註：17:00–18:30 東京車站晚餐候選 (2)：名古屋味噌烏龍麵，冬天吃超暖胃，吃完順上 KITTE 看夜景。
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E7%8E%89%E4%B8%81%E6%9C%AC%E5%BA%97+KITTE%E4%B8%B8%E3%81%AE%E5%86%85%E5%BA%97</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>玉丁本店 KITTE丸の内店</value>
+        </Data>
+        <Data name="類型">
+          <value>food</value>
+        </Data>
+        <Data name="行程天數">
+          <value>Day 1（1/20 三）</value>
+        </Data>
+        <Data name="區域">
+          <value>東京車站・丸之內</value>
+        </Data>
+        <Data name="分類">
+          <value>晚餐選項</value>
+        </Data>
+        <Data name="備註">
+          <value>17:00–18:30 東京車站晚餐候選 (2)：名古屋味噌烏龍麵，冬天吃超暖胃，吃完順上 KITTE 看夜景。</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=%E7%8E%89%E4%B8%81%E6%9C%AC%E5%BA%97+KITTE%E4%B8%B8%E3%81%AE%E5%86%85%E5%BA%97</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>139.764900,35.679700,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>🍽️ 築地壽司清 東京站一番街店</name>
+      <styleUrl>#style-d1</styleUrl>
+      <description>日文原名：築地寿司清 東京駅一番街店
+類型：food｜行程歸屬：Day 1（1/20 三）｜區域：東京車站・丸之內｜分類：晚餐選項
+標籤：🍽️ 東京車站晚餐
+說明：東京車站一番街（壽司）
+備註：17:00–18:30 東京車站晚餐候選 (3)：老字號江戶前壽司。
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E7%AF%89%E5%9C%B0%E5%AF%BF%E5%8F%B8%E6%B8%85+%E6%9D%B1%E4%BA%AC%E9%A7%85%E4%B8%80%E7%95%AA%E8%A1%97%E5%BA%97</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>築地寿司清 東京駅一番街店</value>
+        </Data>
+        <Data name="類型">
+          <value>food</value>
+        </Data>
+        <Data name="行程天數">
+          <value>Day 1（1/20 三）</value>
+        </Data>
+        <Data name="區域">
+          <value>東京車站・丸之內</value>
+        </Data>
+        <Data name="分類">
+          <value>晚餐選項</value>
+        </Data>
+        <Data name="備註">
+          <value>17:00–18:30 東京車站晚餐候選 (3)：老字號江戶前壽司。</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=%E7%AF%89%E5%9C%B0%E5%AF%BF%E5%8F%B8%E6%B8%85+%E6%9D%B1%E4%BA%AC%E9%A7%85%E4%B8%80%E7%95%AA%E8%A1%97%E5%BA%97</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>139.768300,35.681500,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>🍽️ 矢場とん 東京站店</name>
+      <styleUrl>#style-d1</styleUrl>
+      <description>日文原名：矢場とん 東京駅グランルーフ店
+類型：food｜行程歸屬：Day 1（1/20 三）｜區域：東京車站・丸之內｜分類：晚餐選項
+標籤：🍽️ 東京車站晚餐
+說明：東京車站（名古屋味噌豬排）
+備註：17:00–18:30 東京車站晚餐候選 (4)：名古屋名物味噌炸豬排。
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E7%9F%A2%E5%A0%B4%E3%81%A8%E3%82%93+%E6%9D%B1%E4%BA%AC%E9%A7%85</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>矢場とん 東京駅グランルーフ店</value>
+        </Data>
+        <Data name="類型">
+          <value>food</value>
+        </Data>
+        <Data name="行程天數">
+          <value>Day 1（1/20 三）</value>
+        </Data>
+        <Data name="區域">
+          <value>東京車站・丸之內</value>
+        </Data>
+        <Data name="分類">
+          <value>晚餐選項</value>
+        </Data>
+        <Data name="備註">
+          <value>17:00–18:30 東京車站晚餐候選 (4)：名古屋名物味噌炸豬排。</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=%E7%9F%A2%E5%A0%B4%E3%81%A8%E3%82%93+%E6%9D%B1%E4%BA%AC%E9%A7%85</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>139.768800,35.681000,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>🍽️ 根室花丸 KITTE 丸之內店</name>
+      <styleUrl>#style-d1</styleUrl>
+      <description>日文原名：回転寿司 根室花まる KITTE丸の内店
+類型：food｜行程歸屬：Day 1（1/20 三）｜區域：東京車站・丸之內｜分類：晚餐選項
+標籤：🍽️ 東京車站晚餐
+說明：KITTE 丸之內 5F（迴轉壽司）
+備註：17:00–18:30 東京車站晚餐候選 (5)：北海道超人氣迴轉壽司（建議提早抽整理券）。
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E6%A0%B9%E5%AE%A4%E8%8A%B1%E3%81%BE%E3%82%8B+KITTE%E4%B8%B8%E3%81%AE%E5%86%85%E5%BA%97</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>回転寿司 根室花まる KITTE丸の内店</value>
+        </Data>
+        <Data name="類型">
+          <value>food</value>
+        </Data>
+        <Data name="行程天數">
+          <value>Day 1（1/20 三）</value>
+        </Data>
+        <Data name="區域">
+          <value>東京車站・丸之內</value>
+        </Data>
+        <Data name="分類">
+          <value>晚餐選項</value>
+        </Data>
+        <Data name="備註">
+          <value>17:00–18:30 東京車站晚餐候選 (5)：北海道超人氣迴轉壽司（建議提早抽整理券）。</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=%E6%A0%B9%E5%AE%A4%E8%8A%B1%E3%81%BE%E3%82%8B+KITTE%E4%B8%B8%E3%81%AE%E5%86%85%E5%BA%97</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>139.764600,35.679500,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>增上寺</name>
+      <styleUrl>#style-unplanned</styleUrl>
+      <description>日文原名：増上寺
+類型：spot｜行程歸屬：備用景點／餐廳（最右欄備案）｜區域：港區（備選）｜分類：寺廟
+標籤：⚪ D1 備選景點
+說明：新宿西口搭都營大江戶線→大門站步行 5 分
+備註：D1 傍晚備選方案（與芝公園＋東京鐵塔同線）：從新宿三丁目步行至新宿西口站搭大江戶線到大門站步行約 5 分鐘。
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E5%A2%97%E4%B8%8A%E5%AF%BA</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>増上寺</value>
+        </Data>
+        <Data name="類型">
+          <value>spot</value>
+        </Data>
+        <Data name="行程天數">
+          <value>備用景點／餐廳（最右欄備案）</value>
+        </Data>
+        <Data name="區域">
+          <value>港區（備選）</value>
+        </Data>
+        <Data name="分類">
+          <value>寺廟</value>
+        </Data>
+        <Data name="備註">
+          <value>D1 傍晚備選方案（與芝公園＋東京鐵塔同線）：從新宿三丁目步行至新宿西口站搭大江戶線到大門站步行約 5 分鐘。</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=%E5%A2%97%E4%B8%8A%E5%AF%BA</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>139.748200,35.657400,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>芝公園</name>
+      <styleUrl>#style-unplanned</styleUrl>
+      <description>日文原名：芝公園
+類型：spot｜行程歸屬：備用景點／餐廳（最右欄備案）｜區域：港區（備選）｜分類：公園
+標籤：⚪ D1 備選景點
+說明：增上寺旁・拍東京鐵塔經典機位
+備註：D1 備選方案：與增上寺、東京鐵塔順遊，可拍東京鐵塔全景。
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E8%8A%9D%E5%85%AC%E5%9C%92</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>芝公園</value>
+        </Data>
+        <Data name="類型">
+          <value>spot</value>
+        </Data>
+        <Data name="行程天數">
+          <value>備用景點／餐廳（最右欄備案）</value>
+        </Data>
+        <Data name="區域">
+          <value>港區（備選）</value>
+        </Data>
+        <Data name="分類">
+          <value>公園</value>
+        </Data>
+        <Data name="備註">
+          <value>D1 備選方案：與增上寺、東京鐵塔順遊，可拍東京鐵塔全景。</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=%E8%8A%9D%E5%85%AC%E5%9C%92</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>139.748900,35.655300,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>東京鐵塔（FootTown 2F 餐廳）</name>
+      <styleUrl>#style-unplanned</styleUrl>
+      <description>日文原名：東京タワー
+類型：spot｜行程歸屬：備用景點／餐廳（最右欄備案）｜區域：港區（備選）｜分類：地標／夜景
+標籤：⚪ D1 備選景點
+說明：2 樓 FootTown 有多間餐廳
+備註：D1 備選方案：若改走港區夜景路線，可在東京鐵塔 2 樓 FootTown 用餐或步行 7 分吃野田岩鰻魚飯。[鐵塔 2F 餐廳一覽](https://zh.tokyotower.co.jp/foottown/)
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E6%9D%B1%E4%BA%AC%E3%82%BF%E3%83%AF%E3%83%BC</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>東京タワー</value>
+        </Data>
+        <Data name="類型">
+          <value>spot</value>
+        </Data>
+        <Data name="行程天數">
+          <value>備用景點／餐廳（最右欄備案）</value>
+        </Data>
+        <Data name="區域">
+          <value>港區（備選）</value>
+        </Data>
+        <Data name="分類">
+          <value>地標／夜景</value>
+        </Data>
+        <Data name="備註">
+          <value>D1 備選方案：若改走港區夜景路線，可在東京鐵塔 2 樓 FootTown 用餐或步行 7 分吃野田岩鰻魚飯。[鐵塔 2F 餐廳一覽](https://zh.tokyotower.co.jp/foottown/)</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=%E6%9D%B1%E4%BA%AC%E3%82%BF%E3%83%AF%E3%83%BC</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>139.745400,35.658600,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>🍽️ 野田岩 麻布飯倉本店</name>
+      <styleUrl>#style-unplanned</styleUrl>
+      <description>日文原名：五代目 野田岩 麻布飯倉本店
+類型：food｜行程歸屬：備用景點／餐廳（最右欄備案）｜區域：港區（備選）｜分類：晚餐選項
+標籤：🍽️ D1 備選晚餐
+說明：東京鐵塔步行 7 分（鰻魚飯名店）
+備註：地址：1-5-4 Higashiazabu, Minato City, Tokyo 106-0044。百年鰻魚飯名店，搭配東京鐵塔備選行程。[Tabelog 頁面](https://tabelog.com/tw/tokyo/A1314/A131401/13002789/)
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E9%87%8E%E7%94%B0%E5%B2%A9+%E9%BA%BB%E5%B8%83%E9%A3%AF%E5%80%89%E6%9C%AC%E5%BA%97</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>五代目 野田岩 麻布飯倉本店</value>
+        </Data>
+        <Data name="類型">
+          <value>food</value>
+        </Data>
+        <Data name="行程天數">
+          <value>備用景點／餐廳（最右欄備案）</value>
+        </Data>
+        <Data name="區域">
+          <value>港區（備選）</value>
+        </Data>
+        <Data name="分類">
+          <value>晚餐選項</value>
+        </Data>
+        <Data name="備註">
+          <value>地址：1-5-4 Higashiazabu, Minato City, Tokyo 106-0044。百年鰻魚飯名店，搭配東京鐵塔備選行程。[Tabelog 頁面](https://tabelog.com/tw/tokyo/A1314/A131401/13002789/)</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=%E9%87%8E%E7%94%B0%E5%B2%A9+%E9%BA%BB%E5%B8%83%E9%A3%AF%E5%80%89%E6%9C%AC%E5%BA%97</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>139.742900,35.656600,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>江之島弁天橋＆仲見世商店街</name>
+      <styleUrl>#style-d2</styleUrl>
+      <description>日文原名：江の島弁天橋・仲見世通り
+類型：spot｜行程歸屬：Day 2（1/21 四）｜區域：江之島｜分類：海岸／老街
+標籤：⭐ 冬季晴天率高
+說明：JR 新宿→大船（50 分 ¥918）轉湘南懸吊單軌
+備註：08:24 或 08:41 搭 JR 湘南新宿線（逗子行）到大船站，轉 09:30 湘南懸吊式單軌電車（09:44 抵江之島站），過弁天橋逛仲見世商店街。
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E6%B1%9F%E3%81%AE%E5%B3%B6%E5%BC%81%E5%A4%A9%E6%A9%8B</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>江の島弁天橋・仲見世通り</value>
+        </Data>
+        <Data name="類型">
+          <value>spot</value>
+        </Data>
+        <Data name="行程天數">
+          <value>Day 2（1/21 四）</value>
+        </Data>
+        <Data name="區域">
+          <value>江之島</value>
+        </Data>
+        <Data name="分類">
+          <value>海岸／老街</value>
+        </Data>
+        <Data name="備註">
+          <value>08:24 或 08:41 搭 JR 湘南新宿線（逗子行）到大船站，轉 09:30 湘南懸吊式單軌電車（09:44 抵江之島站），過弁天橋逛仲見世商店街。</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=%E6%B1%9F%E3%81%AE%E5%B3%B6%E5%BC%81%E5%A4%A9%E6%A9%8B</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>139.481900,35.303600,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>江島神社（邊津宮・中津宮・奧津宮）＆手扶梯</name>
+      <styleUrl>#style-d2</styleUrl>
+      <description>日文原名：江島神社・江の島エスカー
+類型：spot｜行程歸屬：Day 2（1/21 四）｜區域：江之島｜分類：神社
+標籤：⭐ 冬季適合
+說明：善用 Escar 手扶梯省力上山
+備註：依序走訪江之島 Escar 手扶梯 → 邊津宮 → 中津宮 → 薩繆爾・科金花園 → 奧津宮。
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E6%B1%9F%E5%B3%B6%E7%A5%9E%E7%A4%BE</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>江島神社・江の島エスカー</value>
+        </Data>
+        <Data name="類型">
+          <value>spot</value>
+        </Data>
+        <Data name="行程天數">
+          <value>Day 2（1/21 四）</value>
+        </Data>
+        <Data name="區域">
+          <value>江之島</value>
+        </Data>
+        <Data name="分類">
+          <value>神社</value>
+        </Data>
+        <Data name="備註">
+          <value>依序走訪江之島 Escar 手扶梯 → 邊津宮 → 中津宮 → 薩繆爾・科金花園 → 奧津宮。</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=%E6%B1%9F%E5%B3%B6%E7%A5%9E%E7%A4%BE</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>139.480300,35.300100,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>江之島 Sea Candle 展望燈塔＆龍戀之鐘</name>
+      <styleUrl>#style-d2</styleUrl>
+      <description>日文原名：江の島シーキャンドル
+類型：spot｜行程歸屬：Day 2（1/21 四）｜區域：江之島｜分類：展望台
+標籤：⭐ 冬季大推
+說明：冬季海風清澈有機會遠眺富士山
+備註：位於薩繆爾・科金花園內，登展望燈塔俯瞰湘南海岸與富士山，再步行至龍戀之鐘。
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E6%B1%9F%E3%81%AE%E5%B3%B6%E3%82%B7%E3%83%BC%E3%82%AD%E3%83%A3%E3%83%B3%E3%83%89%E3%83%AB</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>江の島シーキャンドル</value>
+        </Data>
+        <Data name="類型">
+          <value>spot</value>
+        </Data>
+        <Data name="行程天數">
+          <value>Day 2（1/21 四）</value>
+        </Data>
+        <Data name="區域">
+          <value>江之島</value>
+        </Data>
+        <Data name="分類">
+          <value>展望台</value>
+        </Data>
+        <Data name="備註">
+          <value>位於薩繆爾・科金花園內，登展望燈塔俯瞰湘南海岸與富士山，再步行至龍戀之鐘。</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=%E6%B1%9F%E3%81%AE%E5%B3%B6%E3%82%B7%E3%83%BC%E3%82%AD%E3%83%A3%E3%83%B3%E3%83%89%E3%83%AB</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>139.478300,35.299600,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>江之島岩屋洞窟＆稚兒之淵</name>
+      <styleUrl>#style-d2</styleUrl>
+      <description>日文原名：江の島岩屋・稚児ヶ淵
+類型：spot｜行程歸屬：Day 2（1/21 四）｜區域：江之島｜分類：自然奇觀
+標籤：⚠ 留意海象
+說明：弁天丸遊覽船冬季可能停航
+備註：海蝕洞窟與絕美礁岩地形；原路或搭弁天丸遊覽船（冬季視海況可能停航）返回江之島弁天橋。
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E6%B1%9F%E3%81%AE%E5%B3%B6%E5%B2%A9%E5%B1%8B</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>江の島岩屋・稚児ヶ淵</value>
+        </Data>
+        <Data name="類型">
+          <value>spot</value>
+        </Data>
+        <Data name="行程天數">
+          <value>Day 2（1/21 四）</value>
+        </Data>
+        <Data name="區域">
+          <value>江之島</value>
+        </Data>
+        <Data name="分類">
+          <value>自然奇觀</value>
+        </Data>
+        <Data name="備註">
+          <value>海蝕洞窟與絕美礁岩地形；原路或搭弁天丸遊覽船（冬季視海況可能停航）返回江之島弁天橋。</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=%E6%B1%9F%E3%81%AE%E5%B3%B6%E5%B2%A9%E5%B1%8B</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>139.474400,35.298100,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>鎌倉高校前站（江之電）</name>
+      <styleUrl>#style-d2</styleUrl>
+      <description>日文原名：鎌倉高校前駅
+類型：spot｜行程歸屬：Day 2（1/21 四）｜區域：鎌倉｜分類：鐵道／拍照
+標籤：⭐ 冬季適合
+說明：江之電：江之島站→鎌倉高校前→長谷→鎌倉
+備註：午餐後搭江之電沿湘南海岸前進鎌倉，經經典海景平交道。
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E9%8E%8C%E5%80%89%E9%AB%98%E6%A0%A1%E5%89%8D%E9%A7%85</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>鎌倉高校前駅</value>
+        </Data>
+        <Data name="類型">
+          <value>spot</value>
+        </Data>
+        <Data name="行程天數">
+          <value>Day 2（1/21 四）</value>
+        </Data>
+        <Data name="區域">
+          <value>鎌倉</value>
+        </Data>
+        <Data name="分類">
+          <value>鐵道／拍照</value>
+        </Data>
+        <Data name="備註">
+          <value>午餐後搭江之電沿湘南海岸前進鎌倉，經經典海景平交道。</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=%E9%8E%8C%E5%80%89%E9%AB%98%E6%A0%A1%E5%89%8D%E9%A7%85</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>139.500600,35.306700,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>長谷寺</name>
+      <styleUrl>#style-d2</styleUrl>
+      <description>日文原名：長谷寺
+類型：spot｜行程歸屬：Day 2（1/21 四）｜區域：鎌倉｜分類：寺廟
+標籤：⭐ 冬季大推
+說明：14:00 參觀約 1 小時
+備註：鎌倉最美寺院之一、著名觀音寺，見晴台可俯瞰由比濱海景。
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E9%8E%8C%E5%80%89+%E9%95%B7%E8%B0%B7%E5%AF%BA</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>長谷寺</value>
+        </Data>
+        <Data name="類型">
+          <value>spot</value>
+        </Data>
+        <Data name="行程天數">
+          <value>Day 2（1/21 四）</value>
+        </Data>
+        <Data name="區域">
+          <value>鎌倉</value>
+        </Data>
+        <Data name="分類">
+          <value>寺廟</value>
+        </Data>
+        <Data name="備註">
+          <value>鎌倉最美寺院之一、著名觀音寺，見晴台可俯瞰由比濱海景。</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=%E9%8E%8C%E5%80%89+%E9%95%B7%E8%B0%B7%E5%AF%BA</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>139.533100,35.312400,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>高德院（鎌倉大佛）</name>
+      <styleUrl>#style-d2</styleUrl>
+      <description>日文原名：鎌倉大仏殿高徳院
+類型：spot｜行程歸屬：Day 2（1/21 四）｜區域：鎌倉｜分類：古蹟
+標籤：⭐ 冬季大推
+說明：15:30 參觀約 30 分（16:29 鎌倉站搭 JR 回新宿）
+備註：可入大佛內部參觀；逛完搭江之電到鎌倉站，16:29 搭 JR 返回新宿用晚餐（18:00–19:30）。
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E9%8E%8C%E5%80%89%E5%A4%A7%E4%BB%8F%E6%AE%BF%E9%AB%98%E5%BE%B3%E9%99%A2</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>鎌倉大仏殿高徳院</value>
+        </Data>
+        <Data name="類型">
+          <value>spot</value>
+        </Data>
+        <Data name="行程天數">
+          <value>Day 2（1/21 四）</value>
+        </Data>
+        <Data name="區域">
+          <value>鎌倉</value>
+        </Data>
+        <Data name="分類">
+          <value>古蹟</value>
+        </Data>
+        <Data name="備註">
+          <value>可入大佛內部參觀；逛完搭江之電到鎌倉站，16:29 搭 JR 返回新宿用晚餐（18:00–19:30）。</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=%E9%8E%8C%E5%80%89%E5%A4%A7%E4%BB%8F%E6%AE%BF%E9%AB%98%E5%BE%B3%E9%99%A2</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>139.535700,35.316700,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>🍽️ 飯糰店 盛盛（可訂位）</name>
+      <styleUrl>#style-d2</styleUrl>
+      <description>日文原名：おにぎり もりもり
+類型：food｜行程歸屬：Day 2（1/21 四）｜區域：江之島｜分類：午餐選項
+標籤：🍽️ 江之島午餐
+說明：江之島站步行 1 分・可訂位
+備註：地址：神奈川縣藤澤市片瀨海岸1-4-4 Ace Tower 101。週二–日 10:00–17:00（週一休）。從江之島站鎌倉側小檢票口迴轉走 30 秒，鳥居為地標。[Tabelog 訂位](https://tabelog.com/tw/kanagawa/A1404/A140403/14091860/)
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E8%97%A4%E6%B2%A2%E5%B8%82%E7%89%87%E7%80%AC%E6%B5%B7%E5%B2%B81-4-4</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>おにぎり もりもり</value>
+        </Data>
+        <Data name="類型">
+          <value>food</value>
+        </Data>
+        <Data name="行程天數">
+          <value>Day 2（1/21 四）</value>
+        </Data>
+        <Data name="區域">
+          <value>江之島</value>
+        </Data>
+        <Data name="分類">
+          <value>午餐選項</value>
+        </Data>
+        <Data name="備註">
+          <value>地址：神奈川縣藤澤市片瀨海岸1-4-4 Ace Tower 101。週二–日 10:00–17:00（週一休）。從江之島站鎌倉側小檢票口迴轉走 30 秒，鳥居為地標。[Tabelog 訂位](https://tabelog.com/tw/kanagawa/A1404/A140403/14091860/)</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E8%97%A4%E6%B2%A2%E5%B8%82%E7%89%87%E7%80%AC%E6%B5%B7%E5%B2%B81-4-4</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>139.487600,35.310600,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>🍽️ 江之島小屋 Enoshima Koya（可訂位）</name>
+      <styleUrl>#style-d2</styleUrl>
+      <description>日文原名：江の島小屋
+類型：food｜行程歸屬：Day 2（1/21 四）｜區域：江之島｜分類：午餐選項
+標籤：🍽️ 江之島午餐
+說明：片瀨江之島站步行 5 分・可訂位
+備註：地址：神奈川県藤沢市片瀬海岸2-20-12（0466-29-5875），08:00–20:00。午餐推薦甜辣醬本地炸魚排蓋飯、鍋炸醬蓋飯、魚肉碎蓋飯。[AutoReserve 訂位](https://autoreserve.com/zh-hk/restaurants/FUEid7b85iUD4cbknkGQ)
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E6%B1%9F%E3%81%AE%E5%B3%B6%E5%B0%8F%E5%B1%8B</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>江の島小屋</value>
+        </Data>
+        <Data name="類型">
+          <value>food</value>
+        </Data>
+        <Data name="行程天數">
+          <value>Day 2（1/21 四）</value>
+        </Data>
+        <Data name="區域">
+          <value>江之島</value>
+        </Data>
+        <Data name="分類">
+          <value>午餐選項</value>
+        </Data>
+        <Data name="備註">
+          <value>地址：神奈川県藤沢市片瀬海岸2-20-12（0466-29-5875），08:00–20:00。午餐推薦甜辣醬本地炸魚排蓋飯、鍋炸醬蓋飯、魚肉碎蓋飯。[AutoReserve 訂位](https://autoreserve.com/zh-hk/restaurants/FUEid7b85iUD4cbknkGQ)</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=%E6%B1%9F%E3%81%AE%E5%B3%B6%E5%B0%8F%E5%B1%8B</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>139.482300,35.308100,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>🍽️ LONCAFE 江之島本店</name>
+      <styleUrl>#style-d2</styleUrl>
+      <description>日文原名：LONCAFE 江の島本店
+類型：food｜行程歸屬：Day 2（1/21 四）｜區域：江之島｜分類：甜點／小吃
+標籤：🍡 江之島山頂甜點
+說明：位於江之島山頂（科金花園內）
+備註：2003 年日本第一家法式吐司專賣店，外酥內嫩，推薦黑松露白醬、焦糖香蕉、蘋果派佐起司等 10 多種口味。
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=LONCAFE+%E6%B1%9F%E3%81%AE%E5%B3%B6%E6%9C%AC%E5%BA%97</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>LONCAFE 江の島本店</value>
+        </Data>
+        <Data name="類型">
+          <value>food</value>
+        </Data>
+        <Data name="行程天數">
+          <value>Day 2（1/21 四）</value>
+        </Data>
+        <Data name="區域">
+          <value>江之島</value>
+        </Data>
+        <Data name="分類">
+          <value>甜點／小吃</value>
+        </Data>
+        <Data name="備註">
+          <value>2003 年日本第一家法式吐司專賣店，外酥內嫩，推薦黑松露白醬、焦糖香蕉、蘋果派佐起司等 10 多種口味。</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=LONCAFE+%E6%B1%9F%E3%81%AE%E5%B3%B6%E6%9C%AC%E5%BA%97</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>139.478700,35.299500,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>🍽️ 中村屋羊羹店</name>
+      <styleUrl>#style-d2</styleUrl>
+      <description>日文原名：中村屋羊羹店
+類型：food｜行程歸屬：Day 2（1/21 四）｜區域：江之島｜分類：甜點／小吃
+標籤：🍡 江之島百年甜點
+說明：1902 年創業・海苔羊羹與女夫饅頭
+備註：地址：神奈川県藤沢市江の島2-5-25，09:00–18:00。招牌海苔羊羹與北海道紅豆餡女夫饅頭（茶／白兩款）。
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E4%B8%AD%E6%9D%91%E5%B1%8B%E7%BE%8A%E7%BE%B9%E5%BA%97+%E6%B1%9F%E3%81%AE%E5%B3%B6</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>中村屋羊羹店</value>
+        </Data>
+        <Data name="類型">
+          <value>food</value>
+        </Data>
+        <Data name="行程天數">
+          <value>Day 2（1/21 四）</value>
+        </Data>
+        <Data name="區域">
+          <value>江之島</value>
+        </Data>
+        <Data name="分類">
+          <value>甜點／小吃</value>
+        </Data>
+        <Data name="備註">
+          <value>地址：神奈川県藤沢市江の島2-5-25，09:00–18:00。招牌海苔羊羹與北海道紅豆餡女夫饅頭（茶／白兩款）。</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=%E4%B8%AD%E6%9D%91%E5%B1%8B%E7%BE%8A%E7%BE%B9%E5%BA%97+%E6%B1%9F%E3%81%AE%E5%B3%B6</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>139.476500,35.299700,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>🍽️ ENOSHIMA PUDDING（江之島布丁）</name>
+      <styleUrl>#style-d2</styleUrl>
+      <description>日文原名：江ノ島プリン
+類型：food｜行程歸屬：Day 2（1/21 四）｜區域：江之島｜分類：甜點／小吃
+標籤：🍡 江之島甜點
+說明：添加湘南大麥的特色布丁
+備註：地址：神奈川県藤沢市片瀬海岸1-11-27，10:00–17:00（夏季至 17:30）。
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E6%B1%9F%E3%83%8E%E5%B3%B6%E3%83%97%E3%83%AA%E3%83%B3</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>江ノ島プリン</value>
+        </Data>
+        <Data name="類型">
+          <value>food</value>
+        </Data>
+        <Data name="行程天數">
+          <value>Day 2（1/21 四）</value>
+        </Data>
+        <Data name="區域">
+          <value>江之島</value>
+        </Data>
+        <Data name="分類">
+          <value>甜點／小吃</value>
+        </Data>
+        <Data name="備註">
+          <value>地址：神奈川県藤沢市片瀬海岸1-11-27，10:00–17:00（夏季至 17:30）。</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=%E6%B1%9F%E3%83%8E%E5%B3%B6%E3%83%97%E3%83%AA%E3%83%B3</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>139.486400,35.309500,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>🍽️ 玉屋總店（Tamaya Youkan）</name>
+      <styleUrl>#style-d2</styleUrl>
+      <description>日文原名：玉屋本店
+類型：food｜行程歸屬：Day 2（1/21 四）｜區域：江之島｜分類：甜點／小吃
+標籤：🍡 江之島甜點
+說明：江之電江之島站前 Subana 街
+備註：地址：神奈川県藤沢市片瀬海岸1-9-10。外觀復古的日式點心羊羹老店。
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E7%8E%89%E5%B1%8B%E6%9C%AC%E5%BA%97+%E7%89%87%E7%80%AC%E6%B5%B7%E5%B2%B8</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>玉屋本店</value>
+        </Data>
+        <Data name="類型">
+          <value>food</value>
+        </Data>
+        <Data name="行程天數">
+          <value>Day 2（1/21 四）</value>
+        </Data>
+        <Data name="區域">
+          <value>江之島</value>
+        </Data>
+        <Data name="分類">
+          <value>甜點／小吃</value>
+        </Data>
+        <Data name="備註">
+          <value>地址：神奈川県藤沢市片瀬海岸1-9-10。外觀復古的日式點心羊羹老店。</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=%E7%8E%89%E5%B1%8B%E6%9C%AC%E5%BA%97+%E7%89%87%E7%80%AC%E6%B5%B7%E5%B2%B8</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>139.486900,35.309800,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>明治神宮</name>
+      <styleUrl>#style-d3</styleUrl>
+      <description>日文原名：明治神宮
+類型：spot｜行程歸屬：Day 3（1/22 五）｜區域：原宿・澀谷｜分類：神社
+標籤：⭐ 冬季適合
+說明：09:30–10:30（備案：皇居）
+備註：新宿三丁目搭東京 Metro 副都心線約 10 分至明治神宮前〈原宿〉站。南北參道交會處有台灣 1500 年扁柏製成之日本最大鳥居；10:30 搭 JR 山手線轉銀座線赴淺草（約 30–35 分）。
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E6%98%8E%E6%B2%BB%E7%A5%9E%E5%AE%AE</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>明治神宮</value>
+        </Data>
+        <Data name="類型">
+          <value>spot</value>
+        </Data>
+        <Data name="行程天數">
+          <value>Day 3（1/22 五）</value>
+        </Data>
+        <Data name="區域">
+          <value>原宿・澀谷</value>
+        </Data>
+        <Data name="分類">
+          <value>神社</value>
+        </Data>
+        <Data name="備註">
+          <value>新宿三丁目搭東京 Metro 副都心線約 10 分至明治神宮前〈原宿〉站。南北參道交會處有台灣 1500 年扁柏製成之日本最大鳥居；10:30 搭 JR 山手線轉銀座線赴淺草（約 30–35 分）。</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=%E6%98%8E%E6%B2%BB%E7%A5%9E%E5%AE%AE</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>139.699300,35.676400,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>皇居（D3 上午備案）</name>
+      <styleUrl>#style-unplanned</styleUrl>
+      <description>日文原名：皇居
+類型：spot｜行程歸屬：備用景點／餐廳（最右欄備案）｜區域：千代田（備選）｜分類：古蹟／公園
+標籤：⚪ D3 上午備案
+說明：明治神宮之替代備案
+備註：Day 3 上午若不去明治神宮，可改排皇居散步再搭地鐵前往淺草。
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E7%9A%87%E5%B1%85</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>皇居</value>
+        </Data>
+        <Data name="類型">
+          <value>spot</value>
+        </Data>
+        <Data name="行程天數">
+          <value>備用景點／餐廳（最右欄備案）</value>
+        </Data>
+        <Data name="區域">
+          <value>千代田（備選）</value>
+        </Data>
+        <Data name="分類">
+          <value>古蹟／公園</value>
+        </Data>
+        <Data name="備註">
+          <value>Day 3 上午若不去明治神宮，可改排皇居散步再搭地鐵前往淺草。</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=%E7%9A%87%E5%B1%85</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>139.752800,35.685200,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>淺草寺（雷門・仲見世通・本堂・五重塔）＆淺草神社</name>
+      <styleUrl>#style-d3</styleUrl>
+      <description>日文原名：浅草寺・浅草神社
+類型：spot｜行程歸屬：Day 3（1/22 五）｜區域：淺草｜分類：寺廟／老街
+標籤：⭐ 冬季大推
+說明：13:00–14:00（冬季本堂 06:30–17:00）
+備註：動線：淺草站→雷門→仲見世通→寶藏門→本堂→五重塔→淺草神社。
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E6%B5%85%E8%8D%89%E5%AF%BA</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>浅草寺・浅草神社</value>
+        </Data>
+        <Data name="類型">
+          <value>spot</value>
+        </Data>
+        <Data name="行程天數">
+          <value>Day 3（1/22 五）</value>
+        </Data>
+        <Data name="區域">
+          <value>淺草</value>
+        </Data>
+        <Data name="分類">
+          <value>寺廟／老街</value>
+        </Data>
+        <Data name="備註">
+          <value>動線：淺草站→雷門→仲見世通→寶藏門→本堂→五重塔→淺草神社。</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=%E6%B5%85%E8%8D%89%E5%AF%BA</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>139.796700,35.714800,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>隅田公園＆吾妻橋水上巴士乘船處</name>
+      <styleUrl>#style-d3</styleUrl>
+      <description>日文原名：隅田公園・水上バス浅草乗船場
+類型：spot｜行程歸屬：Day 3（1/22 五）｜區域：淺草｜分類：公園／搭船
+標籤：⭐ 冬季適合
+說明：14:10 吾妻橋搭船前往台場
+備註：隅田公園可拍攝晴空塔全景，14:10 於吾妻橋碼頭搭乘水上巴士直航台場（約 50–60 分）。
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E6%B0%B4%E4%B8%8A%E3%83%90%E3%82%B9+%E6%B5%85%E8%8D%89%E4%B9%97%E8%88%B9%E5%A0%B4</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>隅田公園・水上バス浅草乗船場</value>
+        </Data>
+        <Data name="類型">
+          <value>spot</value>
+        </Data>
+        <Data name="行程天數">
+          <value>Day 3（1/22 五）</value>
+        </Data>
+        <Data name="區域">
+          <value>淺草</value>
+        </Data>
+        <Data name="分類">
+          <value>公園／搭船</value>
+        </Data>
+        <Data name="備註">
+          <value>隅田公園可拍攝晴空塔全景，14:10 於吾妻橋碼頭搭乘水上巴士直航台場（約 50–60 分）。</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=%E6%B0%B4%E4%B8%8A%E3%83%90%E3%82%B9+%E6%B5%85%E8%8D%89%E4%B9%97%E8%88%B9%E5%A0%B4</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>139.800100,35.710600,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>東京晴空塔</name>
+      <styleUrl>#style-d3</styleUrl>
+      <description>日文原名：東京スカイツリー
+類型：spot｜行程歸屬：Day 3（1/22 五）｜區域：淺草・墨田｜分類：地標
+標籤：⭐ 冬季適合
+說明：淺草寺附近地標（隔隅田川相望）
+備註：可在隅田公園遠拍晴空塔，或視時間安排順遊。
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E6%9D%B1%E4%BA%AC%E3%82%B9%E3%82%AB%E3%82%A4%E3%83%84%E3%83%AA%E3%83%BC</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>東京スカイツリー</value>
+        </Data>
+        <Data name="類型">
+          <value>spot</value>
+        </Data>
+        <Data name="行程天數">
+          <value>Day 3（1/22 五）</value>
+        </Data>
+        <Data name="區域">
+          <value>淺草・墨田</value>
+        </Data>
+        <Data name="分類">
+          <value>地標</value>
+        </Data>
+        <Data name="備註">
+          <value>可在隅田公園遠拍晴空塔，或視時間安排順遊。</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=%E6%9D%B1%E4%BA%AC%E3%82%B9%E3%82%AB%E3%82%A4%E3%83%84%E3%83%AA%E3%83%BC</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>139.810700,35.710100,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>🍽️ 駒形前川（淺草鰻魚飯・可訂位）</name>
+      <styleUrl>#style-d3</styleUrl>
+      <description>日文原名：駒形前川 浅草本店
+類型：food｜行程歸屬：Day 3（1/22 五）｜區域：淺草｜分類：午餐選項
+標籤：🍽️ 淺草午餐
+說明：11:30–12:30 淺草午餐候選・可訂位
+備註：隅田川畔百年鰻魚飯名店，鄰近吾妻橋搭船處。[Tabelog 訂位](https://tabelog.com/tw/tokyo/A1311/A131102/13003666/)
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E9%A7%92%E5%BD%A2%E5%89%8D%E5%B7%9D+%E6%B5%85%E8%8D%89%E6%9C%AC%E5%BA%97</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>駒形前川 浅草本店</value>
+        </Data>
+        <Data name="類型">
+          <value>food</value>
+        </Data>
+        <Data name="行程天數">
+          <value>Day 3（1/22 五）</value>
+        </Data>
+        <Data name="區域">
+          <value>淺草</value>
+        </Data>
+        <Data name="分類">
+          <value>午餐選項</value>
+        </Data>
+        <Data name="備註">
+          <value>隅田川畔百年鰻魚飯名店，鄰近吾妻橋搭船處。[Tabelog 訂位](https://tabelog.com/tw/tokyo/A1311/A131102/13003666/)</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=%E9%A7%92%E5%BD%A2%E5%89%8D%E5%B7%9D+%E6%B5%85%E8%8D%89%E6%9C%AC%E5%BA%97</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>139.795900,35.708200,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>🍽️ 大黑家天麩羅 本店</name>
+      <styleUrl>#style-d3</styleUrl>
+      <description>日文原名：大黒家天麩羅 本店
+類型：food｜行程歸屬：Day 3（1/22 五）｜區域：淺草｜分類：午餐選項
+標籤：🍽️ 淺草午餐
+說明：11:30–12:30 淺草午餐候選（天丼）
+備註：地址：東京都台東区浅草1-38-10（03-3844-1111），11:10–20:30。傳法院通旁經典胡麻油天丼老店。
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%A7%E9%BB%92%E5%AE%B6%E5%A4%A9%E9%BA%A9%E7%BE%85+%E6%9C%AC%E5%BA%97</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>大黒家天麩羅 本店</value>
+        </Data>
+        <Data name="類型">
+          <value>food</value>
+        </Data>
+        <Data name="行程天數">
+          <value>Day 3（1/22 五）</value>
+        </Data>
+        <Data name="區域">
+          <value>淺草</value>
+        </Data>
+        <Data name="分類">
+          <value>午餐選項</value>
+        </Data>
+        <Data name="備註">
+          <value>地址：東京都台東区浅草1-38-10（03-3844-1111），11:10–20:30。傳法院通旁經典胡麻油天丼老店。</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%A7%E9%BB%92%E5%AE%B6%E5%A4%A9%E9%BA%A9%E7%BE%85+%E6%9C%AC%E5%BA%97</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>139.795600,35.712400,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>🍽️ 淺草關東煮 大多福（可訂位）</name>
+      <styleUrl>#style-d3</styleUrl>
+      <description>日文原名：浅草おでん 大多福
+類型：food｜行程歸屬：Day 3（1/22 五）｜區域：淺草｜分類：午餐選項
+標籤：🍽️ 淺草午餐
+說明：11:30–12:30 淺草午餐候選・可訂位
+備註：創業百年關東煮名店，冬天吃超暖心。[Tabelog 訂位](https://tabelog.com/tw/tokyo/A1311/A131102/13003741/)
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E6%B5%85%E8%8D%89%E3%81%8A%E3%81%A7%E3%82%93+%E5%A4%A7%E5%A4%9A%E7%A6%8F</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>浅草おでん 大多福</value>
+        </Data>
+        <Data name="類型">
+          <value>food</value>
+        </Data>
+        <Data name="行程天數">
+          <value>Day 3（1/22 五）</value>
+        </Data>
+        <Data name="區域">
+          <value>淺草</value>
+        </Data>
+        <Data name="分類">
+          <value>午餐選項</value>
+        </Data>
+        <Data name="備註">
+          <value>創業百年關東煮名店，冬天吃超暖心。[Tabelog 訂位](https://tabelog.com/tw/tokyo/A1311/A131102/13003741/)</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=%E6%B5%85%E8%8D%89%E3%81%8A%E3%81%A7%E3%82%93+%E5%A4%A7%E5%A4%9A%E7%A6%8F</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>139.793200,35.718600,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>🍽️ 天婦羅 秋光（可訂位）</name>
+      <styleUrl>#style-d3</styleUrl>
+      <description>日文原名：下町天丼 秋光
+類型：food｜行程歸屬：Day 3（1/22 五）｜區域：淺草｜分類：午餐選項
+標籤：🍽️ 淺草午餐
+說明：11:30–12:30 淺草午餐候選・可訂位
+備註：人氣下町天婦羅／五代目天丼。[Tabelog 訂位](https://tabelog.com/tw/tokyo/A1311/A131102/13244823/)
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E4%B8%8B%E7%94%BA%E5%A4%A9%E4%B8%BC+%E7%A7%8B%E5%85%89+%E6%B5%85%E8%8D%89</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>下町天丼 秋光</value>
+        </Data>
+        <Data name="類型">
+          <value>food</value>
+        </Data>
+        <Data name="行程天數">
+          <value>Day 3（1/22 五）</value>
+        </Data>
+        <Data name="區域">
+          <value>淺草</value>
+        </Data>
+        <Data name="分類">
+          <value>午餐選項</value>
+        </Data>
+        <Data name="備註">
+          <value>人氣下町天婦羅／五代目天丼。[Tabelog 訂位](https://tabelog.com/tw/tokyo/A1311/A131102/13244823/)</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=%E4%B8%8B%E7%94%BA%E5%A4%A9%E4%B8%BC+%E7%A7%8B%E5%85%89+%E6%B5%85%E8%8D%89</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>139.793300,35.713600,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>🍽️ 喜久鮨（可訂位）</name>
+      <styleUrl>#style-d3</styleUrl>
+      <description>日文原名：喜久鮨 浅草
+類型：food｜行程歸屬：Day 3（1/22 五）｜區域：淺草｜分類：午餐選項
+標籤：🍽️ 淺草午餐
+說明：11:30–12:30 淺草午餐候選・可訂位
+備註：淺草在地好評壽司店。[Tabelog 訂位](https://tabelog.com/tw/tokyo/A1311/A131102/13070772/)
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E5%96%9C%E4%B9%85%E9%AE%A8+%E6%B5%85%E8%8D%89</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>喜久鮨 浅草</value>
+        </Data>
+        <Data name="類型">
+          <value>food</value>
+        </Data>
+        <Data name="行程天數">
+          <value>Day 3（1/22 五）</value>
+        </Data>
+        <Data name="區域">
+          <value>淺草</value>
+        </Data>
+        <Data name="分類">
+          <value>午餐選項</value>
+        </Data>
+        <Data name="備註">
+          <value>淺草在地好評壽司店。[Tabelog 訂位](https://tabelog.com/tw/tokyo/A1311/A131102/13070772/)</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=%E5%96%9C%E4%B9%85%E9%AE%A8+%E6%B5%85%E8%8D%89</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>139.794500,35.712900,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>🍽️ 淺草名代拉麵 與ろゐ屋（可訂位）</name>
+      <styleUrl>#style-d3</styleUrl>
+      <description>日文原名：浅草名代らーめん 与ろゐ屋
+類型：food｜行程歸屬：Day 3（1/22 五）｜區域：淺草｜分類：午餐選項
+標籤：🍽️ 淺草午餐
+說明：11:30–12:30 淺草午餐候選・可訂位
+備註：傳法院通旁人氣柚子風味醬油拉麵。[Tabelog 訂位](https://tabelog.com/tw/tokyo/A1311/A131102/13003715/)
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E4%B8%8E%E3%82%8D%E3%82%90%E5%B1%8B+%E6%B5%85%E8%8D%89</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>浅草名代らーめん 与ろゐ屋</value>
+        </Data>
+        <Data name="類型">
+          <value>food</value>
+        </Data>
+        <Data name="行程天數">
+          <value>Day 3（1/22 五）</value>
+        </Data>
+        <Data name="區域">
+          <value>淺草</value>
+        </Data>
+        <Data name="分類">
+          <value>午餐選項</value>
+        </Data>
+        <Data name="備註">
+          <value>傳法院通旁人氣柚子風味醬油拉麵。[Tabelog 訂位](https://tabelog.com/tw/tokyo/A1311/A131102/13003715/)</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=%E4%B8%8E%E3%82%8D%E3%82%90%E5%B1%8B+%E6%B5%85%E8%8D%89</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>139.796400,35.713400,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>🍽️ 淺草炸肉餅</name>
+      <styleUrl>#style-d3</styleUrl>
+      <description>日文原名：浅草メンチ
+類型：food｜行程歸屬：Day 3（1/22 五）｜區域：淺草｜分類：甜點／小吃
+標籤：🍡 淺草必吃小吃
+說明：傳法院通上（與仲見世通垂直）
+備註：淺草寺必吃小吃：現炸多汁高座豬肉餅。
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E6%B5%85%E8%8D%89%E3%83%A1%E3%83%B3%E3%83%81</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>浅草メンチ</value>
+        </Data>
+        <Data name="類型">
+          <value>food</value>
+        </Data>
+        <Data name="行程天數">
+          <value>Day 3（1/22 五）</value>
+        </Data>
+        <Data name="區域">
+          <value>淺草</value>
+        </Data>
+        <Data name="分類">
+          <value>甜點／小吃</value>
+        </Data>
+        <Data name="備註">
+          <value>淺草寺必吃小吃：現炸多汁高座豬肉餅。</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=%E6%B5%85%E8%8D%89%E3%83%A1%E3%83%B3%E3%83%81</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>139.796000,35.712600,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>🍽️ 淺草花月堂</name>
+      <styleUrl>#style-d3</styleUrl>
+      <description>日文原名：浅草花月堂 本店
+類型：food｜行程歸屬：Day 3（1/22 五）｜區域：淺草｜分類：甜點／小吃
+標籤：🍡 淺草必吃小吃
+說明：淺草寺西參道口
+備註：淺草寺必吃小吃：超大脆皮菠蘿麵包，可夾香草或抹茶冰淇淋。
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E6%B5%85%E8%8D%89%E8%8A%B1%E6%9C%88%E5%A0%82+%E6%9C%AC%E5%BA%97</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>浅草花月堂 本店</value>
+        </Data>
+        <Data name="類型">
+          <value>food</value>
+        </Data>
+        <Data name="行程天數">
+          <value>Day 3（1/22 五）</value>
+        </Data>
+        <Data name="區域">
+          <value>淺草</value>
+        </Data>
+        <Data name="分類">
+          <value>甜點／小吃</value>
+        </Data>
+        <Data name="備註">
+          <value>淺草寺必吃小吃：超大脆皮菠蘿麵包，可夾香草或抹茶冰淇淋。</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=%E6%B5%85%E8%8D%89%E8%8A%B1%E6%9C%88%E5%A0%82+%E6%9C%AC%E5%BA%97</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>139.795300,35.714500,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>🍽️ 木村家人形燒本舖</name>
+      <styleUrl>#style-d3</styleUrl>
+      <description>日文原名：木村家本店
+類型：food｜行程歸屬：Day 3（1/22 五）｜區域：淺草｜分類：甜點／小吃
+標籤：🍡 淺草必吃小吃
+說明：仲見世通內
+備註：淺草寺必吃小吃：現烤老字號紅豆人形燒。
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E6%9C%A8%E6%9D%91%E5%AE%B6%E6%9C%AC%E5%BA%97+%E6%B5%85%E8%8D%89+%E4%BA%BA%E5%BD%A2%E7%84%BC</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>木村家本店</value>
+        </Data>
+        <Data name="類型">
+          <value>food</value>
+        </Data>
+        <Data name="行程天數">
+          <value>Day 3（1/22 五）</value>
+        </Data>
+        <Data name="區域">
+          <value>淺草</value>
+        </Data>
+        <Data name="分類">
+          <value>甜點／小吃</value>
+        </Data>
+        <Data name="備註">
+          <value>淺草寺必吃小吃：現烤老字號紅豆人形燒。</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=%E6%9C%A8%E6%9D%91%E5%AE%B6%E6%9C%AC%E5%BA%97+%E6%B5%85%E8%8D%89+%E4%BA%BA%E5%BD%A2%E7%84%BC</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>139.796600,35.713900,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>🍽️ 龜十 銅鑼燒</name>
+      <styleUrl>#style-d3</styleUrl>
+      <description>日文原名：亀十 浅草
+類型：food｜行程歸屬：Day 3（1/22 五）｜區域：淺草｜分類：甜點／小吃
+標籤：🍡 淺草必吃小吃
+說明：雷門對面・排隊名店
+備註：淺草寺必吃小吃：東京三大銅鑼燒名店（紅豆／白豆餡）。
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E4%BA%80%E5%8D%81+%E6%B5%85%E8%8D%89</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>亀十 浅草</value>
+        </Data>
+        <Data name="類型">
+          <value>food</value>
+        </Data>
+        <Data name="行程天數">
+          <value>Day 3（1/22 五）</value>
+        </Data>
+        <Data name="區域">
+          <value>淺草</value>
+        </Data>
+        <Data name="分類">
+          <value>甜點／小吃</value>
+        </Data>
+        <Data name="備註">
+          <value>淺草寺必吃小吃：東京三大銅鑼燒名店（紅豆／白豆餡）。</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=%E4%BA%80%E5%8D%81+%E6%B5%85%E8%8D%89</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>139.796600,35.711300,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>台場海濱公園・彩虹大橋＆自由女神像</name>
+      <styleUrl>#style-d3</styleUrl>
+      <description>日文原名：お台場海浜公園・自由の女神像
+類型：spot｜行程歸屬：Day 3（1/22 五）｜區域：台場｜分類：海景／地標
+標籤：⭐ 冬季夕陽絕景
+說明：15:10 抵達台場散步拍照
+備註：水上巴士抵達後漫步海濱公園，同框拍攝自由女神像、彩虹大橋與東京灣夕陽。
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E3%81%8A%E5%8F%B0%E5%A0%B4%E6%B5%B7%E6%B5%9C%E5%85%AC%E5%9C%92+%E8%87%AA%E7%94%B1%E3%81%AE%E5%A5%B3%E7%A5%9E%E5%83%8F</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>お台場海浜公園・自由の女神像</value>
+        </Data>
+        <Data name="類型">
+          <value>spot</value>
+        </Data>
+        <Data name="行程天數">
+          <value>Day 3（1/22 五）</value>
+        </Data>
+        <Data name="區域">
+          <value>台場</value>
+        </Data>
+        <Data name="分類">
+          <value>海景／地標</value>
+        </Data>
+        <Data name="備註">
+          <value>水上巴士抵達後漫步海濱公園，同框拍攝自由女神像、彩虹大橋與東京灣夕陽。</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=%E3%81%8A%E5%8F%B0%E5%A0%B4%E6%B5%B7%E6%B5%9C%E5%85%AC%E5%9C%92+%E8%87%AA%E7%94%B1%E3%81%AE%E5%A5%B3%E7%A5%9E%E5%83%8F</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>139.772000,35.629000,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>DiverCity Tokyo Plaza（獨角獸鋼彈＆哆啦A夢未來百貨）</name>
+      <styleUrl>#style-d3</styleUrl>
+      <description>日文原名：ダイバーシティ東京 プラザ
+類型：spot｜行程歸屬：Day 3（1/22 五）｜區域：台場｜分類：購物／體驗
+標籤：⭐ 室內好逛
+說明：獨角獸鋼彈燈光秀＋全球首家哆啦A夢未來百貨
+備註：GU／UNIQLO 爸媽可逛、鋼彈基地＆前方獨角獸鋼彈燈光秀；全球第一家「哆啦A夢未來百貨」可體驗竹蜻蜓、任意門、空氣砲。2F 有美食廣場、3F 有鋼彈主題餐。
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E3%83%80%E3%82%A4%E3%83%90%E3%83%BC%E3%82%B7%E3%83%86%E3%82%A3%E6%9D%B1%E4%BA%AC+%E3%83%97%E3%83%A9%E3%82%B6</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>ダイバーシティ東京 プラザ</value>
+        </Data>
+        <Data name="類型">
+          <value>spot</value>
+        </Data>
+        <Data name="行程天數">
+          <value>Day 3（1/22 五）</value>
+        </Data>
+        <Data name="區域">
+          <value>台場</value>
+        </Data>
+        <Data name="分類">
+          <value>購物／體驗</value>
+        </Data>
+        <Data name="備註">
+          <value>GU／UNIQLO 爸媽可逛、鋼彈基地＆前方獨角獸鋼彈燈光秀；全球第一家「哆啦A夢未來百貨」可體驗竹蜻蜓、任意門、空氣砲。2F 有美食廣場、3F 有鋼彈主題餐。</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=%E3%83%80%E3%82%A4%E3%83%90%E3%83%BC%E3%82%B7%E3%83%86%E3%82%A3%E6%9D%B1%E4%BA%AC+%E3%83%97%E3%83%A9%E3%82%B6</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>139.775500,35.625200,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>AQUA CiTY 台場</name>
+      <styleUrl>#style-d3</styleUrl>
+      <description>日文原名：アクアシティお台場
+類型：spot｜行程歸屬：Day 3（1/22 五）｜區域：台場｜分類：購物／餐飲
+標籤：⭐ 室內好逛
+說明：晚餐＆逛街主力（5F 拉麵／6F 壽司＆大阪燒）
+備註：5F「台場一丁目商店街」有札幌 MISONO（必吃豪華伊勢海老味噌拉麵）；6F 有「東京壽司街」與「鶴橋風月」大阪燒。19:00 搭百合海鷗號或臨海線直通埼京線返新宿。
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E3%82%A2%E3%82%AF%E3%82%A2%E3%82%B7%E3%83%86%E3%82%A3%E3%81%8A%E5%8F%B0%E5%A0%B4</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>アクアシティお台場</value>
+        </Data>
+        <Data name="類型">
+          <value>spot</value>
+        </Data>
+        <Data name="行程天數">
+          <value>Day 3（1/22 五）</value>
+        </Data>
+        <Data name="區域">
+          <value>台場</value>
+        </Data>
+        <Data name="分類">
+          <value>購物／餐飲</value>
+        </Data>
+        <Data name="備註">
+          <value>5F「台場一丁目商店街」有札幌 MISONO（必吃豪華伊勢海老味噌拉麵）；6F 有「東京壽司街」與「鶴橋風月」大阪燒。19:00 搭百合海鷗號或臨海線直通埼京線返新宿。</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=%E3%82%A2%E3%82%AF%E3%82%A2%E3%82%B7%E3%83%86%E3%82%A3%E3%81%8A%E5%8F%B0%E5%A0%B4</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>139.771400,35.627500,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>🍽️ Bills 台場（DECKS 3F）＆章魚燒博物館</name>
+      <styleUrl>#style-d3</styleUrl>
+      <description>日文原名：bills お台場・DECKS東京ビーチ
+類型：food｜行程歸屬：Day 3（1/22 五）｜區域：台場｜分類：甜點／小吃
+標籤：🍡 台場海景鬆餅
+說明：DECKS Tokyo Beach 3F
+備註：世界最好吃鬆餅的東京海景版！同棟 DECKS 2F 有多家和洋定食咖啡廳，3F 另有「台場章魚燒博物館」匯集大阪五大名店。
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=bills+%E3%81%8A%E5%8F%B0%E5%A0%B4</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>bills お台場・DECKS東京ビーチ</value>
+        </Data>
+        <Data name="類型">
+          <value>food</value>
+        </Data>
+        <Data name="行程天數">
+          <value>Day 3（1/22 五）</value>
+        </Data>
+        <Data name="區域">
+          <value>台場</value>
+        </Data>
+        <Data name="分類">
+          <value>甜點／小吃</value>
+        </Data>
+        <Data name="備註">
+          <value>世界最好吃鬆餅的東京海景版！同棟 DECKS 2F 有多家和洋定食咖啡廳，3F 另有「台場章魚燒博物館」匯集大阪五大名店。</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=bills+%E3%81%8A%E5%8F%B0%E5%A0%B4</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>139.775400,35.629000,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>🍽️ Eggs 'n Things 台場（AQUA CiTY 2F）</name>
+      <styleUrl>#style-d3</styleUrl>
+      <description>日文原名：Eggs 'n Things お台場店
+類型：food｜行程歸屬：Day 3（1/22 五）｜區域：台場｜分類：甜點／小吃
+標籤：🍡 台場甜點
+說明：AQUA CiTY 台場 2F
+備註：夏威夷風招牌火山鮮奶油鬆餅。
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=Eggs+%27n+Things+%E3%81%8A%E5%8F%B0%E5%A0%B4%E5%BA%97</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>Eggs 'n Things お台場店</value>
+        </Data>
+        <Data name="類型">
+          <value>food</value>
+        </Data>
+        <Data name="行程天數">
+          <value>Day 3（1/22 五）</value>
+        </Data>
+        <Data name="區域">
+          <value>台場</value>
+        </Data>
+        <Data name="分類">
+          <value>甜點／小吃</value>
+        </Data>
+        <Data name="備註">
+          <value>夏威夷風招牌火山鮮奶油鬆餅。</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=Eggs+%27n+Things+%E3%81%8A%E5%8F%B0%E5%A0%B4%E5%BA%97</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>139.771700,35.627700,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>🍽️ 平城苑 台場（AQUA CiTY・可預訂）</name>
+      <styleUrl>#style-d3</styleUrl>
+      <description>日文原名：焼肉 平城苑 アクアシティお台場店
+類型：food｜行程歸屬：Day 3（1/22 五）｜區域：台場｜分類：晚餐選項
+標籤：🍽️ 台場晚餐
+說明：17:00–18:30 台場晚餐首選・可預訂
+備註：A5 和牛燒肉（可預訂）；若想換口味，同棟 5F 有札幌 MISONO 龍蝦拉麵、6F 有東京壽司街與鶴橋風月大阪燒。
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E5%B9%B3%E5%9F%8E%E8%8B%91+%E3%82%A2%E3%82%AF%E3%82%A2%E3%82%B7%E3%83%86%E3%82%A3%E3%81%8A%E5%8F%B0%E5%A0%B4</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>焼肉 平城苑 アクアシティお台場店</value>
+        </Data>
+        <Data name="類型">
+          <value>food</value>
+        </Data>
+        <Data name="行程天數">
+          <value>Day 3（1/22 五）</value>
+        </Data>
+        <Data name="區域">
+          <value>台場</value>
+        </Data>
+        <Data name="分類">
+          <value>晚餐選項</value>
+        </Data>
+        <Data name="備註">
+          <value>A5 和牛燒肉（可預訂）；若想換口味，同棟 5F 有札幌 MISONO 龍蝦拉麵、6F 有東京壽司街與鶴橋風月大阪燒。</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=%E5%B9%B3%E5%9F%8E%E8%8B%91+%E3%82%A2%E3%82%AF%E3%82%A2%E3%82%B7%E3%83%86%E3%82%A3%E3%81%8A%E5%8F%B0%E5%A0%B4</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>139.771100,35.627400,0</coordinates>
+      </Point>
+    </Placemark>
+  </Document>
+</kml>
