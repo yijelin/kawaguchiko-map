@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>河口湖行程景點地圖預覽</title>
+  <title>河口湖冬季行程地圖（2027/1/23–1/25）</title>
   <link
     rel="stylesheet"
     href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
@@ -18,9 +18,7 @@
       --muted: #64748b;
       --border: #e2e8f0;
       --blue: #1a73e8;
-      --green: #2e7d32;
-      --red: #d32f2f;
-      --purple: #7b1fa2;
+      --navy: #162f54;
     }
 
     * { box-sizing: border-box; }
@@ -35,8 +33,8 @@
     }
 
     .sidebar {
-      width: 370px;
-      max-width: 42vw;
+      width: 400px;
+      max-width: 44vw;
       background: var(--panel);
       border-right: 1px solid var(--border);
       display: flex;
@@ -46,41 +44,75 @@
     }
 
     .header {
-      padding: 16px 18px 12px;
-      border-bottom: 1px solid var(--border);
+      padding: 14px 16px 10px;
+      background: linear-gradient(135deg, #162f54 0%, #244b7a 100%);
+      color: #ffffff;
     }
     .header h1 {
-      margin: 0 0 4px;
-      font-size: 18px;
+      margin: 0 0 3px;
+      font-size: 17px;
       font-weight: 700;
+      letter-spacing: 0.3px;
     }
     .header p {
       margin: 0;
+      font-size: 12px;
+      color: #dbeafe;
+      line-height: 1.4;
+    }
+
+    /* Sidebar Main Tabs */
+    .tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      background: #f1f5f9;
+      padding: 6px 10px 0;
+      gap: 6px;
+    }
+    .tab-btn {
+      flex: 1;
+      border: 1px solid transparent;
+      border-bottom: none;
+      background: transparent;
+      color: #475569;
       font-size: 12.5px;
-      color: var(--muted);
+      font-weight: 700;
+      padding: 7px 8px;
+      border-radius: 8px 8px 0 0;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tab-btn.active {
+      background: #ffffff;
+      color: #0f172a;
+      border-color: var(--border);
+      margin-bottom: -1px;
     }
 
     .controls {
-      padding: 10px 16px;
+      padding: 9px 12px;
       border-bottom: 1px solid var(--border);
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
+      background: #ffffff;
     }
     .view-buttons {
       display: flex;
-      gap: 6px;
+      gap: 5px;
+      flex-wrap: wrap;
     }
     .btn {
       flex: 1;
       border: 1px solid var(--border);
       background: #f1f5f9;
       color: var(--text);
-      border-radius: 8px;
-      padding: 7px 10px;
-      font-size: 12.5px;
+      border-radius: 7px;
+      padding: 5.5px 8px;
+      font-size: 12px;
       font-weight: 600;
       cursor: pointer;
+      white-space: nowrap;
       transition: all 0.15s ease;
     }
     .btn:hover { background: #e2e8f0; }
@@ -90,42 +122,76 @@
       border-color: #0f172a;
     }
 
+    .day-pills {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .day-btn {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .day-btn:hover { background: #f1f5f9; }
+    .day-btn.active {
+      background: #1d4ed8;
+      color: #ffffff;
+      border-color: #1d4ed8;
+    }
+    .day-btn.exclude-btn.active {
+      background: #b91c1c;
+      border-color: #b91c1c;
+    }
+    .day-btn.rec-btn.active {
+      background: #15803d;
+      border-color: #15803d;
+    }
+
     .filters {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 5px;
     }
     .chip {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      padding: 4px 9px;
+      gap: 4px;
+      padding: 3px 8px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: #fff;
-      font-size: 12px;
+      font-size: 11.5px;
       cursor: pointer;
       user-select: none;
       transition: opacity 0.15s ease;
     }
-    .chip.off { opacity: 0.4; }
+    .chip.off { opacity: 0.38; }
     .dot {
-      width: 9px;
-      height: 9px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
       display: inline-block;
+      flex-shrink: 0;
     }
 
-    .list {
+    .panel-body {
       flex: 1;
       overflow-y: auto;
-      padding: 10px 12px 18px;
+      padding: 8px 11px 18px;
     }
+    .hidden { display: none !important; }
+
     .region-title {
       font-size: 12px;
       font-weight: 700;
       color: var(--muted);
-      margin: 12px 6px 6px;
+      margin: 11px 4px 6px;
       display: flex;
       align-items: center;
       gap: 6px;
@@ -133,13 +199,18 @@
     .region-title:first-child { margin-top: 2px; }
 
     .card {
-      padding: 10px 12px;
+      padding: 9px 11px;
       border: 1px solid var(--border);
       border-radius: 10px;
-      margin-bottom: 8px;
+      margin-bottom: 7px;
       background: #fff;
       cursor: pointer;
-      transition: border-color 0.15s, box-shadow 0.15s, transform 0.1s;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .card.is-excluded {
+      background: #fafafa;
+      border-style: dashed;
+      border-color: #fca5a5;
     }
     .card:hover {
       border-color: #94a3b8;
@@ -147,7 +218,7 @@
     }
     .card.active {
       border-color: #0f172a;
-      box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.08);
+      box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.1);
     }
     .card-top {
       display: flex;
@@ -156,8 +227,8 @@
     }
     .badge {
       flex-shrink: 0;
-      width: 22px;
-      height: 22px;
+      width: 23px;
+      height: 23px;
       border-radius: 50%;
       color: #fff;
       font-size: 11.5px;
@@ -167,24 +238,68 @@
       justify-content: center;
       margin-top: 1px;
     }
+    .badge.booking-badge {
+      border-radius: 6px;
+    }
     .card-name {
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
       line-height: 1.3;
     }
     .card-jp {
-      font-size: 11.5px;
+      font-size: 11px;
       color: var(--muted);
-      margin-top: 2px;
+      margin-top: 1px;
     }
+
+    /* Status & Day Pills inside Cards / Popups */
+    .meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 5px;
+    }
+    .pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1.5px 6px;
+      border-radius: 5px;
+      line-height: 1.3;
+    }
+    .pill-star    { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .pill-ok      { background: #e0f2fe; color: #075985; border: 1px solid #7dd3fc; }
+    .pill-warn    { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .pill-bad     { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .pill-anchor  { background: #ffedd5; color: #9a3412; border: 1px solid #fdba74; }
+    .pill-day     { background: #ede9fe; color: #5b21b6; border: 1px solid #c4b5fd; }
+    .pill-exclude { background: #f1f5f9; color: #991b1b; border: 1px dashed #f87171; }
+
+    .overlap-box {
+      margin-top: 5px;
+      font-size: 11.5px;
+      line-height: 1.4;
+      background: #fffbeb;
+      border-left: 3px solid #f59e0b;
+      color: #78350f;
+      padding: 4px 7px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+    .overlap-box.is-bad {
+      background: #fef2f2;
+      border-left-color: #dc2626;
+      color: #991b1b;
+    }
+
     .card-note {
       font-size: 12px;
       color: #334155;
-      margin-top: 6px;
+      margin-top: 5px;
       line-height: 1.45;
     }
     .card-actions {
-      margin-top: 7px;
+      margin-top: 6px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -203,11 +318,85 @@
     }
     .gmaps-link:hover { text-decoration: underline; }
 
+    /* Itinerary Tab Styles */
+    .itin-day {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 10px;
+      background: #ffffff;
+    }
+    .itin-head {
+      background: #162f54;
+      color: #ffffff;
+      padding: 8px 11px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+    .itin-head.wknd { background: #7a2346; }
+    .itin-head-title {
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .itin-show-btn {
+      background: #fbbf24;
+      color: #111827;
+      border: none;
+      border-radius: 5px;
+      padding: 3px 7px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .itin-show-btn:hover { background: #f59e0b; }
+    .itin-list {
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .itin-step {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      font-size: 12px;
+      line-height: 1.42;
+      padding: 4px 6px;
+      border-radius: 6px;
+      transition: background 0.15s;
+    }
+    .itin-step.clickable { cursor: pointer; }
+    .itin-step.clickable:hover { background: #eff6ff; }
+    .itin-time {
+      font-weight: 800;
+      color: #162f54;
+      white-space: nowrap;
+      min-width: 72px;
+      font-variant-numeric: tabular-nums;
+    }
+    .itin-spot-link {
+      color: #1d4ed8;
+      font-weight: 700;
+      text-decoration: underline;
+      text-decoration-color: rgba(29, 78, 216, 0.35);
+    }
+    .itin-tip {
+      font-size: 11.5px;
+      color: #475569;
+      background: #f8fafc;
+      border-top: 1px dashed #cbd5e1;
+      padding: 6px 10px;
+    }
+
     #map {
       flex: 1;
       height: 100vh;
     }
 
+    /* Map Pins */
     .pin-marker {
       width: 28px;
       height: 28px;
@@ -220,34 +409,60 @@
       justify-content: center;
       border: 2.5px solid #ffffff;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+      position: relative;
+    }
+    .pin-marker.pin-booking {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 2.5px solid #fef3c7;
+      font-size: 14px;
+      box-shadow: 0 3px 8px rgba(180, 83, 9, 0.48);
+    }
+    .pin-marker.pin-excluded {
+      opacity: 0.62;
+      border: 2px dashed #ffffff;
+      filter: grayscale(35%);
+    }
+    .pin-x {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #dc2626;
+      color: #ffffff;
+      font-size: 9px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid #ffffff;
     }
 
     .popup-wrap {
-      min-width: 220px;
+      min-width: 245px;
+      max-width: 290px;
       font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", sans-serif;
     }
     .popup-title {
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 700;
       margin-bottom: 2px;
     }
     .popup-jp {
-      font-size: 11.5px;
+      font-size: 11px;
       color: #64748b;
-      margin-bottom: 6px;
-    }
-    .popup-meta {
-      font-size: 12px;
-      margin-bottom: 6px;
-      color: #334155;
+      margin-bottom: 5px;
     }
     .popup-note {
-      font-size: 12.5px;
+      font-size: 12px;
       line-height: 1.45;
       background: #f8fafc;
       border-left: 3px solid #94a3b8;
       padding: 6px 8px;
-      margin-bottom: 8px;
+      margin: 6px 0 8px;
       border-radius: 4px;
     }
     .popup-btn {
@@ -257,13 +472,13 @@
       text-decoration: none;
       font-size: 12px;
       font-weight: 600;
-      padding: 6px 10px;
+      padding: 5.5px 10px;
       border-radius: 6px;
     }
     .popup-btn:hover { background: #1557b0; }
 
     .drive-pill {
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       color: #0f172a;
       border: 1.5px solid #475569;
       border-radius: 999px;
@@ -291,28 +506,92 @@
 
     @media (max-width: 768px) {
       body { flex-direction: column-reverse; }
-      .sidebar { width: 100%; max-width: 100%; height: 46vh; border-right: none; border-top: 1px solid var(--border); }
-      #map { height: 54vh; }
+      .sidebar { width: 100%; max-width: 100%; height: 48vh; border-right: none; border-top: 1px solid var(--border); }
+      #map { height: 52vh; }
     }
   </style>
 </head>
 <body>
   <aside class="sidebar">
     <div class="header">
-      <h1>河口湖行程景點地圖（16 點）</h1>
-      <p>點擊任一景點可定位並跳轉 Google Maps；點分區標籤可開關圖層</p>
+      <h1>河口湖冬季行程地圖（20 點）</h1>
+      <p>2027/1/23–1/25｜含 1 月冬季評估、兩晚住宿、租還車與冬花火動線</p>
     </div>
-    <div class="controls">
-      <div class="view-buttons">
-        <button id="btn-core" class="btn active" type="button">河口湖＆朝霧（15 點）</button>
-        <button id="btn-all" class="btn" type="button">全部含海蒂村（16 點）</button>
-      </div>
-      <div class="view-buttons">
-        <button id="btn-routes" class="btn active" type="button">🚗 顯示開車時間：開</button>
-      </div>
-      <div id="filters" class="filters"></div>
+
+    <div class="tabs">
+      <button id="tab-spots" class="tab-btn active" type="button">📍 景點＆冬季評估</button>
+      <button id="tab-itin" class="tab-btn" type="button">📅 3天2夜最佳行程</button>
     </div>
-    <div id="spot-list" class="list"></div>
+
+    <div id="spots-panel" style="display:flex; flex-direction:column; flex:1; overflow:hidden;">
+      <div class="controls">
+        <div class="day-pills">
+          <button class="day-btn active" data-mode="all" type="button">全部</button>
+          <button class="day-btn rec-btn" data-mode="rec" type="button">✅ 只看推薦</button>
+          <button class="day-btn" data-mode="D1" type="button">D1 (1/23)</button>
+          <button class="day-btn" data-mode="D2" type="button">D2 (1/24)</button>
+          <button class="day-btn" data-mode="D3" type="button">D3 (1/25)</button>
+          <button class="day-btn exclude-btn" data-mode="exclude" type="button">❌ 建議排除</button>
+        </div>
+        <div class="view-buttons">
+          <button id="btn-core" class="btn active" type="button">河口湖＆朝霧（19 點）</button>
+          <button id="btn-all" class="btn" type="button">全部含海蒂村（20 點）</button>
+          <button id="btn-routes" class="btn active" type="button">🚗 車程：開</button>
+        </div>
+        <div id="filters" class="filters"></div>
+      </div>
+      <div id="spot-list" class="panel-body"></div>
+    </div>
+
+    <div id="itin-panel" class="panel-body hidden">
+      <div class="itin-day">
+        <div class="itin-head wknd">
+          <div class="itin-head-title">Day 1｜1/23（六）抵達・取車・冬花火</div>
+          <button class="itin-show-btn" type="button" onclick="applyDayMode('D1')">地圖看 D1</button>
+        </div>
+        <div class="itin-list">
+          <div class="itin-step clickable" onclick="focusSpot(3)"><span class="itin-time">10:00</span><div>抵 <span class="itin-spot-link">#3 河口湖站</span>，寄放行李</div></div>
+          <div class="itin-step clickable" onclick="focusSpot(1)"><span class="itin-time">10:20–12:30</span><div>步行至湖畔：遊覽船「天晴號」＋ <span class="itin-spot-link">#1 河口湖纜車</span> ＆ <span class="itin-spot-link">#2 天上山公園</span>（視週六排隊與風勢調整）</div></div>
+          <div class="itin-step clickable" onclick="focusSpot(3)"><span class="itin-time">12:30–13:45</span><div><span class="itin-spot-link">#3 河口湖站</span> 周邊午餐（餺飥麵），取回行李</div></div>
+          <div class="itin-step clickable" onclick="focusSpot(17)"><span class="itin-time">14:00</span><div><span class="itin-spot-link">#17 ニッポンレンタカー</span> 取車（<strong>務必配雪胎</strong>）</div></div>
+          <div class="itin-step clickable" onclick="focusSpot(4)"><span class="itin-time">14:30–16:45</span><div><span class="itin-spot-link">#4 音樂與森林美術館</span>（室內抗寒首選；備案：<span class="itin-spot-link" onclick="event.stopPropagation();focusSpot(5)">#5 富士山世界遺產中心</span>）</div></div>
+          <div class="itin-step clickable" onclick="focusSpot(18)"><span class="itin-time">17:00</span><div>入住 <span class="itin-spot-link">#18 富士晴 House B棟</span>（旁有大超市補給晚餐）</div></div>
+          <div class="itin-step clickable" onclick="focusSpot(19)"><span class="itin-time">20:00–20:20</span><div>天氣好前往 <span class="itin-spot-link">#19 大池公園</span> 看冬花火（建議 19:30 出發、零下重裝保暖）</div></div>
+        </div>
+        <div class="itin-tip">⚠ 富士晴 House 退房後務必通知房東！</div>
+      </div>
+
+      <div class="itin-day">
+        <div class="itin-head wknd">
+          <div class="itin-head-title">Day 2｜1/24（日）西湖・風穴・朝霧高原</div>
+          <button class="itin-show-btn" type="button" onclick="applyDayMode('D2')">地圖看 D2</button>
+        </div>
+        <div class="itin-list">
+          <div class="itin-step clickable" onclick="focusSpot(18)"><span class="itin-time">08:30</span><div><span class="itin-spot-link">#18 富士晴 House</span> 退房出發（往西車程 20 分）</div></div>
+          <div class="itin-step clickable" onclick="focusSpot(7)"><span class="itin-time">09:00–10:30</span><div><span class="itin-spot-link">#7 西湖療癒之里根場</span>（⭐冬季必去合掌村＋雪山展望台）</div></div>
+          <div class="itin-step clickable" onclick="focusSpot(9)"><span class="itin-time">10:40–11:25</span><div><span class="itin-spot-link">#9 富岳風穴</span>（平緩好走看冰柱，取代 #8 鳴澤冰穴）</div></div>
+          <div class="itin-step clickable" onclick="focusSpot(13)"><span class="itin-time">11:45–12:45</span><div><span class="itin-spot-link">#13 道の駅 朝霧高原</span>（正面富士山＋午餐＆牛乳霜淇淋）</div></div>
+          <div class="itin-step clickable" onclick="focusSpot(15)"><span class="itin-time">13:00–15:15</span><div>朝霧牧場二選一：首推 <span class="itin-spot-link">#15 富士牛奶樂園</span>（1 月溫室採草莓需預約）或 <span class="itin-spot-link" onclick="event.stopPropagation();focusSpot(14)">#14 馬飼野牧場</span></div></div>
+          <div class="itin-step clickable" onclick="focusSpot(10)"><span class="itin-time">15:15–16:30</span><div>開車返河口湖（約 50 分，可視需要順停 <span class="itin-spot-link">#10 道の駅 なるさわ</span>）</div></div>
+          <div class="itin-step clickable" onclick="focusSpot(20)"><span class="itin-time">16:30–20:20</span><div>入住 <span class="itin-spot-link">#20 ホテル美富士園</span> → 泡湯 → 18:00 飯店晚餐 → <strong>20:00 飯店內看冬花火</strong></div></div>
+        </div>
+      </div>
+
+      <div class="itin-day">
+        <div class="itin-head">
+          <div class="itin-head-title">Day 3｜1/25（一）富士吉田順光・14:00 還車</div>
+          <button class="itin-show-btn" type="button" onclick="applyDayMode('D3')">地圖看 D3</button>
+        </div>
+        <div class="itin-list">
+          <div class="itin-step clickable" onclick="focusSpot(20)"><span class="itin-time">08:45</span><div><span class="itin-spot-link">#20 美富士園</span> 早餐後退房出發（週一避開週末人潮）</div></div>
+          <div class="itin-step clickable" onclick="focusSpot(11)"><span class="itin-time">09:00–10:20</span><div><span class="itin-spot-link">#11 新倉山淺間公園</span>（⭐上午順光拍五重塔＋富士山；398 階注意防滑）</div></div>
+          <div class="itin-step clickable" onclick="focusSpot(12)"><span class="itin-time">10:30–11:15</span><div><span class="itin-spot-link">#12 北口本宮冨士淺間神社</span>（千年巨杉參道）</div></div>
+          <div class="itin-step clickable" onclick="focusSpot(5)"><span class="itin-time">11:30–12:20</span><div><span class="itin-spot-link">#5 富士山世界遺產中心</span>（室內順遊；或早點吃午餐）</div></div>
+          <div class="itin-step clickable" onclick="focusSpot(17)"><span class="itin-time">12:25–14:00</span><div>河口湖午餐 → 站前加油 → <strong>14:00 <span class="itin-spot-link">#17 ニッポンレンタカー</span> 還車</strong></div></div>
+        </div>
+        <div class="itin-tip">❌ 建議排除：#6 八木崎公園（無花）、#8 鳴澤冰穴（陡滑重複）、#16 海蒂村（無花且來回 2 小時）、#14/#15 擇一即可。</div>
+      </div>
+    </div>
   </aside>
 
   <main id="map"></main>
@@ -324,368 +603,314 @@
   ></script>
   <script>
     const REGION_COLORS = {
+      "預訂據點（住宿・租車・煙火）": "#b45309",
       "河口湖周邊": "#1a73e8",
       "西湖・鳴澤區": "#2e7d32",
       "富士吉田區": "#d32f2f",
       "朝霧高原區": "#e65100",
       "北杜市（遠程）": "#7b1fa2"
-    };
+};
 
     const SPOTS = [
       {
-        id: 1,
-        name: "河口湖纜車（富士山全景纜車 河口湖畔站）",
-        jp: "河口湖 富士山パノラマロープウェイ 河口湖畔駅",
-        region: "河口湖周邊",
-        category: "景點／交通",
-        lat: 35.50398,
-        lng: 138.77205,
-        note: "搭乘纜車上天上山公園的山下乘車處。",
-        url: "https://www.google.com/maps/search/?api=1&query=%E6%B2%B3%E5%8F%A3%E6%B9%96%20%E5%AF%8C%E5%A3%AB%E5%B1%B1%E3%83%91%E3%83%8E%E3%83%A9%E3%83%9E%E3%83%AD%E3%83%BC%E3%83%97%E3%82%A6%E3%82%A7%E3%82%A4"
+            "id": 1,
+            "name": "河口湖纜車（富士山全景纜車 河口湖畔站）",
+            "jp": "河口湖 富士山パノラマロープウェイ 河口湖畔駅",
+            "region": "河口湖周邊",
+            "category": "景點／交通",
+            "lat": 35.50398,
+            "lng": 138.77205,
+            "note": "3 分鐘直達天上山公園，旁邊即是遊覽船「天晴號」碼頭。冬季營業 9:30–16:30；週六上午常排 30–60 分且強風可能停駛，建議視現場人潮搭配遊覽船。",
+            "url": "https://www.google.com/maps/search/?api=1&query=%E6%B2%B3%E5%8F%A3%E6%B9%96%20%E5%AF%8C%E5%A3%AB%E5%B1%B1%E3%83%91%E3%83%8E%E3%83%A9%E3%83%9E%E3%83%AD%E3%83%BC%E3%83%97%E3%82%A6%E3%82%A7%E3%82%A4",
+            "winter": "⚠️ 冬季留意",
+            "dayPlan": "D1（1/23 六）",
+            "overlap": "步行順遊（與遊覽船碼頭相鄰）"
       },
       {
-        id: 2,
-        name: "天上山公園",
-        jp: "河口湖天上山公園",
-        region: "河口湖周邊",
-        category: "景點",
-        lat: 35.503611,
-        lng: 138.776662,
-        note: "位於富士山全景纜車山頂（富士見台站），可俯瞰河口湖與富士山。",
-        url: "https://www.google.com/maps/search/?api=1&query=%E6%B2%B3%E5%8F%A3%E6%B9%96%E5%A4%A9%E4%B8%8A%E5%B1%B1%E5%85%AC%E5%9C%92"
+            "id": 2,
+            "name": "天上山公園",
+            "jp": "河口湖天上山公園",
+            "region": "河口湖周邊",
+            "category": "景點",
+            "lat": 35.503611,
+            "lng": 138.776662,
+            "note": "富士山全景纜車山頂展望台，1 月晴天率高可俯瞰河口湖與雪白富士山全景。山頂風大且步道易結霜，務必穿防滑鞋與防風外套。",
+            "url": "https://www.google.com/maps/search/?api=1&query=%E6%B2%B3%E5%8F%A3%E6%B9%96%E5%A4%A9%E4%B8%8A%E5%B1%B1%E5%85%AC%E5%9C%92",
+            "winter": "⭐ 冬季大推",
+            "dayPlan": "D1（1/23 六）",
+            "overlap": "搭 #1 纜車直達"
       },
       {
-        id: 3,
-        name: "河口湖站",
-        jp: "河口湖駅",
-        region: "河口湖周邊",
-        category: "交通／餐飲",
-        lat: 35.4982,
-        lng: 138.7686,
-        note: "午餐；亦為河口湖主要交通樞紐與租車聚集區。",
-        url: "https://www.google.com/maps/search/?api=1&query=%E6%B2%B3%E5%8F%A3%E6%B9%96%E9%A7%85"
+            "id": 3,
+            "name": "河口湖站",
+            "jp": "河口湖駅",
+            "region": "河口湖周邊",
+            "category": "交通／餐飲",
+            "lat": 35.4982,
+            "lng": 138.7686,
+            "note": "D1 10:00 抵達寄放行李與午餐據點，周邊多餺飥麵與伴手禮店；步行 2 分即達ニッポンレンタカー取還車。",
+            "url": "https://www.google.com/maps/search/?api=1&query=%E6%B2%B3%E5%8F%A3%E6%B9%96%E9%A7%85",
+            "winter": "✅ 冬季適合",
+            "dayPlan": "D1・D3（交通）",
+            "overlap": "抵達／午餐／租還車樞紐"
       },
       {
-        id: 4,
-        name: "河口湖音樂與森林美術館",
-        jp: "河口湖音楽と森の美術館",
-        region: "河口湖周邊",
-        category: "美術館／博物館",
-        lat: 35.522201,
-        lng: 138.768759,
-        note: "位於河口湖北岸，歐風庭園與音樂盒展示。",
-        url: "https://www.google.com/maps/search/?api=1&query=%E6%B2%B3%E5%8F%A3%E6%B9%96%E9%9F%B3%E6%A5%BD%E3%81%A8%E6%A3%AE%E3%81%AE%E7%BE%8E%E8%A1%93%E9%A4%A8"
+            "id": 4,
+            "name": "河口湖音樂與森林美術館",
+            "jp": "河口湖音楽と森の美術館",
+            "region": "河口湖周邊",
+            "category": "美術館／博物館",
+            "lat": 35.522201,
+            "lng": 138.768759,
+            "note": "河口湖北岸歐風庭園、世界級自動演奏樂器與沙畫音樂劇。1 月雖無戶外玫瑰花，但核心為溫暖室內展演（冬季營業至 17:30，週六日一有開），適合 D1 取車後首站。",
+            "url": "https://www.google.com/maps/search/?api=1&query=%E6%B2%B3%E5%8F%A3%E6%B9%96%E9%9F%B3%E6%A5%BD%E3%81%A8%E6%A3%AE%E3%81%AE%E7%BE%8E%E8%A1%93%E9%A4%A8",
+            "winter": "✅ 冬季適合",
+            "dayPlan": "D1（1/23 六）",
+            "overlap": "室內抗寒首選（距車站車程 10 分）"
       },
       {
-        id: 5,
-        name: "富士山世界遺產中心（山梨館）",
-        jp: "山梨県立富士山世界遺産センター",
-        region: "河口湖周邊",
-        category: "美術館／博物館",
-        lat: 35.4858,
-        lng: 138.7708,
-        note: "山梨縣立本館，距離河口湖站車程約 5 分鐘（非靜岡館）。",
-        url: "https://www.google.com/maps/search/?api=1&query=%E5%B1%B1%E6%A2%A8%E7%9C%8C%E7%AB%8B%E5%AF%8C%E5%A3%AB%E5%B1%B1%E4%B8%96%E7%95%8C%E9%81%BA%E7%94%A3%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC"
+            "id": 5,
+            "name": "富士山世界遺產中心（山梨館）",
+            "jp": "山梨県立富士山世界遺産センター",
+            "region": "河口湖周邊",
+            "category": "美術館／博物館",
+            "lat": 35.4858,
+            "lng": 138.7708,
+            "note": "山梨縣立本館（非靜岡館），距河口湖站僅 5 分車程。全室內溫暖空間、富士山互動展示與室內觀景台，極佳的雨雪備案或 D3 還車前輕鬆補點。",
+            "url": "https://www.google.com/maps/search/?api=1&query=%E5%B1%B1%E6%A2%A8%E7%9C%8C%E7%AB%8B%E5%AF%8C%E5%A3%AB%E5%B1%B1%E4%B8%96%E7%95%8C%E9%81%BA%E7%94%A3%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC",
+            "winter": "✅ 冬季適合",
+            "dayPlan": "D3（1/25 一）",
+            "overlap": "室內備案／D3 順遊補點"
       },
       {
-        id: 6,
-        name: "八木崎公園",
-        jp: "八木崎公園",
-        region: "河口湖周邊",
-        category: "景點",
-        lat: 35.5117,
-        lng: 138.7548,
-        note: "位於河口湖南岸，適合散步賞花與欣賞湖景。",
-        url: "https://www.google.com/maps/search/?api=1&query=%E5%85%AB%E6%9C%A8%E5%B4%8E%E5%85%AC%E5%9C%92%20%E6%B2%B3%E5%8F%A3%E6%B9%96"
+            "id": 6,
+            "name": "八木崎公園",
+            "jp": "八木崎公園",
+            "region": "河口湖周邊",
+            "category": "景點",
+            "lat": 35.5117,
+            "lng": 138.7548,
+            "note": "主打 6–7 月薰衣草與秋楓的湖畔公園。1 月下旬無花可賞且湖畔冷風強，與第一晚看冬花火的 #19 大池公園僅隔 3 分鐘車程。",
+            "url": "https://www.google.com/maps/search/?api=1&query=%E5%85%AB%E6%9C%A8%E5%B4%8E%E5%85%AC%E5%9C%92%20%E6%B2%B3%E5%8F%A3%E6%B9%96",
+            "winter": "❌ 冬天不適合",
+            "dayPlan": "建議排除",
+            "overlap": "非花季且與 #19 大池公園重疊 → 建議排除"
       },
       {
-        id: 7,
-        name: "西湖療癒之里根場",
-        jp: "西湖いやしの里根場",
-        region: "西湖・鳴澤區",
-        category: "景點",
-        lat: 35.5050,
-        lng: 138.6615,
-        note: "大推薦！可走十分鐘接展望台，傳統茅草屋聚落與富士山合影名所。",
-        url: "https://www.google.com/maps/search/?api=1&query=%E8%A5%BF%E6%B9%96%E3%81%84%E3%82%84%E3%81%97%E3%81%AE%E9%87%8C%E6%A0%B9%E5%A0%B4"
+            "id": 7,
+            "name": "西湖療癒之里根場",
+            "jp": "西湖いやしの里根場",
+            "region": "西湖・鳴澤區",
+            "category": "景點",
+            "lat": 35.505,
+            "lng": 138.6615,
+            "note": "大推薦！傳統茅草合掌屋聚落配雪白富士山背景絕美，可走 10 分鐘接展望台。全年無休，冬季營業 9:30–16:30（提早關門），建議 D2 上午順光前往。",
+            "url": "https://www.google.com/maps/search/?api=1&query=%E8%A5%BF%E6%B9%96%E3%81%84%E3%82%84%E3%81%97%E3%81%AE%E9%87%8C%E6%A0%B9%E5%A0%B4",
+            "winter": "⭐ 冬季大推",
+            "dayPlan": "D2（1/24 日）",
+            "overlap": "D2 西線核心必去景點"
       },
       {
-        id: 8,
-        name: "鳴澤冰穴",
-        jp: "鳴沢氷穴",
-        region: "西湖・鳴澤區",
-        category: "景點",
-        lat: 35.47479,
-        lng: 138.66654,
-        note: "四歲以下不能進去；洞內階梯較陡且濕滑低溫，需注意安全與保暖。",
-        url: "https://www.google.com/maps/search/?api=1&query=%E9%B3%B4%E6%B2%A2%E6%B0%B7%E7%A9%B4"
+            "id": 8,
+            "name": "鳴澤冰穴",
+            "jp": "鳴沢氷穴",
+            "region": "西湖・鳴澤區",
+            "category": "景點",
+            "lat": 35.47479,
+            "lng": 138.66654,
+            "note": "環狀豎井型熔岩洞穴，四歲以下禁止進入；冬季洞內階梯陡峭濕滑極冷，帶家族老小風險較高。",
+            "url": "https://www.google.com/maps/search/?api=1&query=%E9%B3%B4%E6%B2%A2%E6%B0%B7%E7%A9%B4",
+            "winter": "⚠️ 冬季留意",
+            "dayPlan": "建議排除",
+            "overlap": "與 #9 富岳風穴重複（僅隔 3 分）→ 建議改去 #9 富岳風穴"
       },
       {
-        id: 9,
-        name: "富岳風穴",
-        jp: "富岳風穴",
-        region: "西湖・鳴澤區",
-        category: "景點",
-        lat: 35.477694,
-        lng: 138.657778,
-        note: "較好走也有冰柱；與鳴澤冰穴車程僅約 3 分鐘，適合一起安排。",
-        url: "https://www.google.com/maps/search/?api=1&query=%E5%AF%8C%E5%B2%B3%E9%A2%A8%E7%A9%B4"
+            "id": 9,
+            "name": "富岳風穴",
+            "jp": "富岳風穴",
+            "region": "西湖・鳴澤區",
+            "category": "景點",
+            "lat": 35.477694,
+            "lng": 138.657778,
+            "note": "橫向平緩熔岩洞穴，冬天同樣看得到天然冰柱，步道寬敞好走、小孩與長輩皆安全（距西湖根場車程僅 6 分）。",
+            "url": "https://www.google.com/maps/search/?api=1&query=%E5%AF%8C%E5%B2%B3%E9%A2%A8%E7%A9%B4",
+            "winter": "✅ 冬季適合",
+            "dayPlan": "D2（1/24 日）",
+            "overlap": "洞穴二選一首推（取代 #8 鳴澤冰穴）"
       },
       {
-        id: 10,
-        name: "道の駅 なるさわ（鳴澤道之驛）",
-        jp: "道の駅なるさわ",
-        region: "西湖・鳴澤區",
-        category: "休息站",
-        lat: 35.4779,
-        lng: 138.6920,
-        note: "公路休息站，適合中途補給、用餐、逛農特產與眺望富士山。",
-        url: "https://www.google.com/maps/search/?api=1&query=%E9%81%93%E3%81%AE%E9%A7%85%E3%81%AA%E3%82%8B%E3%81%95%E3%82%8F"
+            "id": 10,
+            "name": "道の駅 なるさわ（鳴澤道之驛）",
+            "jp": "道の駅なるさわ",
+            "region": "西湖・鳴澤區",
+            "category": "休息站",
+            "lat": 35.4779,
+            "lng": 138.692,
+            "note": "國道 139 號沿線休息站，適合 D2 下午從朝霧高原回河口湖途中順停上廁所、補給與買農特產。",
+            "url": "https://www.google.com/maps/search/?api=1&query=%E9%81%93%E3%81%AE%E9%A7%85%E3%81%AA%E3%82%8B%E3%81%95%E3%82%8F",
+            "winter": "✅ 冬季適合",
+            "dayPlan": "彈性／備案",
+            "overlap": "與 #13 朝霧休息站重複 → 僅當回程順路補給"
       },
       {
-        id: 11,
-        name: "新倉山淺間公園",
-        jp: "新倉山浅間公園",
-        region: "富士吉田區",
-        category: "景點",
-        lat: 35.501194,
-        lng: 138.801389,
-        note: "下午看富士山會背光，建議排在上午順光時前往（忠靈塔與富士山經典視角）。",
-        url: "https://www.google.com/maps/search/?api=1&query=%E6%96%B0%E5%80%89%E5%B1%B1%E6%B5%85%E9%96%93%E5%85%AC%E5%9C%92"
+            "id": 11,
+            "name": "新倉山淺間公園",
+            "jp": "新倉山浅間公園",
+            "region": "富士吉田區",
+            "category": "景點",
+            "lat": 35.501194,
+            "lng": 138.801389,
+            "note": "五重忠靈塔與雪白富士山經典明信片視角！下午背光務必排上午順光；排在 D3 週一上午可避開週末爆滿人潮。398 階冬天易結霜請穿防滑鞋。",
+            "url": "https://www.google.com/maps/search/?api=1&query=%E6%96%B0%E5%80%89%E5%B1%B1%E6%B5%85%E9%96%93%E5%85%AC%E5%9C%92",
+            "winter": "⭐ 冬季大推",
+            "dayPlan": "D3（1/25 一）",
+            "overlap": "D3 週一上午順光必去（避開週末人潮）"
       },
       {
-        id: 12,
-        name: "北口本宮冨士淺間神社",
-        jp: "北口本宮冨士浅間神社",
-        region: "富士吉田區",
-        category: "神社寺廟",
-        lat: 35.47075,
-        lng: 138.792417,
-        note: "富士山世界遺產構成資產之一，千年巨杉參道非常壯觀。",
-        url: "https://www.google.com/maps/search/?api=1&query=%E5%8C%97%E5%8F%A3%E6%9C%AC%E5%AE%AE%E5%86%A8%E5%A3%AB%E6%B5%85%E9%96%93%E7%A5%9E%E7%A4%BE"
+            "id": 12,
+            "name": "北口本宮冨士淺間神社",
+            "jp": "北口本宮冨士浅間神社",
+            "region": "富士吉田區",
+            "category": "神社寺廟",
+            "lat": 35.47075,
+            "lng": 138.792417,
+            "note": "富士山世界遺產構成資產，千年巨杉參道在冬季特別清幽莊嚴；距新倉山僅 8–10 分車程，D3 上午輕鬆順遊。",
+            "url": "https://www.google.com/maps/search/?api=1&query=%E5%8C%97%E5%8F%A3%E6%9C%AC%E5%AE%AE%E5%86%A8%E5%A3%AB%E6%B5%85%E9%96%93%E7%A5%9E%E7%A4%BE",
+            "winter": "✅ 冬季適合",
+            "dayPlan": "D3（1/25 一）",
+            "overlap": "D3 與 #11 新倉山順路串聯"
       },
       {
-        id: 13,
-        name: "道の駅 朝霧高原（朝霧高原道之驛）",
-        jp: "道の駅 朝霧高原",
-        region: "朝霧高原區",
-        category: "休息站",
-        lat: 35.41331,
-        lng: 138.59119,
-        note: "位於靜岡縣富士宮市國道 139 號沿線，距富岳風穴車程約 15 分鐘；可品嚐朝霧牛乳霜淇淋並近距離欣賞富士山。",
-        url: "https://www.google.com/maps/search/?api=1&query=%E9%81%93%E3%81%AE%E9%A7%85%20%E6%9C%9D%E9%9C%A7%E9%AB%98%E5%8E%9F"
+            "id": 13,
+            "name": "道の駅 朝霧高原（朝霧高原道之驛）",
+            "jp": "道の駅 朝霧高原",
+            "region": "朝霧高原區",
+            "category": "休息站",
+            "lat": 35.41331,
+            "lng": 138.59119,
+            "note": "國道 139 號沿線、距富岳風穴車程 17–20 分。1 月晴天近距離正對超震撼富士山，必吃濃郁朝霧牛乳霜淇淋，適合 D2 中午用餐休息。",
+            "url": "https://www.google.com/maps/search/?api=1&query=%E9%81%93%E3%81%AE%E9%A7%85%20%E6%9C%9D%E9%9C%A7%E9%AB%98%E5%8E%9F",
+            "winter": "⭐ 冬季大推",
+            "dayPlan": "D2（1/24 日）",
+            "overlap": "休息站首選（取代刻意逛 #10）"
       },
       {
-        id: 14,
-        name: "馬飼野牧場（まかいの牧場）",
-        jp: "まかいの牧場",
-        region: "朝霧高原區",
-        category: "景點",
-        lat: 35.337123,
-        lng: 138.583593,
-        note: "位於朝霧高原，距道の駅 朝霧高原車程約 10 分鐘；人氣親子牧場，有動物互動、富士山景觀盪鞦韆與鮮奶甜點。",
-        url: "https://www.google.com/maps/search/?api=1&query=%E3%81%BE%E3%81%8B%E3%81%84%E3%81%AE%E7%89%A7%E5%A0%B4"
+            "id": 14,
+            "name": "馬飼野牧場（まかいの牧場）",
+            "jp": "まかいの牧場",
+            "region": "朝霧高原區",
+            "category": "景點",
+            "lat": 35.337123,
+            "lng": 138.583593,
+            "note": "人氣親子牧場，有富士山景觀盪鞦韆、冬毛動物互動與暖火足湯（冬季週三休，1/24 週日有開）。高原風大較冷須注意保暖。",
+            "url": "https://www.google.com/maps/search/?api=1&query=%E3%81%BE%E3%81%8B%E3%81%84%E3%81%AE%E7%89%A7%E5%A0%B4",
+            "winter": "✅ 冬季適合",
+            "dayPlan": "D2（1/24 日）",
+            "overlap": "與 #15 牛奶樂園僅隔 3 分 → 二選一（偏動物＆盪鞦韆選本點）"
       },
       {
-        id: 15,
-        name: "富士牛奶樂園（富士ミルクランド）",
-        jp: "富士ミルクランド",
-        region: "朝霧高原區",
-        category: "景點",
-        lat: 35.340528,
-        lng: 138.593667,
-        note: "冬天可以採草莓；位於朝霧高原，距馬飼野牧場車程約 3 分鐘，有義式冰淇淋、動物互動與富士山草地景觀。",
-        url: "https://www.google.com/maps/search/?api=1&query=%E5%AF%8C%E5%A3%AB%E3%83%9F%E3%83%AB%E3%82%AF%E3%83%A9%E3%83%B3%E3%83%89"
+            "id": 15,
+            "name": "富士牛奶樂園（富士ミルクランド）",
+            "jp": "富士ミルクランド",
+            "region": "朝霧高原區",
+            "category": "景點",
+            "lat": 35.340528,
+            "lng": 138.593667,
+            "note": "12 月中～4 月冬季草莓季可採草莓（建議事前上網預約，溫室暖和小孩超愛！），另有義式冰淇淋與動物互動，距馬飼野牧場僅 3 分。",
+            "url": "https://www.google.com/maps/search/?api=1&query=%E5%AF%8C%E5%A3%AB%E3%83%9F%E3%83%AB%E3%82%AF%E3%83%A9%E3%83%B3%E3%83%89",
+            "winter": "⭐ 冬季大推",
+            "dayPlan": "D2（1/24 日）",
+            "overlap": "與 #14 馬飼野僅隔 3 分 → 二選一（想冬季採草莓首推本點）"
       },
       {
-        id: 16,
-        name: "海蒂村（Heidi's Village）",
-        jp: "山梨県立フラワーセンター ハイジの村",
-        region: "北杜市（遠程）",
-        category: "景點",
-        lat: 35.7808,
-        lng: 138.4645,
-        note: "位於山梨縣北杜市，距離河口湖車程約 1 小時，建議獨立安排半日或順遊清里／北杜方向。",
-        url: "https://www.google.com/maps/search/?api=1&query=%E5%B1%B1%E6%A2%A8%E7%9C%8C%E7%AB%8B%E3%83%95%E3%83%A9%E3%83%AF%E3%83%BC%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%20%E3%83%8F%E3%82%A4%E3%82%B8%E3%81%AE%E6%9D%91"
+            "id": 16,
+            "name": "海蒂村（Heidi's Village）",
+            "jp": "山梨県立フラワーセンター ハイジの村",
+            "region": "北杜市（遠程）",
+            "category": "景點",
+            "lat": 35.7808,
+            "lng": 138.4645,
+            "note": "主打春夏花海的歐風花卉村。1 月下旬屋外花壇全休眠（僅溫室有花，1–3 月免費入園），且距河口湖單程 1 小時，14:00 還車前來回拉車 2 小時極不划算。",
+            "url": "https://www.google.com/maps/search/?api=1&query=%E5%B1%B1%E6%A2%A8%E7%9C%8C%E7%AB%8B%E3%83%95%E3%83%A9%E3%83%AF%E3%83%BC%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%20%E3%83%8F%E3%82%A4%E3%82%B8%E3%81%AE%E6%9D%91",
+            "winter": "❌ 冬天不適合",
+            "dayPlan": "建議排除",
+            "overlap": "冬季非花季且太遠 → 建議排除（僅適合離開河口湖往松本移動日順路）"
+      },
+      {
+            "id": 17,
+            "name": "ニッポンレンタカー 河口湖駅前（租還車處）",
+            "jp": "ニッポンレンタカー 河口湖駅前営業所",
+            "region": "預訂據點（住宿・租車・煙火）",
+            "category": "租車據點",
+            "lat": 35.498538,
+            "lng": 138.770178,
+            "note": "預訂 D1（1/23）14:00 取車、D3（1/25）14:00 還車。地址：船津 3647-1（若現場已改名移転至「富士山河口湖営業所」船津 3706-7 亦僅隔約 80 公尺）。冬季務必確認配備雪胎！",
+            "url": "https://www.google.com/maps/search/?api=1&query=%E3%83%8B%E3%83%83%E3%83%9D%E3%83%B3%E3%83%AC%E3%83%B3%E3%82%BF%E3%82%AB%E3%83%BC%20%E6%B2%B3%E5%8F%A3%E6%B9%96%E9%A7%85%E5%89%8D",
+            "winter": "🚗 租還車據點",
+            "dayPlan": "D1・D3（取還車）",
+            "overlap": "D1 14:00 取車 ／ D3 14:00 還車"
+      },
+      {
+            "id": 18,
+            "name": "富士晴 House B棟（第 1 晚 Airbnb）",
+            "jp": "富士晴 GUEST HOUSE",
+            "region": "預訂據點（住宿・租車・煙火）",
+            "category": "住宿",
+            "lat": 35.504058,
+            "lng": 138.758398,
+            "note": "1/23（六）第 1 晚包棟住宿（船津 605-1），距河口湖站車程 3–5 分、旁有大超市方便採買；距大池公園僅約 500 公尺。⚠ 重要提醒：退房後務必通知房東！",
+            "url": "https://www.google.com/maps/search/?api=1&query=%E5%B1%B1%E6%A2%A8%E7%9C%8C%E5%8D%97%E9%83%BD%E7%95%99%E9%83%A1%E5%AF%8C%E5%A3%AB%E6%B2%B3%E5%8F%A3%E6%B9%96%E7%94%BA%E8%88%B9%E6%B4%A5605-1",
+            "winter": "🏨 預訂住宿",
+            "dayPlan": "D1（1/23 六）",
+            "overlap": "第 1 晚住宿（退房後要通知房東）"
+      },
+      {
+            "id": 19,
+            "name": "大池公園（河口湖冬花火主會場）",
+            "jp": "大池公園",
+            "region": "預訂據點（住宿・租車・煙火）",
+            "category": "煙火會場",
+            "lat": 35.507271,
+            "lng": 138.763144,
+            "note": "河口湖冬花火主會場，1/23（六）20:00–20:20 施放！距富士晴 House 車程僅 2–5 分（步行約 7 分）。冬季夜晚零下氣溫，建議 19:30 前出發並全副武裝保暖。",
+            "url": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E6%B1%A0%E5%85%AC%E5%9C%92%20%E6%B2%B3%E5%8F%A3%E6%B9%96",
+            "winter": "🎆 冬花火會場",
+            "dayPlan": "D1（1/23 六）",
+            "overlap": "D1 晚上 20:00 看煙火（取代 #6 八木崎公園）"
+      },
+      {
+            "id": 20,
+            "name": "ホテル美富士園（第 2 晚溫泉飯店）",
+            "jp": "ホテル美富士園",
+            "region": "預訂據點（住宿・租車・煙火）",
+            "category": "住宿",
+            "lat": 35.513215,
+            "lng": 138.773593,
+            "note": "1/24（日）第 2 晚湖景溫泉飯店（浅川 207，四人房 2 間＋雙人房 1 間），含飯店晚餐與隔日早餐。20:00 可直接在飯店內暖呼呼欣賞冬花火！建議 16:30 前入住泡湯。",
+            "url": "https://www.google.com/maps/search/?api=1&query=%E3%83%9B%E3%83%86%E3%83%AB%E7%BE%8E%E5%AF%8C%E5%A3%AB%E5%9C%92",
+            "winter": "🏨 預訂住宿",
+            "dayPlan": "D2（1/24 日）",
+            "overlap": "第 2 晚住宿（含晚餐＆早餐、飯店內看煙火）"
       }
-    ];
-
-    const map = L.map("map", { zoomControl: true }).setView([35.4982, 138.74], 12);
-
-    const gsiAttr = '<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener noreferrer">国土地理院</a>';
-
-    const baseLayers = {
-      "日本淡色地圖（國土地理院）": L.tileLayer(
-        "https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png",
-        {
-          minZoom: 5,
-          maxZoom: 18,
-          attribution: gsiAttr
-        }
-      ),
-      "日本標準地圖（國土地理院）": L.tileLayer(
-        "https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png",
-        {
-          minZoom: 5,
-          maxZoom: 18,
-          attribution: gsiAttr
-        }
-      ),
-      "日本空拍衛星圖（國土地理院）": L.tileLayer(
-        "https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/{z}/{x}/{y}.jpg",
-        {
-          minZoom: 5,
-          maxZoom: 18,
-          attribution: gsiAttr
-        }
-      )
-    };
-
-    baseLayers["日本淡色地圖（國土地理院）"].addTo(map);
-    L.control.layers(baseLayers, null, { position: "topright", collapsed: false }).addTo(map);
-
-    const activeRegions = new Set(Object.keys(REGION_COLORS));
-    const layerGroups = {};
-    const markers = {};
-
-    Object.keys(REGION_COLORS).forEach((region) => {
-      layerGroups[region] = L.layerGroup().addTo(map);
-    });
-
-    function createPinIcon(num, color) {
-      return L.divIcon({
-        className: "",
-        html: `<div class="pin-marker" style="background:${color};">${num}</div>`,
-        iconSize: [28, 28],
-        iconAnchor: [14, 14],
-        popupAnchor: [0, -14]
-      });
-    }
-
-    SPOTS.forEach((spot) => {
-      const color = REGION_COLORS[spot.region];
-      const marker = L.marker([spot.lat, spot.lng], {
-        icon: createPinIcon(spot.id, color)
-      });
-
-      marker.bindPopup(`
-        <div class="popup-wrap">
-          <div class="popup-title">${spot.id}. ${spot.name}</div>
-          <div class="popup-jp">${spot.jp}</div>
-          <div class="popup-meta"><strong>區域：</strong>${spot.region}　<strong>分類：</strong>${spot.category}</div>
-          <div class="popup-note" style="border-left-color:${color};">${spot.note}</div>
-          <a class="popup-btn" href="${spot.url}" target="_blank" rel="noopener noreferrer">在 Google Maps 開啟 ↗</a>
-        </div>
-      `, {
-        autoPan: true,
-        autoPanPaddingTopLeft: [40, 40],
-        autoPanPaddingBottomRight: [40, 40]
-      });
-
-      marker.on("click", () => highlightCard(spot.id));
-      marker.addTo(layerGroups[spot.region]);
-      markers[spot.id] = marker;
-    });
-
-    function highlightCard(id) {
-      document.querySelectorAll(".card").forEach((el) => {
-        el.classList.toggle("active", Number(el.dataset.id) === id);
-      });
-      const target = document.querySelector(`.card[data-id="${id}"]`);
-      if (target) target.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    }
-
-    function renderFilters() {
-      const container = document.getElementById("filters");
-      container.innerHTML = "";
-      Object.entries(REGION_COLORS).forEach(([region, color]) => {
-        const count = SPOTS.filter((s) => s.region === region).length;
-        const chip = document.createElement("button");
-        chip.type = "button";
-        chip.className = "chip" + (activeRegions.has(region) ? "" : " off");
-        chip.innerHTML = `<span class="dot" style="background:${color};"></span>${region} (${count})`;
-        chip.addEventListener("click", () => {
-          if (activeRegions.has(region)) {
-            activeRegions.delete(region);
-            map.removeLayer(layerGroups[region]);
-          } else {
-            activeRegions.add(region);
-            map.addLayer(layerGroups[region]);
-          }
-          renderFilters();
-          renderList();
-        });
-        container.appendChild(chip);
-      });
-    }
-
-    function renderList() {
-      const list = document.getElementById("spot-list");
-      list.innerHTML = "";
-      Object.entries(REGION_COLORS).forEach(([region, color]) => {
-        if (!activeRegions.has(region)) return;
-        const groupSpots = SPOTS.filter((s) => s.region === region);
-        const title = document.createElement("div");
-        title.className = "region-title";
-        title.innerHTML = `<span class="dot" style="background:${color};"></span>${region}（${groupSpots.length}）`;
-        list.appendChild(title);
-
-        groupSpots.forEach((spot) => {
-          const card = document.createElement("div");
-          card.className = "card";
-          card.dataset.id = spot.id;
-          card.innerHTML = `
-            <div class="card-top">
-              <div class="badge" style="background:${color};">${spot.id}</div>
-              <div>
-                <div class="card-name">${spot.name}</div>
-                <div class="card-jp">${spot.jp}</div>
-              </div>
-            </div>
-            <div class="card-note">${spot.note}</div>
-            <div class="card-actions">
-              <span class="tag">${spot.category}</span>
-              <a class="gmaps-link" href="${spot.url}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Google Maps ↗</a>
-            </div>
-          `;
-          card.addEventListener("click", () => {
-            highlightCard(spot.id);
-            map.stop();
-            map.setView([spot.lat, spot.lng], Math.max(map.getZoom(), 14), { animate: false });
-            markers[spot.id].openPopup();
-          });
-          list.appendChild(card);
-        });
-      });
-    }
-
-    function fitView(includeHokuto) {
-      const targetSpots = includeHokuto
-        ? SPOTS
-        : SPOTS.filter((s) => s.region !== "北杜市（遠程）");
-      const bounds = L.latLngBounds(targetSpots.map((s) => [s.lat, s.lng]));
-      map.fitBounds(bounds.pad(0.14));
-      document.getElementById("btn-core").classList.toggle("active", !includeHokuto);
-      document.getElementById("btn-all").classList.toggle("active", includeHokuto);
-    }
+];
 
     const DRIVE_ROUTES = [
       {
-        from: 6,
-        to: 10,
-        label: "15-20分",
-        time: "約 15–20 分鐘",
-        distance: "約 7.2 公里",
-        detail: "從河口湖南岸南下接國道 139 號往西至鳴澤道之驛。",
-        color: "#0f766e"
+        from: 17,
+        to: 4,
+        label: "10分",
+        time: "約 10 分鐘",
+        distance: "約 4.0 公里",
+        detail: "D1 14:00 取車後經河口湖大橋前往北岸音樂與森林美術館。",
+        color: "#1a73e8"
       },
       {
-        from: 6,
+        from: 18,
         to: 7,
-        label: "15-20分",
-        time: "約 15–20 分鐘",
-        distance: "約 10 公里",
-        detail: "經縣道 21 號沿湖往西前往西湖療癒之里根場。",
+        label: "20分",
+        time: "約 18–22 分鐘",
+        distance: "約 11 公里",
+        detail: "D2 早上從富士晴 House 出發，經縣道 21 號沿湖往西前往西湖療癒之里根場。",
         color: "#15803d"
       },
       {
@@ -712,16 +937,34 @@
         label: "10分",
         time: "約 10 分鐘",
         distance: "約 6.5 公里",
-        detail: "沿國道 139 號繼續往南即可抵達馬飼野牧場（旁 3–5 分即為 15 富士牛奶樂園）。",
+        detail: "沿國道 139 號繼續往南抵達馬飼野牧場（旁 3 分即為 #15 富士牛奶樂園）。",
         color: "#ea580c"
       },
       {
-        from: 3,
+        from: 14,
+        to: 15,
+        label: "3分",
+        time: "約 3 分鐘",
+        distance: "約 1.0 公里",
+        detail: "兩大朝霧牧場幾乎相鄰，建議二選一即可（冬天想採草莓推 #15）。",
+        color: "#ea580c"
+      },
+      {
+        from: 10,
+        to: 20,
+        label: "18-20分",
+        time: "約 18–20 分鐘",
+        distance: "約 10 公里",
+        detail: "D2 下午自朝霧高原回河口湖，經鳴澤道之驛接河口湖南岸／東岸至美富士園。",
+        color: "#0f766e"
+      },
+      {
+        from: 20,
         to: 11,
-        label: "6-8分",
-        time: "約 6–8 分鐘",
-        distance: "約 4.5 公里",
-        detail: "從河口湖站往東前往新倉山淺間公園停車場。",
+        label: "10分",
+        time: "約 10 分鐘",
+        distance: "約 4.8 公里",
+        detail: "D3 早上從美富士園出發往東前往新倉山淺間公園（週一上午順光）。",
         color: "#b91c1c"
       },
       {
@@ -734,78 +977,347 @@
         color: "#dc2626"
       },
       {
+        from: 12,
+        to: 5,
+        label: "10分",
+        time: "約 10 分鐘",
+        distance: "約 3.8 公里",
+        detail: "從北口淺間神社回河口湖方向，順路經富士山世界遺產中心（山梨館）再回站前還車。",
+        color: "#1d4ed8"
+      },
+      {
         from: 3,
         to: 16,
         label: "45-60分",
         time: "高速約 45–60 分鐘（一般道約 1.5 小時）",
         distance: "約 60 公里",
-        detail: "從河口湖 IC 走中央自動車道至韮崎／須玉 IC 下交流道前往海蒂村。",
+        detail: "海蒂村位於北杜市，單程需 1 小時且 1 月非花季，不建議在 14:00 還車前來回拉車。",
         color: "#7b1fa2"
       }
     ];
 
-    const spotById = Object.fromEntries(SPOTS.map((s) => [s.id, s]));
-    const driveRouteGroup = L.layerGroup().addTo(map);
+    const map = L.map("map", { zoomControl: true }).setView([35.4982, 138.74], 12);
+    const gsiAttr = '<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener noreferrer">国土地理院</a>';
+
+    const baseLayers = {
+      "日本淡色地圖（國土地理院）": L.tileLayer(
+        "https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png",
+        { minZoom: 5, maxZoom: 18, attribution: gsiAttr }
+      ),
+      "日本標準地圖（國土地理院）": L.tileLayer(
+        "https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png",
+        { minZoom: 5, maxZoom: 18, attribution: gsiAttr }
+      ),
+      "日本空拍衛星圖（國土地理院）": L.tileLayer(
+        "https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/{z}/{x}/{y}.jpg",
+        { minZoom: 5, maxZoom: 18, attribution: gsiAttr }
+      )
+    };
+    baseLayers["日本淡色地圖（國土地理院）"].addTo(map);
+    L.control.layers(baseLayers, null, { position: "topright", collapsed: false }).addTo(map);
+
+    const activeRegions = new Set(Object.keys(REGION_COLORS));
+    let activeDayMode = "all"; // all | rec | D1 | D2 | D3 | exclude
     let showDriveRoutes = true;
 
-    DRIVE_ROUTES.forEach((route) => {
-      const a = spotById[route.from];
-      const b = spotById[route.to];
-      if (!a || !b) return;
+    const spotLayerGroup = L.layerGroup().addTo(map);
+    const driveRouteGroup = L.layerGroup().addTo(map);
+    const markers = {};
 
-      const dirUrl = `https://www.google.com/maps/dir/?api=1&origin=${a.lat},${a.lng}&destination=${b.lat},${b.lng}&travelmode=driving`;
-      const popupHtml = `
+    function isBookingSpot(spot) {
+      return spot.region === "預訂據點（住宿・租車・煙火）";
+    }
+    function isExcludedSpot(spot) {
+      return (spot.dayPlan || "").includes("建議排除") || (spot.winter || "").includes("冬天不適合");
+    }
+    function getWinterPillClass(winter) {
+      if (!winter) return "pill-ok";
+      if (winter.includes("大推")) return "pill-star";
+      if (winter.includes("不適合")) return "pill-bad";
+      if (winter.includes("留意")) return "pill-warn";
+      if (winter.includes("住宿") || winter.includes("租還車") || winter.includes("煙火") || winter.includes("花火")) return "pill-anchor";
+      return "pill-ok";
+    }
+    function getPinEmoji(spot) {
+      if ((spot.winter || "").includes("住宿")) return "🏨";
+      if ((spot.winter || "").includes("租還車")) return "🚗";
+      if ((spot.winter || "").includes("煙火") || (spot.winter || "").includes("花火")) return "🎆";
+      return String(spot.id);
+    }
+
+    function matchesDayMode(spot) {
+      const dp = spot.dayPlan || "";
+      if (activeDayMode === "all") return true;
+      if (activeDayMode === "rec") return !isExcludedSpot(spot);
+      if (activeDayMode === "exclude") return isExcludedSpot(spot);
+      if (activeDayMode === "D1") return dp.includes("D1");
+      if (activeDayMode === "D2") return dp.includes("D2") || spot.id === 18 || spot.id === 10;
+      if (activeDayMode === "D3") return dp.includes("D3") || spot.id === 20;
+      return true;
+    }
+
+    function isSpotVisible(spot) {
+      return activeRegions.has(spot.region) && matchesDayMode(spot);
+    }
+
+    function createPinIcon(spot, color) {
+      const booking = isBookingSpot(spot);
+      const excluded = isExcludedSpot(spot);
+      const cls = "pin-marker" + (booking ? " pin-booking" : "") + (excluded ? " pin-excluded" : "");
+      const label = booking ? getPinEmoji(spot) : spot.id;
+      const xBadge = excluded ? '<span class="pin-x">✕</span>' : '';
+      const size = booking ? 32 : 28;
+      return L.divIcon({
+        className: "",
+        html: `<div class="${cls}" style="background:${color};">${label}${xBadge}</div>`,
+        iconSize: [size, size],
+        iconAnchor: [size / 2, size / 2],
+        popupAnchor: [0, -size / 2]
+      });
+    }
+
+    function buildPopupHtml(spot, color) {
+      const wCls = getWinterPillClass(spot.winter);
+      const dCls = isExcludedSpot(spot) ? "pill-exclude" : "pill-day";
+      const ovCls = isExcludedSpot(spot) ? "overlap-box is-bad" : "overlap-box";
+      return `
         <div class="popup-wrap">
-          <div class="popup-title">🚗 ${a.id}. ${a.name} ↔ ${b.id}. ${b.name}</div>
-          <div class="popup-meta"><strong>開車時間：</strong>${route.time}　<strong>距離：</strong>${route.distance}</div>
-          <div class="popup-note" style="border-left-color:${route.color};">${route.detail}</div>
-          <a class="popup-btn" href="${dirUrl}" target="_blank" rel="noopener noreferrer">開啟 Google Maps 路線導航 ↗</a>
+          <div class="popup-title">${spot.id}. ${spot.name}</div>
+          <div class="popup-jp">${spot.jp}</div>
+          <div class="meta-pills">
+            ${spot.winter ? `<span class="pill ${wCls}">${spot.winter}</span>` : ""}
+            ${spot.dayPlan ? `<span class="pill ${dCls}">${spot.dayPlan}</span>` : ""}
+          </div>
+          ${spot.overlap ? `<div class="${ovCls}">${spot.overlap}</div>` : ""}
+          <div class="popup-note" style="border-left-color:${color};">${spot.note}</div>
+          <a class="popup-btn" href="${spot.url}" target="_blank" rel="noopener noreferrer">在 Google Maps 開啟 ↗</a>
         </div>
       `;
+    }
 
-      const line = L.polyline(
-        [[a.lat, a.lng], [b.lat, b.lng]],
-        {
-          color: route.color,
-          weight: 2.5,
-          opacity: 0.72,
-          dashArray: "6, 7"
-        }
-      ).bindPopup(popupHtml);
+    const spotById = Object.fromEntries(SPOTS.map((s) => [s.id, s]));
 
-      const midLat = (a.lat + b.lat) / 2;
-      const midLng = (a.lng + b.lng) / 2;
-      const labelMarker = L.marker([midLat, midLng], {
-        icon: L.divIcon({
-          className: "drive-pill-wrap",
-          html: `<div class="drive-pill" style="border-color:${route.color};">${route.label}</div>`,
-          iconSize: [72, 20],
-          iconAnchor: [36, 10]
-        })
-      }).bindPopup(popupHtml);
-
-      line.addTo(driveRouteGroup);
-      labelMarker.addTo(driveRouteGroup);
+    SPOTS.forEach((spot) => {
+      const color = REGION_COLORS[spot.region] || "#475569";
+      const marker = L.marker([spot.lat, spot.lng], {
+        icon: createPinIcon(spot, color),
+        zIndexOffset: isBookingSpot(spot) ? 500 : (isExcludedSpot(spot) ? -100 : 100)
+      });
+      marker.bindPopup(buildPopupHtml(spot, color), {
+        autoPan: true,
+        autoPanPaddingTopLeft: [40, 40],
+        autoPanPaddingBottomRight: [40, 40]
+      });
+      marker.on("click", () => highlightCard(spot.id));
+      markers[spot.id] = marker;
     });
 
-    document.getElementById("btn-routes").addEventListener("click", (e) => {
-      showDriveRoutes = !showDriveRoutes;
-      if (showDriveRoutes) {
-        driveRouteGroup.addTo(map);
-        e.currentTarget.textContent = "🚗 顯示開車時間：開";
-        e.currentTarget.classList.add("active");
-      } else {
-        map.removeLayer(driveRouteGroup);
-        e.currentTarget.textContent = "🚗 顯示開車時間：關";
-        e.currentTarget.classList.remove("active");
+    function highlightCard(id) {
+      document.querySelectorAll(".card").forEach((el) => {
+        el.classList.toggle("active", Number(el.dataset.id) === id);
+      });
+      const target = document.querySelector(`.card[data-id="${id}"]`);
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function focusSpot(id) {
+      const spot = spotById[id];
+      if (!spot) return;
+      if (!isSpotVisible(spot)) {
+        activeDayMode = "all";
+        activeRegions.add(spot.region);
+        syncDayButtons();
+        renderAll();
       }
+      highlightCard(id);
+      map.stop();
+      map.setView([spot.lat, spot.lng], Math.max(map.getZoom(), 14), { animate: false });
+      markers[id].openPopup();
+    }
+    window.focusSpot = focusSpot;
+
+    function renderMapLayers() {
+      spotLayerGroup.clearLayers();
+      driveRouteGroup.clearLayers();
+
+      const visibleIds = new Set();
+      SPOTS.forEach((spot) => {
+        if (isSpotVisible(spot)) {
+          markers[spot.id].addTo(spotLayerGroup);
+          visibleIds.add(spot.id);
+        }
+      });
+
+      if (showDriveRoutes) {
+        DRIVE_ROUTES.forEach((route) => {
+          if (!visibleIds.has(route.from) || !visibleIds.has(route.to)) return;
+          const a = spotById[route.from];
+          const b = spotById[route.to];
+          if (!a || !b) return;
+          const dirUrl = `https://www.google.com/maps/dir/?api=1&origin=${a.lat},${a.lng}&destination=${b.lat},${b.lng}&travelmode=driving`;
+          const popupHtml = `
+            <div class="popup-wrap">
+              <div class="popup-title">🚗 ${a.id}. ${a.name} ↔ ${b.id}. ${b.name}</div>
+              <div class="meta-pills"><span class="pill pill-warn">${route.time}</span><span class="pill pill-ok">${route.distance}</span></div>
+              <div class="popup-note" style="border-left-color:${route.color};">${route.detail}</div>
+              <a class="popup-btn" href="${dirUrl}" target="_blank" rel="noopener noreferrer">開啟 Google Maps 路線導航 ↗</a>
+            </div>
+          `;
+          L.polyline([[a.lat, a.lng], [b.lat, b.lng]], {
+            color: route.color,
+            weight: 2.6,
+            opacity: 0.76,
+            dashArray: "6, 7"
+          }).bindPopup(popupHtml).addTo(driveRouteGroup);
+
+          const midLat = (a.lat + b.lat) / 2;
+          const midLng = (a.lng + b.lng) / 2;
+          L.marker([midLat, midLng], {
+            icon: L.divIcon({
+              className: "drive-pill-wrap",
+              html: `<div class="drive-pill" style="border-color:${route.color};">${route.label}</div>`,
+              iconSize: [72, 20],
+              iconAnchor: [36, 10]
+            })
+          }).bindPopup(popupHtml).addTo(driveRouteGroup);
+        });
+      }
+    }
+
+    function renderFilters() {
+      const container = document.getElementById("filters");
+      container.innerHTML = "";
+      Object.entries(REGION_COLORS).forEach(([region, color]) => {
+        const count = SPOTS.filter((s) => s.region === region).length;
+        if (count === 0) return;
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "chip" + (activeRegions.has(region) ? "" : " off");
+        chip.innerHTML = `<span class="dot" style="background:${color};"></span>${region} (${count})`;
+        chip.addEventListener("click", () => {
+          if (activeRegions.has(region)) activeRegions.delete(region);
+          else activeRegions.add(region);
+          renderAll();
+        });
+        container.appendChild(chip);
+      });
+    }
+
+    function renderList() {
+      const list = document.getElementById("spot-list");
+      list.innerHTML = "";
+      Object.entries(REGION_COLORS).forEach(([region, color]) => {
+        if (!activeRegions.has(region)) return;
+        const groupSpots = SPOTS.filter((s) => s.region === region && matchesDayMode(s));
+        if (groupSpots.length === 0) return;
+
+        const title = document.createElement("div");
+        title.className = "region-title";
+        title.innerHTML = `<span class="dot" style="background:${color};"></span>${region}（${groupSpots.length}）`;
+        list.appendChild(title);
+
+        groupSpots.forEach((spot) => {
+          const excluded = isExcludedSpot(spot);
+          const booking = isBookingSpot(spot);
+          const wCls = getWinterPillClass(spot.winter);
+          const dCls = excluded ? "pill-exclude" : "pill-day";
+          const ovCls = excluded ? "overlap-box is-bad" : "overlap-box";
+          const badgeText = booking ? getPinEmoji(spot) : spot.id;
+
+          const card = document.createElement("div");
+          card.className = "card" + (excluded ? " is-excluded" : "");
+          card.dataset.id = spot.id;
+          card.innerHTML = `
+            <div class="card-top">
+              <div class="badge ${booking ? "booking-badge" : ""}" style="background:${color};">${badgeText}</div>
+              <div>
+                <div class="card-name">${spot.id}. ${spot.name}</div>
+                <div class="card-jp">${spot.jp}</div>
+              </div>
+            </div>
+            <div class="meta-pills">
+              ${spot.winter ? `<span class="pill ${wCls}">${spot.winter}</span>` : ""}
+              ${spot.dayPlan ? `<span class="pill ${dCls}">${spot.dayPlan}</span>` : ""}
+            </div>
+            ${spot.overlap ? `<div class="${ovCls}">${spot.overlap}</div>` : ""}
+            <div class="card-note">${spot.note}</div>
+            <div class="card-actions">
+              <span class="tag">${spot.category}</span>
+              <a class="gmaps-link" href="${spot.url}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Google Maps ↗</a>
+            </div>
+          `;
+          card.addEventListener("click", () => focusSpot(spot.id));
+          list.appendChild(card);
+        });
+      });
+    }
+
+    function fitVisibleSpots() {
+      const vis = SPOTS.filter((s) => isSpotVisible(s));
+      if (vis.length === 0) return;
+      const bounds = L.latLngBounds(vis.map((s) => [s.lat, s.lng]));
+      map.fitBounds(bounds.pad(0.16), { maxZoom: 14 });
+    }
+
+    function fitView(includeHokuto) {
+      const targetSpots = includeHokuto
+        ? SPOTS
+        : SPOTS.filter((s) => s.region !== "北杜市（遠程）");
+      const bounds = L.latLngBounds(targetSpots.map((s) => [s.lat, s.lng]));
+      map.fitBounds(bounds.pad(0.14));
+      document.getElementById("btn-core").classList.toggle("active", !includeHokuto);
+      document.getElementById("btn-all").classList.toggle("active", includeHokuto);
+    }
+
+    function syncDayButtons() {
+      document.querySelectorAll(".day-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.mode === activeDayMode);
+      });
+    }
+
+    function applyDayMode(mode) {
+      activeDayMode = mode;
+      Object.keys(REGION_COLORS).forEach((r) => activeRegions.add(r));
+      syncDayButtons();
+      renderAll();
+      if (mode === "all") fitView(false);
+      else fitVisibleSpots();
+    }
+    window.applyDayMode = applyDayMode;
+
+    function renderAll() {
+      renderFilters();
+      renderList();
+      renderMapLayers();
+    }
+
+    document.querySelectorAll(".day-btn").forEach((btn) => {
+      btn.addEventListener("click", () => applyDayMode(btn.dataset.mode));
     });
 
     document.getElementById("btn-core").addEventListener("click", () => fitView(false));
     document.getElementById("btn-all").addEventListener("click", () => fitView(true));
+    document.getElementById("btn-routes").addEventListener("click", (e) => {
+      showDriveRoutes = !showDriveRoutes;
+      e.currentTarget.textContent = showDriveRoutes ? "🚗 車程：開" : "🚗 車程：關";
+      e.currentTarget.classList.toggle("active", showDriveRoutes);
+      renderMapLayers();
+    });
 
-    renderFilters();
-    renderList();
+    document.getElementById("tab-spots").addEventListener("click", () => {
+      document.getElementById("tab-spots").classList.add("active");
+      document.getElementById("tab-itin").classList.remove("active");
+      document.getElementById("spots-panel").classList.remove("hidden");
+      document.getElementById("itin-panel").classList.add("hidden");
+    });
+    document.getElementById("tab-itin").addEventListener("click", () => {
+      document.getElementById("tab-itin").classList.add("active");
+      document.getElementById("tab-spots").classList.remove("active");
+      document.getElementById("itin-panel").classList.remove("hidden");
+      document.getElementById("spots-panel").classList.add("hidden");
+    });
+
+    renderAll();
     fitView(false);
   </script>
 </body>
