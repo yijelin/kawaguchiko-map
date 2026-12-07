@@ -497,6 +497,28 @@
       border-radius: 6px;
     }
     .popup-btn:hover { background: #1557b0; }
+    .extra-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin: 6px 0 8px;
+    }
+    .extra-link-btn {
+      display: inline-flex;
+      align-items: center;
+      background: #fff1f2;
+      color: #be123c !important;
+      border: 1px solid #fda4af;
+      text-decoration: none;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3.5px 8px;
+      border-radius: 6px;
+      transition: background 0.15s;
+    }
+    .extra-link-btn:hover {
+      background: #ffe4e6;
+    }
 
     .drive-pill {
       background: rgba(255, 255, 255, 0.94);
@@ -865,12 +887,12 @@
             "category": "景點",
             "lat": 35.340528,
             "lng": 138.593667,
-            "note": "12 月中～4 月冬季草莓季可採草莓（建議事前上網預約，溫室暖和小孩超愛！），另有義式冰淇淋與動物互動，距馬飼野牧場僅 3 分。",
+            "note": "12/8 開季，1 月下旬正值冬季草莓季（紅ほっぺ、かおり野），六日皆有營業！每日 5 場（10:00/11:00/12:00/13:00/14:00，通常 40 分），配合 D2 動線建議訂 13:00 或 14:00。參考 1 月價位：大人 ¥2,500／小學生 ¥2,000／幼兒 ¥1,250／3 歲以下免費。開季初期暫為當日受付制，約 12 月下旬～1 月初於官網陸續開放線上預約，出發前可先填詢問表單確認團體名額；當日專線 080-5777-7049（總機 0544-54-3690）。 [🍓 線上預約系統](https://reserve.489ban.net/client/milkland/0/plan/daytrip) [📢 官網最新公告](https://fujimilkland.com/news/information/) [✉️ 官網詢問表單](https://fujimilkland.com/inquiry/)",
             "url": "https://www.google.com/maps/search/?api=1&query=%E5%AF%8C%E5%A3%AB%E3%83%9F%E3%83%AB%E3%82%AF%E3%83%A9%E3%83%B3%E3%83%89",
             "winter": "⭐ 冬季大推",
             "dayPlan": "D2（1/24 日）",
             "dayGroup": "D2",
-            "overlap": "與 #14 馬飼野僅隔 3 分 → 二選一（想冬季採草莓首推本點）"
+            "overlap": "與 #14 馬飼野僅隔 3 分 → 二選一（想冬季採草莓首推本點；客滿可無縫改去 #14）"
       },
       {
             "id": 16,
@@ -1170,11 +1192,24 @@
       });
     }
 
+    function parseNoteAndLinks(rawNote) {
+      const links = [];
+      const text = (rawNote || "").replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, (_, label, url) => {
+        links.push({ label, url });
+        return "";
+      }).replace(/\s{2,}/g, " ").trim();
+      const linksHtml = links.length
+        ? `<div class="extra-links">${links.map((l) => `<a class="extra-link-btn" href="${l.url}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">${l.label} ↗</a>`).join("")}</div>`
+        : "";
+      return { text, linksHtml };
+    }
+
     function buildPopupHtml(spot) {
       const color = getSpotSolidColor(spot);
       const wCls = getWinterPillClass(spot.winter);
       const dCls = getDayPillClass(spot.dayGroup);
       const ovCls = isUnplanned(spot) ? "overlap-box is-gray" : "overlap-box";
+      const parsed = parseNoteAndLinks(spot.note);
       return `
         <div class="popup-wrap">
           <div class="popup-title">${spot.id}. ${spot.name}</div>
@@ -1184,7 +1219,8 @@
             ${spot.winter ? `<span class="pill ${wCls}">${spot.winter}</span>` : ""}
           </div>
           ${spot.overlap ? `<div class="${ovCls}">${spot.overlap}</div>` : ""}
-          <div class="popup-note" style="border-left-color:${color};">${spot.note}</div>
+          <div class="popup-note" style="border-left-color:${color};">${parsed.text}</div>
+          ${parsed.linksHtml}
           <a class="popup-btn" href="${spot.url}" target="_blank" rel="noopener noreferrer">在 Google Maps 開啟 ↗</a>
         </div>
       `;
@@ -1308,6 +1344,7 @@
           const ovCls = unplanned ? "overlap-box is-gray" : "overlap-box";
           const badgeText = booking ? getPinEmoji(spot) : spot.id;
 
+          const parsed = parseNoteAndLinks(spot.note);
           const card = document.createElement("div");
           card.className = "card" + (unplanned ? " is-unplanned" : "");
           card.dataset.id = spot.id;
@@ -1324,7 +1361,8 @@
               ${spot.winter ? `<span class="pill ${wCls}">${spot.winter}</span>` : ""}
             </div>
             ${spot.overlap ? `<div class="${ovCls}">${spot.overlap}</div>` : ""}
-            <div class="card-note">${spot.note}</div>
+            <div class="card-note">${parsed.text}</div>
+            ${parsed.linksHtml}
             <div class="card-actions">
               <span class="tag">${spot.region}・${spot.category}</span>
               <a class="gmaps-link" href="${spot.url}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Google Maps ↗</a>
