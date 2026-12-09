@@ -696,18 +696,6 @@
       color: #475569;
       margin-bottom: 2px;
     }
-    .popup-btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
-    }
-    .popup-btn.secondary {
-      background: #0f172a;
-      border: none;
-      cursor: pointer;
-    }
-    .popup-btn.secondary:hover { background: #334155; }
     .nearest-walk-box {
       font-size: 11.5px;
       background: #ecfdf5;
@@ -718,40 +706,29 @@
       margin: 5px 0 7px;
       font-weight: 600;
     }
-    .backup-banner {
-      position: fixed;
-      top: 12px;
-      left: calc(50% + 200px);
-      transform: translateX(-50%);
-      z-index: 1200;
-      display: none;
-      align-items: center;
-      gap: 8px;
-      background: rgba(15, 23, 42, 0.92);
-      color: #ffffff;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.28);
-      max-width: 90vw;
-      white-space: nowrap;
-    }
-    @media (max-width: 768px) {
-      .backup-banner { left: 50%; top: 10px; font-size: 11.5px; }
-    }
-    .backup-banner.show { display: inline-flex; }
-    .backup-banner button {
-      border: none;
-      background: rgba(255, 255, 255, 0.2);
-      color: #ffffff;
-      border-radius: 999px;
-      padding: 2px 8px;
+    .day-time-bar {
       font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
+      font-weight: 600;
+      color: #334155;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 4px 8px;
+      margin: -2px 2px 7px;
+      line-height: 1.45;
     }
-    .backup-banner button:hover { background: rgba(255, 255, 255, 0.35); }
+    .itin-step.key-depart {
+      background: #fefce8;
+      border-left: 3px solid #eab308;
+    }
+    .itin-step.key-meal {
+      background: #fff7ed;
+      border-left: 3px solid #f97316;
+    }
+    .itin-step.key-return {
+      background: #eff6ff;
+      border-left: 3px solid #3b82f6;
+    }
     .extra-links {
       display: flex;
       flex-wrap: wrap;
@@ -968,17 +945,11 @@
             <div class="itin-head-title">🔵 Day 1｜1/20（三）抵達成田・新宿・東京站夜景</div>
             <button class="itin-show-btn" type="button" onclick="applyDayMode('D1')">地圖看 D1</button>
           </div>
-          <div class="itin-summary">
-            <div class="itin-sum-item is-depart"><span class="itin-sum-label">⏰ 建議出發</span><span class="itin-sum-val">14:00 成田搭車進市區</span></div>
-            <div class="itin-sum-item is-return"><span class="itin-sum-label">🏨 預估回飯店</span><span class="itin-sum-val">19:30 回 NY Hotel</span></div>
-            <div class="itin-sum-item"><span class="itin-sum-label">🍱 預計午餐</span><span class="itin-sum-val">機上／成田機場</span></div>
-            <div class="itin-sum-item"><span class="itin-sum-label">🍽️ 預計晚餐</span><span class="itin-sum-val">東京車站／KITTE（5 選 1）</span></div>
-          </div>
           <div class="itin-list">
-            <div class="itin-step clickable" onclick="focusByName('成田國際機場 第2航廈')"><span class="itin-time">08:25–12:35</span><div>抵達 <span class="itin-spot-link">成田機場 第 2 航廈</span> → 14:00 搭 Skyliner 或 N'EX 進市區</div></div>
+            <div class="itin-step clickable key-depart" onclick="focusByName('成田國際機場 第2航廈')"><span class="itin-time">14:00 出發</span><div>08:25–12:35 抵 <span class="itin-spot-link">成田機場 第 2 航廈</span>（機上/機場午餐）→ <strong>14:00 搭 Skyliner 或 N'EX 進市區</strong></div></div>
             <div class="itin-step clickable" onclick="focusByName('NY Hotel 1 Shinjuku（新宿住宿）')"><span class="itin-time">16:00</span><div>入住 <span class="itin-spot-link">🏨 NY Hotel 1 Shinjuku</span>（新宿三丁目 E1 出口），順逛 <span class="itin-spot-link" onclick="event.stopPropagation();focusByName('花園神社')">花園神社</span>・追分糰子・虎屋</div></div>
-            <div class="itin-step clickable" onclick="focusByName('東京車站・丸之內冬季燈飾')"><span class="itin-time">17:00–18:30</span><div><strong>🍽️ 東京車站晚餐</strong>：六厘舍 / 玉丁本店 / 築地壽司清 / 矢場とん / 根室花丸（點地圖白底藍框 🍽️ 查看位置）</div></div>
-            <div class="itin-step clickable" onclick="focusByName('東京車站・丸之內冬季燈飾')"><span class="itin-time">18:30–19:30</span><div><span class="itin-spot-link">東京車站夜景＋丸之內冬季燈飾</span>（KITTE、丸之內／新丸之內大廈、行幸通）→ <strong>19:30 結束回飯店</strong></div></div>
+            <div class="itin-step clickable key-meal" onclick="focusByName('東京車站・丸之內冬季燈飾')"><span class="itin-time">17:00–18:30</span><div><strong>🍽️ 晚餐（東京車站）</strong>：六厘舍 / 玉丁本店 / 築地壽司清 / 矢場とん / 根室花丸</div></div>
+            <div class="itin-step clickable key-return" onclick="focusByName('東京車站・丸之內冬季燈飾')"><span class="itin-time">18:30–19:30</span><div><span class="itin-spot-link">東京車站夜景＋丸之內冬季燈飾</span>（KITTE、行幸通）→ <strong>🏨 19:30 結束回飯店</strong></div></div>
           </div>
           <div class="itin-tip">⚪ D1 備選（灰色點）：改走大江戶線赴 <span class="itin-spot-link" onclick="focusByName('增上寺')">增上寺</span> ＋ <span class="itin-spot-link" onclick="focusByName('芝公園')">芝公園</span> ＋ <span class="itin-spot-link" onclick="focusByName('東京鐵塔（FootTown 2F 餐廳）')">東京鐵塔</span>（備選晚餐：野田岩鰻魚飯或鐵塔 2F）。</div>
         </div>
@@ -988,18 +959,12 @@
             <div class="itin-head-title">🟠 Day 2｜1/21（四）江之島・鎌倉大佛一日遊</div>
             <button class="itin-show-btn" type="button" onclick="applyDayMode('D2')">地圖看 D2</button>
           </div>
-          <div class="itin-summary">
-            <div class="itin-sum-item is-depart"><span class="itin-sum-label">⏰ 建議出發</span><span class="itin-sum-val">08:00 民宿出發（08:24 JR）</span></div>
-            <div class="itin-sum-item is-return"><span class="itin-sum-label">🏨 預估回飯店</span><span class="itin-sum-val">16:29 鎌倉返程・19:30 回飯店</span></div>
-            <div class="itin-sum-item"><span class="itin-sum-label">🍱 預計午餐</span><span class="itin-sum-val">江之島（盛盛／江之島小屋）</span></div>
-            <div class="itin-sum-item"><span class="itin-sum-label">🍽️ 預計晚餐</span><span class="itin-sum-val">新宿區（18:00–19:30）</span></div>
-          </div>
           <div class="itin-list">
-            <div class="itin-step clickable" onclick="focusByName('江之島弁天橋＆仲見世商店街')"><span class="itin-time">08:00–09:44</span><div><strong>08:00 出發</strong>，新宿搭 JR 湘南新宿線（08:24 或 08:41）→大船（¥918）轉 09:30 湘南懸吊式單軌至 <span class="itin-spot-link">江之島</span></div></div>
-            <div class="itin-step clickable" onclick="focusByName('江島神社（邊津宮・中津宮・奧津宮）＆手扶梯')"><span class="itin-time">09:45–12:30</span><div>弁天橋→仲見世通→<span class="itin-spot-link">江島神社＆手扶梯</span>→<span class="itin-spot-link" onclick="event.stopPropagation();focusByName('江之島 Sea Candle 展望燈塔＆龍戀之鐘')">Sea Candle 燈塔</span>→<span class="itin-spot-link" onclick="event.stopPropagation();focusByName('江之島岩屋洞窟＆稚兒之淵')">岩屋洞窟＆稚兒之淵</span>（甜點：LONCAFE、中村屋羊羹）</div></div>
-            <div class="itin-step clickable" onclick="focusByName('飯糰店 盛盛（可訂位）')"><span class="itin-time">12:30–13:30</span><div><strong>🍱 江之島午餐</strong>：<span class="itin-spot-link">🍽️ 飯糰店 盛盛</span> 或 <span class="itin-spot-link" onclick="event.stopPropagation();focusByName('江之島小屋 Enoshima Koya（可訂位）')">🍽️ 江之島小屋</span>（皆可訂位；順買江之島布丁、玉屋羊羹）</div></div>
-            <div class="itin-step clickable" onclick="focusByName('長谷寺')"><span class="itin-time">14:00–16:29</span><div>江之電經 <span class="itin-spot-link" onclick="event.stopPropagation();focusByName('鎌倉高校前站（江之電）')">鎌倉高校前</span> → 14:00 <span class="itin-spot-link">長谷寺</span>（1h）→ 15:30 <span class="itin-spot-link" onclick="event.stopPropagation();focusByName('高德院（鎌倉大佛）')">高德院大佛</span>（30m）→ <strong>16:29 鎌倉站搭 JR 回新宿</strong></div></div>
-            <div class="itin-step clickable" onclick="focusByName('NY Hotel 1 Shinjuku（新宿住宿）')"><span class="itin-time">18:00–19:30</span><div><strong>🍽️ 新宿晚餐</strong>（參考新宿餐廳名單）→ <strong>19:30 回 NY Hotel</strong></div></div>
+            <div class="itin-step clickable key-depart" onclick="focusByName('江之島弁天橋＆仲見世商店街')"><span class="itin-time">08:00 出發</span><div><strong>建議 08:00 民宿出發</strong>，新宿搭 JR 湘南新宿線（08:24 或 08:41）→大船轉單軌至 <span class="itin-spot-link">江之島</span></div></div>
+            <div class="itin-step clickable" onclick="focusByName('江島神社（邊津宮・中津宮・奧津宮）＆手扶梯')"><span class="itin-time">09:45–12:30</span><div>弁天橋→仲見世通→<span class="itin-spot-link">江島神社＆手扶梯</span>→<span class="itin-spot-link" onclick="event.stopPropagation();focusByName('江之島 Sea Candle 展望燈塔＆龍戀之鐘')">Sea Candle 燈塔</span>→<span class="itin-spot-link" onclick="event.stopPropagation();focusByName('江之島岩屋洞窟＆稚兒之淵')">岩屋洞窟</span>（甜點：LONCAFE、中村屋）</div></div>
+            <div class="itin-step clickable key-meal" onclick="focusByName('飯糰店 盛盛（可訂位）')"><span class="itin-time">12:30–13:30</span><div><strong>🍱 午餐（江之島）</strong>：<span class="itin-spot-link">🍽️ 飯糰店 盛盛</span> 或 <span class="itin-spot-link" onclick="event.stopPropagation();focusByName('江之島小屋 Enoshima Koya（可訂位）')">🍽️ 江之島小屋</span>（皆可訂位；順買江之島布丁、玉屋羊羹）</div></div>
+            <div class="itin-step clickable" onclick="focusByName('長谷寺')"><span class="itin-time">14:00–16:29</span><div>江之電經 <span class="itin-spot-link" onclick="event.stopPropagation();focusByName('鎌倉高校前站（江之電）')">鎌倉高校前</span> → 14:00 <span class="itin-spot-link">長谷寺</span>（1h）→ 15:30 <span class="itin-spot-link" onclick="event.stopPropagation();focusByName('高德院（鎌倉大佛）')">高德院大佛</span> → <strong>16:29 鎌倉站搭 JR 回新宿</strong></div></div>
+            <div class="itin-step clickable key-return" onclick="focusByName('NY Hotel 1 Shinjuku（新宿住宿）')"><span class="itin-time">18:00–19:30</span><div><strong>🍽️ 晚餐（新宿區）</strong>（參考新宿餐廳名單）→ <strong>🏨 19:30 回 NY Hotel</strong></div></div>
           </div>
         </div>
 
@@ -1008,19 +973,13 @@
             <div class="itin-head-title">🟢 Day 3｜1/22（五）明治神宮・淺草・台場</div>
             <button class="itin-show-btn" type="button" onclick="applyDayMode('D3')">地圖看 D3</button>
           </div>
-          <div class="itin-summary">
-            <div class="itin-sum-item is-depart"><span class="itin-sum-label">⏰ 建議出發</span><span class="itin-sum-val">09:00 民宿出發</span></div>
-            <div class="itin-sum-item is-return"><span class="itin-sum-label">🏨 預估回飯店</span><span class="itin-sum-val">19:00 台場出發・約 19:45 回</span></div>
-            <div class="itin-sum-item"><span class="itin-sum-label">🍱 預計午餐</span><span class="itin-sum-val">淺草（駒形前川等 6 選 1）</span></div>
-            <div class="itin-sum-item"><span class="itin-sum-label">🍽️ 預計晚餐</span><span class="itin-sum-val">台場（平城苑／AQUA CiTY）</span></div>
-          </div>
           <div class="itin-list">
-            <div class="itin-step clickable" onclick="focusByName('明治神宮')"><span class="itin-time">09:00–10:30</span><div><strong>09:00 出發</strong>，副都心線直達 <span class="itin-spot-link">明治神宮</span>（台灣 1500 年扁柏大鳥居；備案：<span class="itin-spot-link" onclick="event.stopPropagation();focusByName('皇居（D3 上午備案）')">皇居</span>）</div></div>
-            <div class="itin-step clickable" onclick="focusByName('駒形前川（淺草鰻魚飯・可訂位）')"><span class="itin-time">11:30–12:30</span><div><strong>🍱 淺草午餐</strong>（6 選 1）：駒形前川鰻魚飯 / 大黑家天丼 / 大多福關東煮 / 秋光天婦羅 / 喜久鮨 / 與ろゐ屋拉麵</div></div>
+            <div class="itin-step clickable key-depart" onclick="focusByName('明治神宮')"><span class="itin-time">09:00 出發</span><div><strong>建議 09:00 民宿出發</strong>，副都心線直達 <span class="itin-spot-link">明治神宮</span>（09:30–10:30；備案：<span class="itin-spot-link" onclick="event.stopPropagation();focusByName('皇居（D3 上午備案）')">皇居</span>）</div></div>
+            <div class="itin-step clickable key-meal" onclick="focusByName('駒形前川（淺草鰻魚飯・可訂位）')"><span class="itin-time">11:30–12:30</span><div><strong>🍱 午餐（淺草 6 選 1）</strong>：駒形前川鰻魚飯 / 大黑家天丼 / 大多福關東煮 / 秋光天婦羅 / 喜久鮨 / 與ろゐ屋拉麵</div></div>
             <div class="itin-step clickable" onclick="focusByName('淺草寺（雷門・仲見世通・本堂・五重塔）＆淺草神社')"><span class="itin-time">13:00–14:00</span><div><span class="itin-spot-link">淺草寺＆淺草神社</span>（必吃小吃：炸肉餅、花月堂、木村家人形燒、龜十銅鑼燒）</div></div>
             <div class="itin-step clickable" onclick="focusByName('隅田公園＆吾妻橋水上巴士乘船處')"><span class="itin-time">14:10</span><div><span class="itin-spot-link">隅田公園＆吾妻橋</span> 拍晴空塔、搭乘水上巴士直航台場</div></div>
             <div class="itin-step clickable" onclick="focusByName('DiverCity Tokyo Plaza（獨角獸鋼彈＆哆啦A夢未來百貨）')"><span class="itin-time">15:10–17:00</span><div><span class="itin-spot-link" onclick="event.stopPropagation();focusByName('台場海濱公園・彩虹大橋＆自由女神像')">台場海濱公園</span> → <span class="itin-spot-link">DiverCity（哆啦A夢未來百貨＆鋼彈燈光秀）</span> → <span class="itin-spot-link" onclick="event.stopPropagation();focusByName('AQUA CiTY 台場')">AQUA CiTY</span>（甜點：Bills / Eggs 'n Things）</div></div>
-            <div class="itin-step clickable" onclick="focusByName('平城苑 台場（AQUA CiTY・可預訂）')"><span class="itin-time">17:00–19:00</span><div><strong>🍽️ 台場晚餐</strong>：<span class="itin-spot-link">🍽️ 平城苑 A5 和牛燒肉</span> / AQUA CiTY 龍蝦拉麵＆壽司街 / DECKS 章魚燒博物館 → <strong>19:00 結束返新宿（約 19:45 回飯店）</strong></div></div>
+            <div class="itin-step clickable key-return" onclick="focusByName('平城苑 台場（AQUA CiTY・可預訂）')"><span class="itin-time">17:00–19:45</span><div><strong>🍽️ 晚餐（台場）</strong>：<span class="itin-spot-link">🍽️ 平城苑 A5 和牛燒肉</span> / 龍蝦拉麵 / 壽司街 → <strong>🏨 19:00 結束返新宿（約 19:45 回飯店）</strong></div></div>
           </div>
         </div>
       </div>
@@ -1032,19 +991,13 @@
           <div class="itin-head-title">🔵 Day 1｜1/23（六）抵達・取車・冬花火</div>
           <button class="itin-show-btn" type="button" onclick="applyDayMode('D1')">地圖看 D1</button>
         </div>
-        <div class="itin-summary">
-          <div class="itin-sum-item is-depart"><span class="itin-sum-label">⏰ 建議出發</span><span class="itin-sum-val">10:00 抵河口湖站開始</span></div>
-          <div class="itin-sum-item is-return"><span class="itin-sum-label">🏨 預估回飯店</span><span class="itin-sum-val">17:00 入住富士晴（20:00 花火）</span></div>
-          <div class="itin-sum-item"><span class="itin-sum-label">🍱 預計午餐</span><span class="itin-sum-val">河口湖站周邊（餺飥麵）</span></div>
-          <div class="itin-sum-item"><span class="itin-sum-label">🍽️ 預計晚餐</span><span class="itin-sum-val">富士晴周邊超市／河口湖</span></div>
-        </div>
         <div class="itin-list">
-          <div class="itin-step clickable" onclick="focusSpot(3)"><span class="itin-time">10:00</span><div>抵 <span class="itin-spot-link">#3 河口湖站</span>，寄放行李開始行程</div></div>
+          <div class="itin-step clickable key-depart" onclick="focusSpot(3)"><span class="itin-time">10:00 開始</span><div><strong>10:00 抵 <span class="itin-spot-link">#3 河口湖站</span></strong>，寄放行李開始行程</div></div>
           <div class="itin-step clickable" onclick="focusSpot(1)"><span class="itin-time">10:20–12:30</span><div>步行至湖畔：遊覽船「天晴號」＋ <span class="itin-spot-link">#1 河口湖纜車</span> ＆ <span class="itin-spot-link">#2 天上山公園</span></div></div>
-          <div class="itin-step clickable" onclick="focusSpot(3)"><span class="itin-time">12:30–13:45</span><div><strong>🍱 預計午餐</strong>：<span class="itin-spot-link">#3 河口湖站</span> 周邊（餺飥麵），取回行李</div></div>
+          <div class="itin-step clickable key-meal" onclick="focusSpot(3)"><span class="itin-time">12:30–13:45</span><div><strong>🍱 午餐（河口湖站周邊）</strong>：<span class="itin-spot-link">#3 河口湖站</span> 周邊吃餺飥麵，取回行李</div></div>
           <div class="itin-step clickable" onclick="focusSpot(17)"><span class="itin-time">14:00</span><div><span class="itin-spot-link">#17 ニッポンレンタカー</span> 取車（<strong>務必配雪胎</strong>）</div></div>
           <div class="itin-step clickable" onclick="focusSpot(4)"><span class="itin-time">14:30–16:45</span><div><span class="itin-spot-link">#4 音樂與森林美術館</span>（室內抗寒首選；備案：<span class="itin-spot-link" onclick="event.stopPropagation();focusSpot(5)">#5 富士山世界遺產中心</span>）</div></div>
-          <div class="itin-step clickable" onclick="focusSpot(18)"><span class="itin-time">17:00</span><div><strong>結束白天行程入住 <span class="itin-spot-link">#18 富士晴 House B棟</span></strong>（旁有大超市採買晚餐／河口湖周邊用餐）</div></div>
+          <div class="itin-step clickable key-return" onclick="focusSpot(18)"><span class="itin-time">17:00 回飯店</span><div><strong>🏨 結束白天行程入住 <span class="itin-spot-link">#18 富士晴 House B棟</span></strong>（旁有大超市採買<strong>🍽️ 晚餐</strong>／河口湖周邊用餐）</div></div>
           <div class="itin-step clickable" onclick="focusSpot(19)"><span class="itin-time">20:00–20:20</span><div>天氣好前往 <span class="itin-spot-link">#19 大池公園</span> 看冬花火（建議 19:30 出發、20:30 回民宿休息）</div></div>
         </div>
         <div class="itin-tip">⚠ 富士晴 House 退房後務必通知房東！</div>
@@ -1055,20 +1008,14 @@
           <div class="itin-head-title">🟠 Day 2｜1/24（日）西湖・風穴・朝霧高原</div>
           <button class="itin-show-btn" type="button" onclick="applyDayMode('D2')">地圖看 D2</button>
         </div>
-        <div class="itin-summary">
-          <div class="itin-sum-item is-depart"><span class="itin-sum-label">⏰ 建議出發</span><span class="itin-sum-val">08:30 富士晴退房出發</span></div>
-          <div class="itin-sum-item is-return"><span class="itin-sum-label">🏨 預估回飯店</span><span class="itin-sum-val">15:15 返程・16:30 入住美富士園</span></div>
-          <div class="itin-sum-item"><span class="itin-sum-label">🍱 預計午餐</span><span class="itin-sum-val">道の駅 朝霧高原（11:45）</span></div>
-          <div class="itin-sum-item"><span class="itin-sum-label">🍽️ 預計晚餐</span><span class="itin-sum-val">美富士園 飯店晚餐（18:00）</span></div>
-        </div>
         <div class="itin-list">
-          <div class="itin-step clickable" onclick="focusSpot(18)"><span class="itin-time">08:30</span><div><strong>08:30 出發</strong>：<span class="itin-spot-link">#18 富士晴 House</span> 退房往西（車程 20 分）</div></div>
+          <div class="itin-step clickable key-depart" onclick="focusSpot(18)"><span class="itin-time">08:30 出發</span><div><strong>建議 08:30 <span class="itin-spot-link">#18 富士晴 House</span> 退房出發</strong>（往西車程 20 分）</div></div>
           <div class="itin-step clickable" onclick="focusSpot(7)"><span class="itin-time">09:00–10:30</span><div><span class="itin-spot-link">#7 西湖療癒之里根場</span>（⭐冬季必去合掌村＋雪山展望台）</div></div>
           <div class="itin-step clickable" onclick="focusSpot(9)"><span class="itin-time">10:40–11:25</span><div><span class="itin-spot-link">#9 富岳風穴</span>（平緩好走看冰柱，取代 #8 鳴澤冰穴）</div></div>
-          <div class="itin-step clickable" onclick="focusSpot(13)"><span class="itin-time">11:45–12:45</span><div><strong>🍱 預計午餐</strong>：<span class="itin-spot-link">#13 道の駅 朝霧高原</span>（正面富士山＋午餐＆牛乳霜淇淋）</div></div>
+          <div class="itin-step clickable key-meal" onclick="focusSpot(13)"><span class="itin-time">11:45–12:45</span><div><strong>🍱 午餐（朝霧高原）</strong>：<span class="itin-spot-link">#13 道の駅 朝霧高原</span>（正面富士山＋午餐＆牛乳霜淇淋）</div></div>
           <div class="itin-step clickable" onclick="focusSpot(15)"><span class="itin-time">13:00–15:15</span><div>朝霧牧場二選一：首推 <span class="itin-spot-link">#15 富士牛奶樂園</span>（1 月溫室採草莓需預約）或 <span class="itin-spot-link" onclick="event.stopPropagation();focusSpot(14)">#14 馬飼野牧場</span></div></div>
-          <div class="itin-step clickable" onclick="focusSpot(20)"><span class="itin-time">15:15–16:30</span><div><strong>15:15 結束行程返河口湖</strong>（約 50 分，可視需要順停灰色點 <span class="itin-spot-link" onclick="event.stopPropagation();focusSpot(10)">#10 道の駅 なるさわ</span>）</div></div>
-          <div class="itin-step clickable" onclick="focusSpot(20)"><span class="itin-time">16:30–20:20</span><div><strong>16:30 入住 <span class="itin-spot-link">#20 ホテル美富士園</span></strong> → 泡湯 → <strong>🍽️ 18:00 飯店晚餐</strong> → <strong>20:00 飯店內看冬花火</strong></div></div>
+          <div class="itin-step clickable key-return" onclick="focusSpot(20)"><span class="itin-time">15:15 返程</span><div><strong>結束行程開車返河口湖</strong>（約 50 分，可順停灰色點 <span class="itin-spot-link" onclick="event.stopPropagation();focusSpot(10)">#10 道の駅 なるさわ</span>）</div></div>
+          <div class="itin-step clickable key-return" onclick="focusSpot(20)"><span class="itin-time">16:30 回飯店</span><div><strong>🏨 16:30 入住 <span class="itin-spot-link">#20 ホテル美富士園</span></strong> → 泡湯 → <strong>🍽️ 18:00 飯店晚餐</strong> → 20:00 飯店內看冬花火</div></div>
         </div>
       </div>
 
@@ -1077,18 +1024,12 @@
           <div class="itin-head-title">🟢 Day 3｜1/25（一）富士吉田順光・14:00 還車</div>
           <button class="itin-show-btn" type="button" onclick="applyDayMode('D3')">地圖看 D3</button>
         </div>
-        <div class="itin-summary">
-          <div class="itin-sum-item is-depart"><span class="itin-sum-label">⏰ 建議出發</span><span class="itin-sum-val">08:45 美富士園退房出發</span></div>
-          <div class="itin-sum-item is-return"><span class="itin-sum-label">🏨 結束／移動</span><span class="itin-sum-val">14:00 河口湖站還車（往松本）</span></div>
-          <div class="itin-sum-item"><span class="itin-sum-label">🍱 預計午餐</span><span class="itin-sum-val">河口湖站周邊（12:25）</span></div>
-          <div class="itin-sum-item"><span class="itin-sum-label">🍽️ 預計晚餐</span><span class="itin-sum-val">松本地區（抵達後用餐）</span></div>
-        </div>
         <div class="itin-list">
-          <div class="itin-step clickable" onclick="focusSpot(20)"><span class="itin-time">08:45</span><div><strong>08:45 出發</strong>：<span class="itin-spot-link">#20 美富士園</span> 早餐後退房（週一避開週末人潮）</div></div>
+          <div class="itin-step clickable key-depart" onclick="focusSpot(20)"><span class="itin-time">08:45 出發</span><div><strong>建議 08:45 <span class="itin-spot-link">#20 美富士園</span> 早餐後退房出發</strong>（週一避開週末人潮）</div></div>
           <div class="itin-step clickable" onclick="focusSpot(11)"><span class="itin-time">09:00–10:20</span><div><span class="itin-spot-link">#11 新倉山淺間公園</span>（⭐上午順光拍五重塔＋富士山；398 階注意防滑）</div></div>
           <div class="itin-step clickable" onclick="focusSpot(12)"><span class="itin-time">10:30–11:15</span><div><span class="itin-spot-link">#12 北口本宮冨士淺間神社</span>（千年巨杉參道；時間充裕可順去預備點 <span class="itin-spot-link" onclick="event.stopPropagation();focusSpot(21)">#21 忍野八海</span>）</div></div>
           <div class="itin-step clickable" onclick="focusSpot(5)"><span class="itin-time">11:30–12:20</span><div><span class="itin-spot-link">#5 富士山世界遺產中心</span>（室內順遊；或早點吃午餐）</div></div>
-          <div class="itin-step clickable" onclick="focusSpot(17)"><span class="itin-time">12:25–14:00</span><div><strong>🍱 河口湖午餐</strong> → 站前加油 → <strong>14:00 <span class="itin-spot-link">#17 ニッポンレンタカー</span> 還車結束</strong>（隨後移動往松本）</div></div>
+          <div class="itin-step clickable key-return" onclick="focusSpot(17)"><span class="itin-time">12:25–14:00</span><div><strong>🍱 午餐（河口湖站周邊）</strong> → 站前加油 → <strong>🚗 14:00 <span class="itin-spot-link">#17 ニッポンレンタカー</span> 還車結束</strong>（往松本用<strong>🍽️ 晚餐</strong>）</div></div>
         </div>
         <div class="itin-tip">⚪ 灰色預備／未排入點：<span class="itin-spot-link" onclick="focusSpot(21)">#21 忍野八海</span>（D3 預備順遊）、#10 鳴澤道之驛（回程順路補給）、#6 八木崎公園（無花）、#8 鳴澤冰穴（陡滑重複）、#16 海蒂村（無花且太遠）。</div>
       </div>
@@ -1097,10 +1038,6 @@
   </aside>
 
   <main id="map"></main>
-  <div id="backup-banner" class="backup-banner">
-    <span id="backup-banner-text"></span>
-    <button type="button" onclick="clearBackupRoutes()">✕ 隱藏路線</button>
-  </div>
 
   <script
     src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
@@ -3367,9 +3304,6 @@
       const titlePrefix = isFoodSpot(spot)
         ? `${getFoodEmoji(spot)} `
         : (spot.displayNum ? `${spot.displayNum}. ` : "");
-      const hasBackupRoutes = isUnplanned(spot) && getLeg().routes.some(
-        (r) => r.day === "UNPLANNED" && (r.from === spot.id || r.to === spot.id)
-      );
       return `
         <div class="popup-wrap">
           <div class="popup-title">${titlePrefix}${spot.name}</div>
@@ -3383,10 +3317,7 @@
           ${buildNearestWalkHtml(spot)}
           ${buildBackupTimesHtml(spot)}
           ${parsed.linksHtml}
-          <div class="popup-btn-row">
-            <a class="popup-btn" href="${spot.url}" target="_blank" rel="noopener noreferrer">在 Google Maps 開啟 ↗</a>
-            ${hasBackupRoutes ? `<button type="button" class="popup-btn secondary" onclick="viewBackupRoutesOnly(${spot.id})">🗺️ 看地圖路線</button>` : ""}
-          </div>
+          <a class="popup-btn" href="${spot.url}" target="_blank" rel="noopener noreferrer">在 Google Maps 開啟 ↗</a>
         </div>
       `;
     }
@@ -3578,50 +3509,17 @@
 
     function clearBackupRoutes() {
       backupRouteLayerGroup.clearLayers();
-      const banner = document.getElementById("backup-banner");
-      if (banner) banner.classList.remove("show");
     }
-    window.clearBackupRoutes = clearBackupRoutes;
 
     function showBackupRoutesFor(spotId) {
       backupRouteLayerGroup.clearLayers();
       const leg = getLeg();
-      const spot = spotById[spotId];
-      let count = 0;
       leg.routes.forEach((route) => {
         if (route.day === "UNPLANNED" && (route.from === spotId || route.to === spotId)) {
           addRouteToGroup(route, backupRouteLayerGroup, true);
-          count++;
         }
       });
-      const banner = document.getElementById("backup-banner");
-      const bannerText = document.getElementById("backup-banner-text");
-      if (banner && bannerText && spot && count > 0) {
-        bannerText.textContent = `📍 顯示「${spot.name}」周邊車程`;
-        banner.classList.add("show");
-      } else if (banner) {
-        banner.classList.remove("show");
-      }
     }
-
-    function viewBackupRoutesOnly(spotId) {
-      showBackupRoutesFor(spotId);
-      map.closePopup();
-      const leg = getLeg();
-      const pts = [];
-      const spot = spotById[spotId];
-      if (spot) pts.push([spot.lat, spot.lng]);
-      leg.routes.forEach((r) => {
-        if (r.day === "UNPLANNED" && (r.from === spotId || r.to === spotId)) {
-          const other = spotById[r.from === spotId ? r.to : r.from];
-          if (other) pts.push([other.lat, other.lng]);
-        }
-      });
-      if (pts.length > 1) {
-        map.fitBounds(L.latLngBounds(pts).pad(0.22), { maxZoom: 14 });
-      }
-    }
-    window.viewBackupRoutesOnly = viewBackupRoutesOnly;
 
     map.on("popupopen", (e) => {
       const src = e.popup && e.popup._source;
@@ -3719,13 +3617,33 @@
         const foodItems = groupSpots.filter((s) => isFoodSpot(s));
         const countLabel = (sightItems.length && foodItems.length)
           ? `${sightItems.length} 景點・${foodItems.length} 餐廳`
-          : (foodItems.length ? `${foodItems.length} 餐廳` : `${sightItems.length} 點`);
+          : (foodItems.length ? `${foodItems.length} 間餐廳` : `${sightItems.length} 個地點`);
 
         const title = document.createElement("div");
         title.className = "group-title";
         title.style.borderLeftColor = meta.color;
         title.innerHTML = `<span>${meta.label}</span><span style="color:#64748b;font-weight:600;">${countLabel}</span>`;
         list.appendChild(title);
+
+        const dayTimeSummary = {
+          tokyo: {
+            D1: "⏰ 14:00 成田搭車 ｜ 🍱 機上/機場 ｜ 🍽️ 17:00 東京車站 ｜ 🏨 19:30 回飯店",
+            D2: "⏰ 08:00 出發 ｜ 🍱 12:30 江之島 ｜ 🍽️ 18:00 新宿 ｜ 🏨 19:30 回飯店",
+            D3: "⏰ 09:00 出發 ｜ 🍱 11:30 淺草 ｜ 🍽️ 17:00 台場 ｜ 🏨 19:45 回飯店"
+          },
+          kawaguchiko: {
+            D1: "⏰ 10:00 站前開始 ｜ 🍱 12:30 河口湖站 ｜ 🍽️ 超市/周邊 ｜ 🏨 17:00 入住富士晴",
+            D2: "⏰ 08:30 出發 ｜ 🍱 11:45 朝霧高原 ｜ 🍽️ 18:00 美富士園 ｜ 🏨 16:30 回飯店",
+            D3: "⏰ 08:45 出發 ｜ 🍱 12:25 河口湖站 ｜ 🍽️ 松本晚餐 ｜ 🚗 14:00 還車結束"
+          }
+        };
+        const timeText = dayTimeSummary[activeLegId] && dayTimeSummary[activeLegId][gk];
+        if (timeText) {
+          const bar = document.createElement("div");
+          bar.className = "day-time-bar";
+          bar.textContent = timeText;
+          list.appendChild(bar);
+        }
 
         sightItems.forEach((spot) => list.appendChild(buildCardEl(spot)));
 
