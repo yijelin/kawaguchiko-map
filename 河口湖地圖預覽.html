@@ -696,6 +696,62 @@
       color: #475569;
       margin-bottom: 2px;
     }
+    .popup-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .popup-btn.secondary {
+      background: #0f172a;
+      border: none;
+      cursor: pointer;
+    }
+    .popup-btn.secondary:hover { background: #334155; }
+    .nearest-walk-box {
+      font-size: 11.5px;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      border-radius: 6px;
+      padding: 4px 8px;
+      margin: 5px 0 7px;
+      font-weight: 600;
+    }
+    .backup-banner {
+      position: fixed;
+      top: 12px;
+      left: calc(50% + 200px);
+      transform: translateX(-50%);
+      z-index: 1200;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      background: rgba(15, 23, 42, 0.92);
+      color: #ffffff;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.28);
+      max-width: 90vw;
+      white-space: nowrap;
+    }
+    @media (max-width: 768px) {
+      .backup-banner { left: 50%; top: 10px; font-size: 11.5px; }
+    }
+    .backup-banner.show { display: inline-flex; }
+    .backup-banner button {
+      border: none;
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .backup-banner button:hover { background: rgba(255, 255, 255, 0.35); }
     .extra-links {
       display: flex;
       flex-wrap: wrap;
@@ -1041,6 +1097,10 @@
   </aside>
 
   <main id="map"></main>
+  <div id="backup-banner" class="backup-banner">
+    <span id="backup-banner-text"></span>
+    <button type="button" onclick="clearBackupRoutes()">✕ 隱藏路線</button>
+  </div>
 
   <script
     src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
@@ -1996,8 +2056,8 @@
         "day": "D1",
         "from": 2,
         "to": 1,
-        "label": "Skyliner/N'EX",
-        "time": "約 75–90 分鐘",
+        "label": "🚆 Skyliner/N'EX",
+        "time": "電車約 75–90 分鐘",
         "distance": "約 75 公里",
         "detail": "【Day 1】14:00 搭 Skyliner 或 N'EX 前往新宿住宿放行李（新宿三丁目 E1 出口最近）。",
         "color": "#1a73e8",
@@ -2006,9 +2066,20 @@
       {
         "day": "D1",
         "from": 1,
+        "to": 3,
+        "label": "🚶 步行 4分",
+        "time": "步行約 4 分鐘",
+        "distance": "約 0.3 公里",
+        "detail": "【Day 1】從民宿步行 4 分鐘即達花園神社（新宿三丁目 E2 出口旁）。",
+        "color": "#1a73e8",
+        "mode": "walking"
+      },
+      {
+        "day": "D1",
+        "from": 1,
         "to": 4,
-        "label": "丸之內線 18分",
-        "time": "約 18 分鐘",
+        "label": "🚆 丸之內線 18分",
+        "time": "地鐵約 18 分鐘",
         "distance": "約 7 公里",
         "detail": "【Day 1】17:00 前往東京車站晚餐，18:30–19:30 逛 KITTE／新丸之內大廈看車站夜景＋行幸通冬季點燈。",
         "color": "#1a73e8",
@@ -2018,7 +2089,7 @@
         "day": "UNPLANNED",
         "from": 1,
         "to": 12,
-        "label": "備選・大江戶線 25分",
+        "label": "🚆 大江戶線 25分",
         "time": "大江戶線約 25 分鐘",
         "distance": "約 6.5 公里",
         "detail": "【Day 1 備選】新宿西口搭都營大江戶線至大門站步行 5 分→增上寺＋芝公園＋東京鐵塔。",
@@ -2029,7 +2100,7 @@
         "day": "UNPLANNED",
         "from": 12,
         "to": 4,
-        "label": "車程 12-15分",
+        "label": "🚗/🚆 12-15分",
         "time": "計程車／JR 約 12–15 分鐘",
         "distance": "約 3.5 公里",
         "detail": "【備選比較】增上寺距東京車站約 3.5 公里，若想從東京車站轉往港區夜景也很近。",
@@ -2040,7 +2111,7 @@
         "day": "UNPLANNED",
         "from": 12,
         "to": 14,
-        "label": "步行 7分",
+        "label": "🚶 步行 7分",
         "time": "步行約 7 分鐘",
         "distance": "約 0.5 公里",
         "detail": "【備選串聯】增上寺穿過芝公園步行約 7 分即達東京鐵塔。",
@@ -2051,7 +2122,7 @@
         "day": "UNPLANNED",
         "from": 13,
         "to": 14,
-        "label": "步行 5分",
+        "label": "🚶 步行 5分",
         "time": "步行約 5 分鐘",
         "distance": "約 0.4 公里",
         "detail": "【備選串聯】芝公園就在東京鐵塔旁，步行約 5 分鐘。",
@@ -2062,7 +2133,7 @@
         "day": "UNPLANNED",
         "from": 13,
         "to": 1,
-        "label": "地鐵 25分",
+        "label": "🚆 地鐵 25分",
         "time": "地鐵約 25 分鐘",
         "distance": "約 6.5 公里",
         "detail": "【備選交通】芝公園／大門站搭都營大江戶線直回新宿西口。",
@@ -2073,7 +2144,7 @@
         "day": "UNPLANNED",
         "from": 14,
         "to": 1,
-        "label": "大江戶線 25分",
+        "label": "🚆 大江戶線 25分",
         "time": "大江戶線約 25 分鐘",
         "distance": "約 6.5 公里",
         "detail": "【備選交通】赤羽橋站搭都營大江戶線可直回新宿／東新宿方向。",
@@ -2084,7 +2155,7 @@
         "day": "UNPLANNED",
         "from": 14,
         "to": 15,
-        "label": "步行 7分",
+        "label": "🚶 步行 7分",
         "time": "步行約 7 分鐘",
         "distance": "約 0.5 公里",
         "detail": "【備選晚餐】東京鐵塔步行約 7 分鐘可達野田岩鰻魚飯本店。",
@@ -2095,7 +2166,7 @@
         "day": "UNPLANNED",
         "from": 30,
         "to": 1,
-        "label": "丸之內線 18分",
+        "label": "🚆 丸之內線 18分",
         "time": "丸之內線約 18 分鐘",
         "distance": "約 6.0 公里",
         "detail": "【D3 備案】新宿三丁目搭丸之內線至東京／大手町站步行即達皇居。",
@@ -2105,8 +2176,19 @@
       {
         "day": "UNPLANNED",
         "from": 30,
+        "to": 4,
+        "label": "🚶 步行 10分",
+        "time": "步行約 10 分鐘",
+        "distance": "約 1.1 公里",
+        "detail": "【D3 備案】皇居與東京車站丸之內側步行約 10 分鐘。",
+        "color": "#94a3b8",
+        "mode": "walking"
+      },
+      {
+        "day": "UNPLANNED",
+        "from": 30,
         "to": 31,
-        "label": "地鐵 22分",
+        "label": "🚆 地鐵 22分",
         "time": "地鐵約 22 分鐘",
         "distance": "約 6.5 公里",
         "detail": "【D3 備案】皇居逛完可從日本橋／神田轉銀座線或都營淺草線直達淺草。",
@@ -2117,7 +2199,7 @@
         "day": "D2",
         "from": 1,
         "to": 16,
-        "label": "JR+單軌 75分",
+        "label": "🚆 JR+單軌 75分",
         "time": "約 75 分鐘（JR 50分＋單軌 14分）",
         "distance": "約 55 公里",
         "detail": "【Day 2】新宿搭 JR 湘南新宿線（08:24 或 08:41）至大船站（¥918），轉湘南懸吊式單軌電車至江之島。",
@@ -2127,9 +2209,42 @@
       {
         "day": "D2",
         "from": 16,
+        "to": 17,
+        "label": "🚶 步行 6分",
+        "time": "步行約 6 分鐘",
+        "distance": "約 0.4 公里",
+        "detail": "【Day 2】過弁天橋沿仲見世商店街步行約 6 分即達江島神社與 Escar 手扶梯入口。",
+        "color": "#ea580c",
+        "mode": "walking"
+      },
+      {
+        "day": "D2",
+        "from": 17,
+        "to": 18,
+        "label": "🚶 手扶梯 6分",
+        "time": "搭手扶梯＋步行約 6 分鐘",
+        "distance": "約 0.35 公里",
+        "detail": "【Day 2】搭 Escar 手扶梯輕鬆上山頂科金花園與 Sea Candle 燈塔。",
+        "color": "#ea580c",
+        "mode": "walking"
+      },
+      {
+        "day": "D2",
+        "from": 18,
+        "to": 19,
+        "label": "🚶 步行 10分",
+        "time": "步行約 10 分鐘",
+        "distance": "約 0.65 公里",
+        "detail": "【Day 2】沿山頂步道經奧津宮、龍戀之鐘下階梯至稚兒之淵與岩屋洞窟。",
+        "color": "#ea580c",
+        "mode": "walking"
+      },
+      {
+        "day": "D2",
+        "from": 16,
         "to": 20,
-        "label": "江之電 5分",
-        "time": "約 5 分鐘",
+        "label": "🚆 江之電 5分",
+        "time": "江之電約 5 分鐘",
         "distance": "約 2 公里",
         "detail": "【Day 2】午餐後搭江之電沿海岸線前往鎌倉高校前站。",
         "color": "#ea580c",
@@ -2139,8 +2254,8 @@
         "day": "D2",
         "from": 20,
         "to": 21,
-        "label": "江之電 10分",
-        "time": "約 10 分鐘",
+        "label": "🚆 江之電 10分",
+        "time": "江之電約 10 分鐘（長谷站步行 5 分）",
         "distance": "約 3.5 公里",
         "detail": "【Day 2】14:00 抵達長谷站步行赴長谷寺（參觀約 1 小時）。",
         "color": "#ea580c",
@@ -2150,7 +2265,7 @@
         "day": "D2",
         "from": 21,
         "to": 22,
-        "label": "步行 8分",
+        "label": "🚶 步行 8分",
         "time": "步行約 8 分鐘",
         "distance": "約 0.6 公里",
         "detail": "【Day 2】15:30 參觀鎌倉大佛（約 30 分），隨後赴鎌倉站搭 16:29 JR 返回新宿。",
@@ -2161,8 +2276,8 @@
         "day": "D3",
         "from": 1,
         "to": 29,
-        "label": "副都心線 10分",
-        "time": "約 10 分鐘",
+        "label": "🚆 副都心線 10分",
+        "time": "地鐵約 10 分鐘",
         "distance": "約 2.8 公里",
         "detail": "【Day 3】09:00 出發，新宿三丁目搭東京 Metro 副都心線直達明治神宮前〈原宿〉站。",
         "color": "#15803d",
@@ -2172,8 +2287,8 @@
         "day": "D3",
         "from": 29,
         "to": 31,
-        "label": "JR+銀座線 35分",
-        "time": "約 30–35 分鐘",
+        "label": "🚆 JR+銀座線 35分",
+        "time": "電車約 30–35 分鐘",
         "distance": "約 11 公里",
         "detail": "【Day 3】10:30 原宿搭 JR 山手線轉神田→東京 Metro 銀座線直達淺草站，11:30 淺草午餐。",
         "color": "#15803d",
@@ -2181,10 +2296,32 @@
       },
       {
         "day": "D3",
+        "from": 31,
+        "to": 32,
+        "label": "🚶 步行 7分",
+        "time": "步行約 7 分鐘",
+        "distance": "約 0.55 公里",
+        "detail": "【Day 3】逛完淺草寺步行 7 分鐘至吾妻橋碼頭，準備搭 14:10 水上巴士。",
+        "color": "#15803d",
+        "mode": "walking"
+      },
+      {
+        "day": "D3",
+        "from": 32,
+        "to": 33,
+        "label": "🚶 步行 15分",
+        "time": "步行約 15 分鐘（跨吾妻橋）",
+        "distance": "約 1.1 公里",
+        "detail": "【Day 3】隔隅田川相望，在隅田公園即可遠拍晴空塔；步行過去約 15 分鐘。",
+        "color": "#15803d",
+        "mode": "walking"
+      },
+      {
+        "day": "D3",
         "from": 32,
         "to": 44,
-        "label": "水上巴士 50分",
-        "time": "約 50–60 分鐘",
+        "label": "🚢 水上巴士 50分",
+        "time": "搭船約 50–60 分鐘",
         "distance": "約 10 公里",
         "detail": "【Day 3】14:10 吾妻橋搭水上巴士沿隅田川直航台場海濱公園，15:10 抵達台場。",
         "color": "#15803d",
@@ -2192,9 +2329,31 @@
       },
       {
         "day": "D3",
+        "from": 44,
+        "to": 46,
+        "label": "🚶 步行 4分",
+        "time": "步行約 4 分鐘",
+        "distance": "約 0.3 公里",
+        "detail": "【Day 3】海濱公園拍完自由女神與彩虹大橋，步行 4 分即進 AQUA CiTY 逛街用餐。",
+        "color": "#15803d",
+        "mode": "walking"
+      },
+      {
+        "day": "D3",
+        "from": 46,
+        "to": 45,
+        "label": "🚶 步行 7分",
+        "time": "步行約 7 分鐘",
+        "distance": "約 0.55 公里",
+        "detail": "【Day 3】沿天橋步行約 7 分鐘可達 DiverCity 看獨角獸鋼彈與哆啦A夢未來百貨。",
+        "color": "#15803d",
+        "mode": "walking"
+      },
+      {
+        "day": "D3",
         "from": 46,
         "to": 1,
-        "label": "回新宿 30-45分",
+        "label": "🚆 回新宿 30-45分",
         "time": "臨海線直通約 30 分／百合海鷗轉車約 45 分",
         "distance": "約 13 公里",
         "detail": "【Day 3】19:00 回程：可搭百合海鷗號轉銀座線＋丸之內線直達新宿三丁目，或走至東京 Teleport 站搭臨海線直通 JR 埼京線至新宿。",
@@ -3144,6 +3303,45 @@
       return { text, linksHtml };
     }
 
+    function calcDistKm(lat1, lng1, lat2, lng2) {
+      const R = 6371;
+      const toRad = (d) => (d * Math.PI) / 180;
+      const dLat = toRad(lat2 - lat1);
+      const dLng = toRad(lng2 - lng1);
+      const a = Math.sin(dLat / 2) ** 2 +
+        Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) ** 2;
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    function buildNearestWalkHtml(spot) {
+      if (activeLegId !== "tokyo" || isUnplanned(spot)) return "";
+      const leg = getLeg();
+      const candidates = leg.spots.filter((o) =>
+        o.id !== spot.id &&
+        !isFoodSpot(o) &&
+        !isUnplanned(o) &&
+        (o.dayGroup === spot.dayGroup || o.dayGroup === "SHARED" || spot.dayGroup === "SHARED")
+      );
+      if (!candidates.length) return "";
+      let nearest = null;
+      let minKm = Infinity;
+      candidates.forEach((o) => {
+        const d = calcDistKm(spot.lat, spot.lng, o.lat, o.lng);
+        if (d < minKm) {
+          minKm = d;
+          nearest = o;
+        }
+      });
+      if (!nearest) return "";
+      const meters = Math.round(minKm * 1000);
+      if (minKm <= 1.2) {
+        const walkMin = Math.max(1, Math.round((minKm * 1.25 * 1000) / 75));
+        return `<div class="nearest-walk-box">🚶 距最近景點「${nearest.name}」步行約 ${walkMin} 分（約 ${meters}m）</div>`;
+      }
+      const kmStr = minKm < 10 ? minKm.toFixed(1) : Math.round(minKm);
+      return `<div class="nearest-walk-box">🚆 距最近景點「${nearest.name}」約 ${kmStr} 公里（建議搭電車／計程車）</div>`;
+    }
+
     function buildBackupTimesHtml(spot) {
       if (!isUnplanned(spot)) return "";
       const leg = getLeg();
@@ -3169,6 +3367,9 @@
       const titlePrefix = isFoodSpot(spot)
         ? `${getFoodEmoji(spot)} `
         : (spot.displayNum ? `${spot.displayNum}. ` : "");
+      const hasBackupRoutes = isUnplanned(spot) && getLeg().routes.some(
+        (r) => r.day === "UNPLANNED" && (r.from === spot.id || r.to === spot.id)
+      );
       return `
         <div class="popup-wrap">
           <div class="popup-title">${titlePrefix}${spot.name}</div>
@@ -3179,9 +3380,13 @@
           </div>
           ${spot.overlap ? `<div class="${ovCls}">${spot.overlap}</div>` : ""}
           <div class="popup-note" style="border-left-color:${color};">${parsed.text}</div>
+          ${buildNearestWalkHtml(spot)}
           ${buildBackupTimesHtml(spot)}
           ${parsed.linksHtml}
-          <a class="popup-btn" href="${spot.url}" target="_blank" rel="noopener noreferrer">在 Google Maps 開啟 ↗</a>
+          <div class="popup-btn-row">
+            <a class="popup-btn" href="${spot.url}" target="_blank" rel="noopener noreferrer">在 Google Maps 開啟 ↗</a>
+            ${hasBackupRoutes ? `<button type="button" class="popup-btn secondary" onclick="viewBackupRoutesOnly(${spot.id})">🗺️ 看地圖路線</button>` : ""}
+          </div>
         </div>
       `;
     }
@@ -3338,7 +3543,7 @@
       if (!a || !b) return;
       const travelMode = route.mode || "driving";
       const dirUrl = `https://www.google.com/maps/dir/?api=1&origin=${a.lat},${a.lng}&destination=${b.lat},${b.lng}&travelmode=${travelMode}`;
-      const iconPrefix = travelMode === "driving" ? "🚗" : "🚆";
+      const iconPrefix = travelMode === "driving" ? "🚗" : (travelMode === "walking" ? "🚶" : "🚆");
       const popupHtml = `
         <div class="popup-wrap">
           <div class="popup-title">${iconPrefix} ${a.name} ↔ ${b.name}</div>
@@ -3351,7 +3556,7 @@
         color: isBackup ? "#64748b" : route.color,
         weight: isBackup ? 2.5 : 3,
         opacity: isBackup ? 0.78 : 0.82,
-        dashArray: "6, 7"
+        dashArray: travelMode === "walking" ? "3, 6" : "6, 7"
       });
       line._isBackupRoute = Boolean(isBackup);
       line.bindPopup(popupHtml).addTo(targetGroup);
@@ -3362,8 +3567,8 @@
         icon: L.divIcon({
           className: "drive-pill-wrap",
           html: `<div class="drive-pill" style="border-color:${isBackup ? "#64748b" : route.color};color:${isBackup ? "#334155" : "#0f172a"};">${route.label}</div>`,
-          iconSize: [96, 20],
-          iconAnchor: [48, 10]
+          iconSize: [104, 20],
+          iconAnchor: [52, 10]
         }),
         zIndexOffset: isBackup ? 500 : 100
       });
@@ -3373,17 +3578,50 @@
 
     function clearBackupRoutes() {
       backupRouteLayerGroup.clearLayers();
+      const banner = document.getElementById("backup-banner");
+      if (banner) banner.classList.remove("show");
     }
+    window.clearBackupRoutes = clearBackupRoutes;
 
     function showBackupRoutesFor(spotId) {
-      clearBackupRoutes();
+      backupRouteLayerGroup.clearLayers();
       const leg = getLeg();
+      const spot = spotById[spotId];
+      let count = 0;
       leg.routes.forEach((route) => {
         if (route.day === "UNPLANNED" && (route.from === spotId || route.to === spotId)) {
           addRouteToGroup(route, backupRouteLayerGroup, true);
+          count++;
         }
       });
+      const banner = document.getElementById("backup-banner");
+      const bannerText = document.getElementById("backup-banner-text");
+      if (banner && bannerText && spot && count > 0) {
+        bannerText.textContent = `📍 顯示「${spot.name}」周邊車程`;
+        banner.classList.add("show");
+      } else if (banner) {
+        banner.classList.remove("show");
+      }
     }
+
+    function viewBackupRoutesOnly(spotId) {
+      showBackupRoutesFor(spotId);
+      map.closePopup();
+      const leg = getLeg();
+      const pts = [];
+      const spot = spotById[spotId];
+      if (spot) pts.push([spot.lat, spot.lng]);
+      leg.routes.forEach((r) => {
+        if (r.day === "UNPLANNED" && (r.from === spotId || r.to === spotId)) {
+          const other = spotById[r.from === spotId ? r.to : r.from];
+          if (other) pts.push([other.lat, other.lng]);
+        }
+      });
+      if (pts.length > 1) {
+        map.fitBounds(L.latLngBounds(pts).pad(0.22), { maxZoom: 14 });
+      }
+    }
+    window.viewBackupRoutesOnly = viewBackupRoutesOnly;
 
     map.on("popupopen", (e) => {
       const src = e.popup && e.popup._source;
@@ -3398,14 +3636,8 @@
       clearBackupRoutes();
     });
 
-    map.on("popupclose", () => {
-      setTimeout(() => {
-        if (!map._popup) clearBackupRoutes();
-      }, 60);
-    });
-
     map.on("click", () => {
-      clearBackupRoutes();
+      if (!map._popup) clearBackupRoutes();
     });
 
     function renderMapLayers() {
