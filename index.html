@@ -681,6 +681,21 @@
       border-radius: 6px;
     }
     .popup-btn:hover { background: #1557b0; }
+    .backup-times {
+      font-size: 11.5px;
+      line-height: 1.45;
+      background: #f1f5f9;
+      border: 1px dashed #94a3b8;
+      border-radius: 6px;
+      padding: 5px 8px;
+      margin: 6px 0 8px;
+      color: #334155;
+    }
+    .backup-times-title {
+      font-weight: 800;
+      color: #475569;
+      margin-bottom: 2px;
+    }
     .extra-links {
       display: flex;
       flex-wrap: wrap;
@@ -2003,10 +2018,98 @@
         "day": "UNPLANNED",
         "from": 1,
         "to": 12,
-        "label": "備選・大江戶線",
-        "time": "約 25 分鐘",
+        "label": "備選・大江戶線 25分",
+        "time": "大江戶線約 25 分鐘",
         "distance": "約 6.5 公里",
         "detail": "【Day 1 備選】新宿西口搭都營大江戶線至大門站步行 5 分→增上寺＋芝公園＋東京鐵塔。",
+        "color": "#94a3b8",
+        "mode": "transit"
+      },
+      {
+        "day": "UNPLANNED",
+        "from": 12,
+        "to": 4,
+        "label": "車程 12-15分",
+        "time": "計程車／JR 約 12–15 分鐘",
+        "distance": "約 3.5 公里",
+        "detail": "【備選比較】增上寺距東京車站約 3.5 公里，若想從東京車站轉往港區夜景也很近。",
+        "color": "#94a3b8",
+        "mode": "transit"
+      },
+      {
+        "day": "UNPLANNED",
+        "from": 12,
+        "to": 14,
+        "label": "步行 7分",
+        "time": "步行約 7 分鐘",
+        "distance": "約 0.5 公里",
+        "detail": "【備選串聯】增上寺穿過芝公園步行約 7 分即達東京鐵塔。",
+        "color": "#94a3b8",
+        "mode": "walking"
+      },
+      {
+        "day": "UNPLANNED",
+        "from": 13,
+        "to": 14,
+        "label": "步行 5分",
+        "time": "步行約 5 分鐘",
+        "distance": "約 0.4 公里",
+        "detail": "【備選串聯】芝公園就在東京鐵塔旁，步行約 5 分鐘。",
+        "color": "#94a3b8",
+        "mode": "walking"
+      },
+      {
+        "day": "UNPLANNED",
+        "from": 13,
+        "to": 1,
+        "label": "地鐵 25分",
+        "time": "地鐵約 25 分鐘",
+        "distance": "約 6.5 公里",
+        "detail": "【備選交通】芝公園／大門站搭都營大江戶線直回新宿西口。",
+        "color": "#94a3b8",
+        "mode": "transit"
+      },
+      {
+        "day": "UNPLANNED",
+        "from": 14,
+        "to": 1,
+        "label": "大江戶線 25分",
+        "time": "大江戶線約 25 分鐘",
+        "distance": "約 6.5 公里",
+        "detail": "【備選交通】赤羽橋站搭都營大江戶線可直回新宿／東新宿方向。",
+        "color": "#94a3b8",
+        "mode": "transit"
+      },
+      {
+        "day": "UNPLANNED",
+        "from": 14,
+        "to": 15,
+        "label": "步行 7分",
+        "time": "步行約 7 分鐘",
+        "distance": "約 0.5 公里",
+        "detail": "【備選晚餐】東京鐵塔步行約 7 分鐘可達野田岩鰻魚飯本店。",
+        "color": "#94a3b8",
+        "mode": "walking"
+      },
+      {
+        "day": "UNPLANNED",
+        "from": 30,
+        "to": 1,
+        "label": "丸之內線 18分",
+        "time": "丸之內線約 18 分鐘",
+        "distance": "約 6.0 公里",
+        "detail": "【D3 備案】新宿三丁目搭丸之內線至東京／大手町站步行即達皇居。",
+        "color": "#94a3b8",
+        "mode": "transit"
+      },
+      {
+        "day": "UNPLANNED",
+        "from": 30,
+        "to": 31,
+        "label": "地鐵 22分",
+        "time": "地鐵約 22 分鐘",
+        "distance": "約 6.5 公里",
+        "detail": "【D3 備案】皇居逛完可從日本橋／神田轉銀座線或都營淺草線直達淺草。",
         "color": "#94a3b8",
         "mode": "transit"
       },
@@ -2698,6 +2801,160 @@
         "detail": "【未排入】海蒂村位於北杜市，單程需 1 小時且 1 月非花季，不建議在還車前來回拉車。",
         "color": "#94a3b8",
         "mode": "driving"
+      },
+      {
+        "day": "UNPLANNED",
+        "from": 13,
+        "to": 16,
+        "label": "55-65分",
+        "time": "約 55–65 分鐘",
+        "distance": "約 48 公里",
+        "detail": "【備用距離參考】若從朝霧高原北上北杜市海蒂村約需 1 小時。",
+        "color": "#94a3b8",
+        "mode": "driving"
+      },
+      {
+        "day": "UNPLANNED",
+        "from": 6,
+        "to": 19,
+        "label": "3分",
+        "time": "車程約 3 分鐘",
+        "distance": "約 1.2 公里",
+        "detail": "【備用距離參考】八木崎公園與冬花火主會場大池公園僅隔 3 分鐘車程。",
+        "color": "#94a3b8",
+        "mode": "driving"
+      },
+      {
+        "day": "UNPLANNED",
+        "from": 6,
+        "to": 18,
+        "label": "3-4分",
+        "time": "車程約 3–4 分鐘",
+        "distance": "約 1.3 公里",
+        "detail": "【備用距離參考】距第 1 晚住宿富士晴 House 約 3–4 分鐘車程。",
+        "color": "#94a3b8",
+        "mode": "driving"
+      },
+      {
+        "day": "UNPLANNED",
+        "from": 6,
+        "to": 4,
+        "label": "6分",
+        "time": "車程約 6 分鐘",
+        "distance": "約 2.6 公里",
+        "detail": "【備用距離參考】距河口湖音樂與森林美術館約 6 分鐘車程。",
+        "color": "#94a3b8",
+        "mode": "driving"
+      },
+      {
+        "day": "UNPLANNED",
+        "from": 8,
+        "to": 9,
+        "label": "3分",
+        "time": "車程約 3 分鐘",
+        "distance": "約 1.1 公里",
+        "detail": "【備用距離參考】鳴澤冰穴與富岳風穴僅隔 3 分鐘車程（本行程改走較平緩的風穴）。",
+        "color": "#94a3b8",
+        "mode": "driving"
+      },
+      {
+        "day": "UNPLANNED",
+        "from": 8,
+        "to": 7,
+        "label": "7分",
+        "time": "車程約 7 分鐘",
+        "distance": "約 4.2 公里",
+        "detail": "【備用距離參考】距西湖療癒之里根場約 7 分鐘車程。",
+        "color": "#94a3b8",
+        "mode": "driving"
+      },
+      {
+        "day": "UNPLANNED",
+        "from": 8,
+        "to": 10,
+        "label": "4分",
+        "time": "車程約 4 分鐘",
+        "distance": "約 2.5 公里",
+        "detail": "【備用距離參考】距鳴澤道之驛約 4 分鐘車程。",
+        "color": "#94a3b8",
+        "mode": "driving"
+      },
+      {
+        "day": "UNPLANNED",
+        "from": 10,
+        "to": 9,
+        "label": "5分",
+        "time": "車程約 5 分鐘",
+        "distance": "約 3.3 公里",
+        "detail": "【順路補給參考】富岳風穴往東 5 分鐘可達鳴澤道之驛。",
+        "color": "#94a3b8",
+        "mode": "driving"
+      },
+      {
+        "day": "UNPLANNED",
+        "from": 10,
+        "to": 13,
+        "label": "15分",
+        "time": "車程約 15 分鐘",
+        "distance": "約 12 公里",
+        "detail": "【順路補給參考】從朝霧高原道之驛返程約 15 分鐘經鳴澤道之驛。",
+        "color": "#94a3b8",
+        "mode": "driving"
+      },
+      {
+        "day": "UNPLANNED",
+        "from": 10,
+        "to": 20,
+        "label": "15分",
+        "time": "車程約 15 分鐘",
+        "distance": "約 9.5 公里",
+        "detail": "【順路補給參考】從鳴澤道之驛開回美富士園約 15 分鐘。",
+        "color": "#94a3b8",
+        "mode": "driving"
+      },
+      {
+        "day": "UNPLANNED",
+        "from": 21,
+        "to": 12,
+        "label": "10-12分",
+        "time": "車程約 10–12 分鐘",
+        "distance": "約 5.0 公里",
+        "detail": "【D3 預備順遊】從北口本宮冨士淺間神社往東開約 10–12 分即達忍野八海。",
+        "color": "#94a3b8",
+        "mode": "driving"
+      },
+      {
+        "day": "UNPLANNED",
+        "from": 21,
+        "to": 11,
+        "label": "15分",
+        "time": "車程約 15 分鐘",
+        "distance": "約 7.5 公里",
+        "detail": "【D3 預備順遊】距新倉山淺間公園約 15 分鐘車程。",
+        "color": "#94a3b8",
+        "mode": "driving"
+      },
+      {
+        "day": "UNPLANNED",
+        "from": 21,
+        "to": 5,
+        "label": "15-18分",
+        "time": "車程約 15–18 分鐘",
+        "distance": "約 8.5 公里",
+        "detail": "【D3 預備順遊】忍野八海開往富士山世界遺產中心約 15–18 分鐘。",
+        "color": "#94a3b8",
+        "mode": "driving"
+      },
+      {
+        "day": "UNPLANNED",
+        "from": 21,
+        "to": 17,
+        "label": "18-20分",
+        "time": "車程約 18–20 分鐘",
+        "distance": "約 9.0 公里",
+        "detail": "【還車時間提醒】忍野八海開回河口湖站前還車處約 18–20 分鐘，建議最晚 13:20 出發。",
+        "color": "#94a3b8",
+        "mode": "driving"
       }
     ]
   }
@@ -2767,6 +3024,7 @@
 
     const spotLayerGroup = L.layerGroup().addTo(map);
     const routeLayerGroup = L.layerGroup().addTo(map);
+    const backupRouteLayerGroup = L.layerGroup().addTo(map);
     let markers = {};
     let spotById = {};
 
@@ -2886,6 +3144,22 @@
       return { text, linksHtml };
     }
 
+    function buildBackupTimesHtml(spot) {
+      if (!isUnplanned(spot)) return "";
+      const leg = getLeg();
+      const rel = leg.routes.filter((r) => r.day === "UNPLANNED" && (r.from === spot.id || r.to === spot.id));
+      if (!rel.length) return "";
+      const rows = rel.map((r) => {
+        const otherId = r.from === spot.id ? r.to : r.from;
+        const other = spotById[otherId];
+        if (!other) return "";
+        const labelPrefix = other.displayNum ? `#${other.displayNum} ` : "";
+        return `<div>↔ ${labelPrefix}${other.name}：<strong>${r.time}</strong>（${r.distance}）</div>`;
+      }).filter(Boolean).join("");
+      if (!rows) return "";
+      return `<div class="backup-times"><div class="backup-times-title">🚗 與周邊景點車程／交通參考</div>${rows}</div>`;
+    }
+
     function buildPopupHtml(spot) {
       const color = getSpotSolidColor(spot);
       const wCls = getWinterPillClass(spot.winter);
@@ -2905,6 +3179,7 @@
           </div>
           ${spot.overlap ? `<div class="${ovCls}">${spot.overlap}</div>` : ""}
           <div class="popup-note" style="border-left-color:${color};">${parsed.text}</div>
+          ${buildBackupTimesHtml(spot)}
           ${parsed.linksHtml}
           <a class="popup-btn" href="${spot.url}" target="_blank" rel="noopener noreferrer">在 Google Maps 開啟 ↗</a>
         </div>
@@ -2915,9 +3190,11 @@
       markers = {};
       spotById = {};
       const leg = getLeg();
-      const panPad = isMobileView() ? [16, 16] : [40, 40];
       leg.spots.forEach((spot) => {
         spotById[spot.id] = spot;
+      });
+      const panPad = isMobileView() ? [16, 16] : [40, 40];
+      leg.spots.forEach((spot) => {
         let z = 150;
         if (isAnchorSpot(spot)) z = 400;
         else if (isFoodSpot(spot)) z = isUnplanned(spot) ? -120 : 60;
@@ -2927,6 +3204,7 @@
           icon: createPinIcon(spot),
           zIndexOffset: z
         });
+        marker._spotId = spot.id;
         marker.bindPopup(buildPopupHtml(spot), {
           autoPan: true,
           autoPanPaddingTopLeft: panPad,
@@ -3046,16 +3324,94 @@
     window.focusByName = focusByName;
 
     function routeMatchesMode(route) {
+      if (route.day === "UNPLANNED") return false; // 灰色備用景點車程預設不顯示，點選該景點時才顯示
       if (activeDayMode === "food_only") return false;
       if (activeDayMode === "all") return true;
-      if (activeDayMode === "planned") return route.day !== "UNPLANNED";
-      if (activeDayMode === "unplanned") return route.day === "UNPLANNED";
+      if (activeDayMode === "planned") return true;
+      if (activeDayMode === "unplanned") return false;
       return route.day === activeDayMode;
     }
+
+    function addRouteToGroup(route, targetGroup, isBackup) {
+      const a = spotById[route.from];
+      const b = spotById[route.to];
+      if (!a || !b) return;
+      const travelMode = route.mode || "driving";
+      const dirUrl = `https://www.google.com/maps/dir/?api=1&origin=${a.lat},${a.lng}&destination=${b.lat},${b.lng}&travelmode=${travelMode}`;
+      const iconPrefix = travelMode === "driving" ? "🚗" : "🚆";
+      const popupHtml = `
+        <div class="popup-wrap">
+          <div class="popup-title">${iconPrefix} ${a.name} ↔ ${b.name}</div>
+          <div class="meta-pills"><span class="pill pill-warn">${route.time}</span><span class="pill pill-ok">${route.distance}</span></div>
+          <div class="popup-note" style="border-left-color:${route.color};">${route.detail}</div>
+          <a class="popup-btn" href="${dirUrl}" target="_blank" rel="noopener noreferrer">開啟 Google Maps 路線導航 ↗</a>
+        </div>
+      `;
+      const line = L.polyline([[a.lat, a.lng], [b.lat, b.lng]], {
+        color: isBackup ? "#64748b" : route.color,
+        weight: isBackup ? 2.5 : 3,
+        opacity: isBackup ? 0.78 : 0.82,
+        dashArray: "6, 7"
+      });
+      line._isBackupRoute = Boolean(isBackup);
+      line.bindPopup(popupHtml).addTo(targetGroup);
+
+      const midLat = (a.lat + b.lat) / 2;
+      const midLng = (a.lng + b.lng) / 2;
+      const pillMarker = L.marker([midLat, midLng], {
+        icon: L.divIcon({
+          className: "drive-pill-wrap",
+          html: `<div class="drive-pill" style="border-color:${isBackup ? "#64748b" : route.color};color:${isBackup ? "#334155" : "#0f172a"};">${route.label}</div>`,
+          iconSize: [96, 20],
+          iconAnchor: [48, 10]
+        }),
+        zIndexOffset: isBackup ? 500 : 100
+      });
+      pillMarker._isBackupRoute = Boolean(isBackup);
+      pillMarker.bindPopup(popupHtml).addTo(targetGroup);
+    }
+
+    function clearBackupRoutes() {
+      backupRouteLayerGroup.clearLayers();
+    }
+
+    function showBackupRoutesFor(spotId) {
+      clearBackupRoutes();
+      const leg = getLeg();
+      leg.routes.forEach((route) => {
+        if (route.day === "UNPLANNED" && (route.from === spotId || route.to === spotId)) {
+          addRouteToGroup(route, backupRouteLayerGroup, true);
+        }
+      });
+    }
+
+    map.on("popupopen", (e) => {
+      const src = e.popup && e.popup._source;
+      if (src && src._isBackupRoute) return;
+      if (src && src._spotId) {
+        const s = spotById[src._spotId];
+        if (s && isUnplanned(s)) {
+          showBackupRoutesFor(s.id);
+          return;
+        }
+      }
+      clearBackupRoutes();
+    });
+
+    map.on("popupclose", () => {
+      setTimeout(() => {
+        if (!map._popup) clearBackupRoutes();
+      }, 60);
+    });
+
+    map.on("click", () => {
+      clearBackupRoutes();
+    });
 
     function renderMapLayers() {
       spotLayerGroup.clearLayers();
       routeLayerGroup.clearLayers();
+      clearBackupRoutes();
       const leg = getLeg();
 
       const visibleIds = new Set();
@@ -3070,37 +3426,7 @@
         leg.routes.forEach((route) => {
           if (!routeMatchesMode(route)) return;
           if (!visibleIds.has(route.from) || !visibleIds.has(route.to)) return;
-          const a = spotById[route.from];
-          const b = spotById[route.to];
-          if (!a || !b) return;
-          const travelMode = route.mode || "driving";
-          const dirUrl = `https://www.google.com/maps/dir/?api=1&origin=${a.lat},${a.lng}&destination=${b.lat},${b.lng}&travelmode=${travelMode}`;
-          const iconPrefix = travelMode === "driving" ? "🚗" : "🚆";
-          const popupHtml = `
-            <div class="popup-wrap">
-              <div class="popup-title">${iconPrefix} ${a.name} ↔ ${b.name}</div>
-              <div class="meta-pills"><span class="pill pill-warn">${route.time}</span><span class="pill pill-ok">${route.distance}</span></div>
-              <div class="popup-note" style="border-left-color:${route.color};">${route.detail}</div>
-              <a class="popup-btn" href="${dirUrl}" target="_blank" rel="noopener noreferrer">開啟 Google Maps 路線導航 ↗</a>
-            </div>
-          `;
-          L.polyline([[a.lat, a.lng], [b.lat, b.lng]], {
-            color: route.color,
-            weight: route.day === "UNPLANNED" ? 2 : 3,
-            opacity: route.day === "UNPLANNED" ? 0.55 : 0.82,
-            dashArray: "6, 7"
-          }).bindPopup(popupHtml).addTo(routeLayerGroup);
-
-          const midLat = (a.lat + b.lat) / 2;
-          const midLng = (a.lng + b.lng) / 2;
-          L.marker([midLat, midLng], {
-            icon: L.divIcon({
-              className: "drive-pill-wrap",
-              html: `<div class="drive-pill" style="border-color:${route.color};color:${route.day === "UNPLANNED" ? "#64748b" : "#0f172a"};">${route.label}</div>`,
-              iconSize: [86, 20],
-              iconAnchor: [43, 10]
-            })
-          }).bindPopup(popupHtml).addTo(routeLayerGroup);
+          addRouteToGroup(route, routeLayerGroup, false);
         });
       }
     }
