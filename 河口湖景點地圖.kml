@@ -2,7 +2,7 @@
 <kml xmlns="http://www.opengis.net/kml/2.2">
   <Document>
     <name>河口湖冬季行程地圖（依天數配色）</name>
-    <description>由 河口湖景點清單.csv 同步產生的 20 個地點標註。</description>
+    <description>由 河口湖景點清單.csv 同步產生的 21 個地點標註。</description>
     <Style id="style-d1">
       <IconStyle>
         <color>ffe8731a</color>
@@ -766,6 +766,42 @@ Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E3%83%9B%E3%8
       </ExtendedData>
       <Point>
         <coordinates>138.773593,35.513215,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>忍野八海</name>
+      <styleUrl>#style-unplanned</styleUrl>
+      <description>日文原名：忍野八海
+類型：spot｜行程歸屬：未排進行程（排除／順路備案）｜區域：忍野村（富士吉田東側）｜分類：景點
+標籤：✅ 冬季適合
+說明：預備用灰色景點（D3 上午時間充裕時順遊）
+備註：富士山融雪形成的八座清澈湧泉池，冬季晴天可拍傳統茅草屋與雪白富士山倒影。距 #12 北口本宮冨士淺間神社車程約 12–15 分；若 D3（1/25）上午提早逛完可作預備景點順遊，但務必留意 14:00 河口湖站還車時間。
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E5%BF%8D%E9%87%8E%E5%85%AB%E6%B5%B7</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>忍野八海</value>
+        </Data>
+        <Data name="類型">
+          <value>spot</value>
+        </Data>
+        <Data name="行程天數">
+          <value>未排進行程（排除／順路備案）</value>
+        </Data>
+        <Data name="區域">
+          <value>忍野村（富士吉田東側）</value>
+        </Data>
+        <Data name="分類">
+          <value>景點</value>
+        </Data>
+        <Data name="備註">
+          <value>富士山融雪形成的八座清澈湧泉池，冬季晴天可拍傳統茅草屋與雪白富士山倒影。距 #12 北口本宮冨士淺間神社車程約 12–15 分；若 D3（1/25）上午提早逛完可作預備景點順遊，但務必留意 14:00 河口湖站還車時間。</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=%E5%BF%8D%E9%87%8E%E5%85%AB%E6%B5%B7</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>138.832500,35.460200,0</coordinates>
       </Point>
     </Placemark>
   </Document>
