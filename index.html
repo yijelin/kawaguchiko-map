@@ -928,8 +928,7 @@
       <div class="controls">
         <div id="day-pills" class="day-pills"></div>
         <div class="view-buttons">
-          <button id="btn-core" class="btn active" type="button"></button>
-          <button id="btn-all" class="btn" type="button"></button>
+          <button id="btn-unplanned" class="btn active" type="button">⚪ 未排入：開</button>
           <button id="btn-routes" class="btn active" type="button">🚗 動線：開</button>
           <button id="btn-food" class="btn food-toggle active hidden" type="button">🍽️ 餐廳：開</button>
         </div>
@@ -1034,7 +1033,7 @@
           <div class="itin-step clickable" onclick="focusSpot(5)"><span class="itin-time">11:30–12:20</span><div><span class="itin-spot-link">#5 富士山世界遺產中心</span>（室內順遊；或早點吃午餐）</div></div>
           <div class="itin-step clickable key-return" onclick="focusSpot(17)"><span class="itin-time">12:25–14:00</span><div><strong>🍱 午餐（河口湖站周邊）</strong> → 站前加油 → <strong>🚗 14:00 <span class="itin-spot-link">#17 ニッポンレンタカー</span> 還車結束</strong>（往松本用<strong>🍽️ 晚餐</strong>）</div></div>
         </div>
-        <div class="itin-tip">⚪ 灰色預備／未排入點：<span class="itin-spot-link" onclick="focusSpot(21)">#21 忍野八海</span>（D3 預備順遊）、#10 鳴澤道之驛（回程順路補給）、#6 八木崎公園（無花）、#8 鳴澤冰穴（陡滑重複）、#16 海蒂村（無花且太遠）。</div>
+        <div class="itin-tip">⚪ 灰色預備／未排入點：<span class="itin-spot-link" onclick="focusSpot(21)">#21 忍野八海</span>（D3 預備順遊）、#10 鳴澤道之驛（回程順路補給）、#6 八木崎公園（無花）、#8 鳴澤冰穴（陡滑重複）。</div>
       </div>
       </div>
     </div>
@@ -1092,10 +1091,6 @@
         "label": "全部"
       },
       {
-        "mode": "planned",
-        "label": "✅ 排定行程"
-      },
-      {
         "mode": "D1",
         "label": "D1 (1/20)",
         "dot": "#1a73e8"
@@ -1109,11 +1104,6 @@
         "mode": "D3",
         "label": "D3 (1/22)",
         "dot": "#15803d"
-      },
-      {
-        "mode": "unplanned",
-        "label": "備用景點",
-        "dot": "#94a3b8"
       },
       {
         "mode": "food_only",
@@ -2309,13 +2299,13 @@
     "subtitle": "依天數配色：🔵 Day 1 ｜ 🟠 Day 2 ｜ 🟢 Day 3 ｜ ⚪ 未排進行程",
     "remoteRegion": "北杜市（遠程）",
     "coreLabel": "河口湖＆朝霧（26）",
-    "allLabel": "全部含海蒂村（27）",
+    "allLabel": "全部含海蒂村（26）",
     "routeBtnLabel": "🚗 車程",
     "itinTabLabel": "📅 河口湖 3 天行程",
     "hasFood": true,
-    "spotCount": 21,
+    "spotCount": 20,
     "foodCount": 6,
-    "totalCount": 27,
+    "totalCount": 26,
     "dayMeta": {
       "D1": {
         "color": "#1a73e8",
@@ -2344,10 +2334,6 @@
         "label": "全部"
       },
       {
-        "mode": "planned",
-        "label": "✅ 排定行程"
-      },
-      {
         "mode": "D1",
         "label": "D1 (1/23)",
         "dot": "#1a73e8"
@@ -2361,11 +2347,6 @@
         "mode": "D3",
         "label": "D3 (1/25)",
         "dot": "#15803d"
-      },
-      {
-        "mode": "unplanned",
-        "label": "未排入",
-        "dot": "#94a3b8"
       },
       {
         "mode": "food_only",
@@ -2663,23 +2644,6 @@
         "dayPlan": "D2（1/24 日）",
         "dayGroup": "D2",
         "overlap": "D2 核心主場（09:35 報到 → 10:00 採草莓 → 牧場玩＆午餐 → 12:50 前離開）"
-      },
-      {
-        "id": 16,
-        "displayNum": 16,
-        "itemType": "spot",
-        "name": "海蒂村（Heidi's Village）",
-        "jp": "山梨県立フラワーセンター ハイジの村",
-        "region": "北杜市（遠程）",
-        "category": "景點",
-        "lat": 35.7808,
-        "lng": 138.4645,
-        "note": "主打春夏花海的歐風花卉村。1 月下旬屋外花壇全休眠（僅溫室有花，1–3 月免費入園），且距河口湖單程 1 小時，14:00 還車前來回拉車 2 小時極不划算。",
-        "url": "https://www.google.com/maps/search/?api=1&query=%E5%B1%B1%E6%A2%A8%E7%9C%8C%E7%AB%8B%E3%83%95%E3%83%A9%E3%83%AF%E3%83%BC%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%20%E3%83%8F%E3%82%A4%E3%82%B8%E3%81%AE%E6%9D%91",
-        "winter": "❌ 冬天不適合",
-        "dayPlan": "建議排除",
-        "dayGroup": "UNPLANNED",
-        "overlap": "冬季非花季且太遠 → 建議排除（僅適合離開河口湖往松本移動日順路）"
       },
       {
         "id": 17,
@@ -3228,7 +3192,8 @@
     const legIds = Object.keys(LEGS_DATA);
     const urlLeg = new URLSearchParams(window.location.search).get("leg") || window.location.hash.replace("#", "");
     let activeLegId = LEGS_DATA[urlLeg] ? urlLeg : (legIds[0] || "tokyo");
-    let activeDayMode = "all"; // all | planned | D1 | D2 | D3 | unplanned | food_only
+    let activeDayMode = "all"; // all | D1 | D2 | D3 | food_only
+    let showUnplanned = true;
     let showRoutes = true;
     let showFood = true;
     let sheetState = "half"; // half | collapsed | expanded
@@ -3296,11 +3261,11 @@
 
     function matchesDayMode(spot) {
       const food = isFoodSpot(spot);
-      if (activeDayMode === "food_only") return food;
+      const unplanned = isUnplanned(spot);
+      if (activeDayMode === "food_only") return food && (!unplanned || showUnplanned);
       if (food && !showFood) return false;
+      if (unplanned) return showUnplanned;
       if (activeDayMode === "all") return true;
-      if (activeDayMode === "planned") return !isUnplanned(spot);
-      if (activeDayMode === "unplanned") return isUnplanned(spot);
       if (activeDayMode === "D1") return spot.dayGroup === "D1" || spot.dayGroup === "SHARED";
       if (activeDayMode === "D2") {
         if (activeLegId === "kawaguchiko") return spot.dayGroup === "D2" || spot.id === 18;
@@ -3523,6 +3488,13 @@
       btnFood.textContent = showFood ? `🍽️ 餐廳：開` : `🍽️ 餐廳：關`;
     }
 
+    function syncUnplannedButton() {
+      const btn = document.getElementById("btn-unplanned");
+      if (!btn) return;
+      btn.classList.toggle("active", showUnplanned);
+      btn.textContent = showUnplanned ? "⚪ 未排入：開" : "⚪ 未排入：關";
+    }
+
     function syncRouteButton() {
       const leg = getLeg();
       const btnRoutes = document.getElementById("btn-routes");
@@ -3541,16 +3513,23 @@
     function focusSpot(id) {
       const spot = spotById[id];
       if (!spot) return;
+      let changed = false;
+      if (isUnplanned(spot) && !showUnplanned) {
+        showUnplanned = true;
+        syncUnplannedButton();
+        changed = true;
+      }
       if (isFoodSpot(spot) && !showFood) {
         showFood = true;
         syncFoodButton();
-        renderAll();
+        changed = true;
       }
       if (!matchesDayMode(spot)) {
         activeDayMode = "all";
         syncDayButtons();
-        renderAll();
+        changed = true;
       }
+      if (changed) renderAll();
       highlightCard(id);
       const needsShrink = isMobileView() && sheetState === "expanded";
       if (needsShrink) {
@@ -3791,16 +3770,13 @@
       map.fitBounds(bounds.pad(0.16), { maxZoom: 14 });
     }
 
-    function fitView(includeRemote) {
+    function fitView() {
       const leg = getLeg();
-      const targetSpots = includeRemote
-        ? leg.spots
-        : leg.spots.filter((s) => s.region !== leg.remoteRegion);
-      if (targetSpots.length === 0) return;
-      const bounds = L.latLngBounds(targetSpots.map((s) => [s.lat, s.lng]));
+      const targetSpots = leg.spots.filter((s) => s.region !== leg.remoteRegion);
+      const fallback = targetSpots.length > 0 ? targetSpots : leg.spots;
+      if (fallback.length === 0) return;
+      const bounds = L.latLngBounds(fallback.map((s) => [s.lat, s.lng]));
       map.fitBounds(bounds.pad(0.14), { maxZoom: 14 });
-      document.getElementById("btn-core").classList.toggle("active", !includeRemote);
-      document.getElementById("btn-all").classList.toggle("active", includeRemote);
     }
 
     const btnSheetMap = document.getElementById("btn-sheet-map");
@@ -3928,8 +3904,6 @@
         : `${leg.title}（${leg.totalCount} 點）`;
       document.getElementById("map-subtitle").textContent = leg.subtitle;
       document.getElementById("tab-itin").textContent = leg.itinTabLabel;
-      document.getElementById("btn-core").textContent = leg.coreLabel;
-      document.getElementById("btn-all").textContent = leg.allLabel;
 
       document.querySelectorAll(".itin-leg-pane").forEach((el) => {
         el.classList.toggle("hidden", el.id !== `itin-${legId}`);
@@ -3937,18 +3911,22 @@
 
       renderLegSwitcher();
       renderDayPills();
+      syncUnplannedButton();
       syncRouteButton();
       syncFoodButton();
       renderLegendForLeg();
       rebuildMarkersForLeg();
       renderAll();
       map.closePopup();
-      fitView(false);
+      fitView();
     }
     window.switchLeg = switchLeg;
 
-    document.getElementById("btn-core").addEventListener("click", () => fitView(false));
-    document.getElementById("btn-all").addEventListener("click", () => fitView(true));
+    document.getElementById("btn-unplanned").addEventListener("click", () => {
+      showUnplanned = !showUnplanned;
+      syncUnplannedButton();
+      renderAll();
+    });
     document.getElementById("btn-routes").addEventListener("click", () => {
       showRoutes = !showRoutes;
       syncRouteButton();

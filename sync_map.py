@@ -52,11 +52,9 @@ LEG_CONFIGS = [
         },
         "dayFilters": [
             {"mode": "all", "label": "全部"},
-            {"mode": "planned", "label": "✅ 排定行程"},
             {"mode": "D1", "label": "D1 (1/20)", "dot": "#1a73e8"},
             {"mode": "D2", "label": "D2 (1/21)", "dot": "#ea580c"},
             {"mode": "D3", "label": "D3 (1/22)", "dot": "#15803d"},
-            {"mode": "unplanned", "label": "備用景點", "dot": "#94a3b8"},
             {"mode": "food_only", "label": "🍽️ 只看餐廳"},
         ],
         "legendRows": [
@@ -259,11 +257,9 @@ LEG_CONFIGS = [
         },
         "dayFilters": [
             {"mode": "all", "label": "全部"},
-            {"mode": "planned", "label": "✅ 排定行程"},
             {"mode": "D1", "label": "D1 (1/23)", "dot": "#1a73e8"},
             {"mode": "D2", "label": "D2 (1/24)", "dot": "#ea580c"},
             {"mode": "D3", "label": "D3 (1/25)", "dot": "#15803d"},
-            {"mode": "unplanned", "label": "未排入", "dot": "#94a3b8"},
             {"mode": "food_only", "label": "🍽️ 只看餐廳"},
         ],
         "legendRows": [
@@ -468,6 +464,8 @@ def build_legs_data():
     legs = {}
     for cfg in LEG_CONFIGS:
         spots = load_leg_spots(cfg)
+        if cfg["id"] == "kawaguchiko":
+            spots = [s for s in spots if s["region"] != "北杜市（遠程）"]
         write_kml(cfg, spots)
         routes = resolve_routes(cfg, spots)
         total = len(spots)

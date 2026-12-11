@@ -2,7 +2,7 @@
 <kml xmlns="http://www.opengis.net/kml/2.2">
   <Document>
     <name>河口湖冬季行程地圖（依天數配色）</name>
-    <description>由 河口湖景點清單.csv 同步產生的 27 個地點標註。</description>
+    <description>由 河口湖景點清單.csv 同步產生的 26 個地點標註。</description>
     <Style id="style-d1">
       <IconStyle>
         <color>ffe8731a</color>
@@ -586,42 +586,6 @@ Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E5%AF%8C%E5%A
       </ExtendedData>
       <Point>
         <coordinates>138.593667,35.340528,0</coordinates>
-      </Point>
-    </Placemark>
-    <Placemark>
-      <name>海蒂村（Heidi's Village）</name>
-      <styleUrl>#style-unplanned</styleUrl>
-      <description>日文原名：山梨県立フラワーセンター ハイジの村
-類型：spot｜行程歸屬：未排進行程（排除／順路備案）｜區域：北杜市（遠程）｜分類：景點
-標籤：❌ 冬天不適合
-說明：冬季非花季且太遠 → 建議排除（僅適合離開河口湖往松本移動日順路）
-備註：主打春夏花海的歐風花卉村。1 月下旬屋外花壇全休眠（僅溫室有花，1–3 月免費入園），且距河口湖單程 1 小時，14:00 還車前來回拉車 2 小時極不划算。
-Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E5%B1%B1%E6%A2%A8%E7%9C%8C%E7%AB%8B%E3%83%95%E3%83%A9%E3%83%AF%E3%83%BC%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%20%E3%83%8F%E3%82%A4%E3%82%B8%E3%81%AE%E6%9D%91</description>
-      <ExtendedData>
-        <Data name="日文原名">
-          <value>山梨県立フラワーセンター ハイジの村</value>
-        </Data>
-        <Data name="類型">
-          <value>spot</value>
-        </Data>
-        <Data name="行程天數">
-          <value>未排進行程（排除／順路備案）</value>
-        </Data>
-        <Data name="區域">
-          <value>北杜市（遠程）</value>
-        </Data>
-        <Data name="分類">
-          <value>景點</value>
-        </Data>
-        <Data name="備註">
-          <value>主打春夏花海的歐風花卉村。1 月下旬屋外花壇全休眠（僅溫室有花，1–3 月免費入園），且距河口湖單程 1 小時，14:00 還車前來回拉車 2 小時極不划算。</value>
-        </Data>
-        <Data name="Google Maps 連結">
-          <value>https://www.google.com/maps/search/?api=1&amp;query=%E5%B1%B1%E6%A2%A8%E7%9C%8C%E7%AB%8B%E3%83%95%E3%83%A9%E3%83%AF%E3%83%BC%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%20%E3%83%8F%E3%82%A4%E3%82%B8%E3%81%AE%E6%9D%91</value>
-        </Data>
-      </ExtendedData>
-      <Point>
-        <coordinates>138.464500,35.780800,0</coordinates>
       </Point>
     </Placemark>
     <Placemark>
