@@ -280,7 +280,7 @@ LEG_CONFIGS = [
             {"day": "D1", "from": 18, "to": 19, "label": "5分", "time": "約 5 分鐘（步行約 15 分）", "distance": "約 1.8 公里", "detail": "【Day 1】20:00–20:20 冬季花火主會場（建議 19:30 出發）。", "color": "#1a73e8", "mode": "driving"},
             {"day": "D2", "from": 18, "to": 13, "label": "35-40分", "time": "約 35–40 分鐘", "distance": "約 26 公里", "detail": "【Day 2】08:20 富士晴 House 退房南下國道 139 號往道の駅 朝霧高原（09:00–09:20 只停 20 分）。", "color": "#ea580c", "mode": "driving"},
             {"day": "D2", "from": 13, "to": 15, "label": "10-15分", "time": "約 10–15 分鐘", "distance": "約 7.5 公里", "detail": "【Day 2】09:20 離開道之驛，09:35 抵達富士牛奶樂園商店報到結帳（10:00 第一場採草莓）。", "color": "#ea580c", "mode": "driving"},
-            {"day": "D2", "from": 15, "to": 9, "label": "45分", "time": "約 45 分鐘", "distance": "約 22 公里", "detail": "【Day 2】12:50 死線離開牧場北返富岳風穴（13:35–14:15 參觀冰柱，洞內約 3°C）。", "color": "#ea580c", "mode": "driving"},
+            {"day": "D2", "from": 15, "to": 9, "label": "45分", "time": "約 45 分鐘", "distance": "約 22 公里", "detail": "【Day 2】12:50 前離開牧場北返富岳風穴（13:35–14:15 參觀冰柱，洞內約 3°C）。", "color": "#ea580c", "mode": "driving"},
             {"day": "D2", "from": 9, "to": 7, "label": "5-6分", "time": "約 5–6 分鐘", "distance": "約 3.5 公里", "detail": "【Day 2】14:15 離開富岳風穴往西湖療癒之里根場（14:25–15:45 參觀，最後入場 16:00）。", "color": "#ea580c", "mode": "driving"},
             {"day": "D2", "from": 7, "to": 20, "label": "30分", "time": "約 30 分鐘", "distance": "約 15 公里", "detail": "【Day 2】15:45 離開西湖根場，約 16:15 抵達ホテル美富士園入住泡湯。", "color": "#ea580c", "mode": "driving"},
             {"day": "UNPLANNED", "from": 15, "to": 14, "label": "3分", "time": "車程約 3 分鐘", "distance": "約 1.5 公里", "detail": "【備案距離參考】まかいの牧場距富士牛奶樂園僅 3 分鐘，性質重複僅當備案。", "color": "#94a3b8", "mode": "driving"},
