@@ -3729,6 +3729,14 @@
 
         const meta = leg.dayMeta[gk];
         const sightItems = groupSpots.filter((s) => !isFoodSpot(s));
+        if (activeLegId === "kawaguchiko" && gk === "D2") {
+          const d2Order = [18, 13, 15, 9, 7, 20];
+          sightItems.sort((a, b) => {
+            const ia = d2Order.indexOf(a.id);
+            const ib = d2Order.indexOf(b.id);
+            return (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib);
+          });
+        }
         const foodItems = groupSpots.filter((s) => isFoodSpot(s));
         const countLabel = (sightItems.length && foodItems.length)
           ? `${sightItems.length} 景點・${foodItems.length} 餐廳`
