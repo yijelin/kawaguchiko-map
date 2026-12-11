@@ -264,6 +264,7 @@ LEG_CONFIGS = [
             {"mode": "D2", "label": "D2 (1/24)", "dot": "#ea580c"},
             {"mode": "D3", "label": "D3 (1/25)", "dot": "#15803d"},
             {"mode": "unplanned", "label": "未排入", "dot": "#94a3b8"},
+            {"mode": "food_only", "label": "🍽️ 只看餐廳"},
         ],
         "legendRows": [
             {"dotStyle": "background:#1a73e8;", "strong": "Day 1（1/23 六）", "text": "湖畔・美術館・冬花火"},
@@ -271,6 +272,7 @@ LEG_CONFIGS = [
             {"dotStyle": "background:#15803d;", "strong": "Day 3（1/25 一）", "text": "富士吉田順光・還車"},
             {"dotClass": "sq", "dotStyle": "background:linear-gradient(135deg,#1a73e8 50%,#15803d 50%);", "strong": "D1・D3 共用", "text": "河口湖站／租還車"},
             {"dotClass": "dashed", "dotStyle": "background:#94a3b8;", "strong": "", "text": "未排進行程（排除／順路備案）", "muted": True},
+            {"dotClass": "food", "dotStyle": "background:#ffffff;border:2px solid #1a73e8;", "strong": "🍽️ D1 晚餐選項", "text": "白底藍框（內用／外帶）"},
         ],
         "routes": [
             {"day": "D1", "from": 17, "to": 4, "label": "8-10分", "time": "約 8–10 分鐘", "distance": "約 4.5 公里", "detail": "【Day 1】14:00 ニッポンレンタカー取車後沿湖岸往北至河口湖音樂與森林美術館。", "color": "#1a73e8", "mode": "driving"},

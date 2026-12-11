@@ -2,7 +2,7 @@
 <kml xmlns="http://www.opengis.net/kml/2.2">
   <Document>
     <name>河口湖冬季行程地圖（依天數配色）</name>
-    <description>由 河口湖景點清單.csv 同步產生的 21 個地點標註。</description>
+    <description>由 河口湖景點清單.csv 同步產生的 27 個地點標註。</description>
     <Style id="style-d1">
       <IconStyle>
         <color>ffe8731a</color>
@@ -802,6 +802,222 @@ Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E5%BF%8D%E9%8
       </ExtendedData>
       <Point>
         <coordinates>138.832500,35.460200,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>🍽️ 甲州ほうとう 小作 河口湖店（內用晚餐）</name>
+      <styleUrl>#style-d1</styleUrl>
+      <description>日文原名：甲州ほうとう 小作 河口湖店
+類型：food｜行程歸屬：Day 1（1/23 六）｜區域：河口湖周邊｜分類：晚餐（內用）
+標籤：🍽️ D1 內用首選
+說明：10 人最穩・L.O. 19:30・不可預約需現場排
+備註：10 人大家庭最推！座位多、有停車場、開車去很方便。最後點餐 19:30，時間最不趕；不可預約需現場排隊。地址：船津 1638-1。
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E7%94%B2%E5%B7%9E%E3%81%BB%E3%81%86%E3%81%A8%E3%81%86+%E5%B0%8F%E4%BD%9C+%E6%B2%B3%E5%8F%A3%E6%B9%96%E5%BA%97</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>甲州ほうとう 小作 河口湖店</value>
+        </Data>
+        <Data name="類型">
+          <value>food</value>
+        </Data>
+        <Data name="行程天數">
+          <value>Day 1（1/23 六）</value>
+        </Data>
+        <Data name="區域">
+          <value>河口湖周邊</value>
+        </Data>
+        <Data name="分類">
+          <value>晚餐（內用）</value>
+        </Data>
+        <Data name="備註">
+          <value>10 人大家庭最推！座位多、有停車場、開車去很方便。最後點餐 19:30，時間最不趕；不可預約需現場排隊。地址：船津 1638-1。</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=%E7%94%B2%E5%B7%9E%E3%81%BB%E3%81%86%E3%81%A8%E3%81%86+%E5%B0%8F%E4%BD%9C+%E6%B2%B3%E5%8F%A3%E6%B9%96%E5%BA%97</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>138.757141,35.496143,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>🍽️ 冨士天ぷら いだ天（內用晚餐・可預約）</name>
+      <styleUrl>#style-d1</styleUrl>
+      <description>日文原名：冨士天ぷら いだ天
+類型：food｜行程歸屬：Day 1（1/23 六）｜區域：河口湖周邊｜分類：晚餐（內用）
+標籤：🍽️ D1 內用（可預約）
+說明：可預約・開到 22:00・天丼小孩友善
+備註：可事前預約！開到 22:00（L.O. 21:30），萬一前面行程延誤也不怕；距河口湖站步行約 3 分鐘，天婦羅丼小孩也好入口。地址：船津 3486-4。
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E5%86%A8%E5%A3%AB%E5%A4%A9%E3%81%B7%E3%82%89+%E3%81%84%E3%81%A0%E5%A4%A9</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>冨士天ぷら いだ天</value>
+        </Data>
+        <Data name="類型">
+          <value>food</value>
+        </Data>
+        <Data name="行程天數">
+          <value>Day 1（1/23 六）</value>
+        </Data>
+        <Data name="區域">
+          <value>河口湖周邊</value>
+        </Data>
+        <Data name="分類">
+          <value>晚餐（內用）</value>
+        </Data>
+        <Data name="備註">
+          <value>可事前預約！開到 22:00（L.O. 21:30），萬一前面行程延誤也不怕；距河口湖站步行約 3 分鐘，天婦羅丼小孩也好入口。地址：船津 3486-4。</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=%E5%86%A8%E5%A3%AB%E5%A4%A9%E3%81%B7%E3%82%89+%E3%81%84%E3%81%A0%E5%A4%A9</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>138.765732,35.497856,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>🍽️ ほうとう不動 河口湖駅前店（內用晚餐）</name>
+      <styleUrl>#style-d1</styleUrl>
+      <description>日文原名：ほうとう不動 河口湖駅前店
+類型：food｜行程歸屬：Day 1（1/23 六）｜區域：河口湖周邊｜分類：晚餐（內用）
+標籤：🍽️ D1 內用（注意打烊）
+說明：僅開到 19:00・需 18:00 前入座
+備註：就在河口湖站對面（步行約 2 分鐘），最經典的ほうとう餺飥麵。注意只開到 19:00，需 18:00 前到、吃完準時走才趕得上 20:00 冬花火。地址：船津 3631-2。
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E3%81%BB%E3%81%86%E3%81%A8%E3%81%86%E4%B8%8D%E5%8B%95+%E6%B2%B3%E5%8F%A3%E6%B9%96%E9%A7%85%E5%89%8D%E5%BA%97</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>ほうとう不動 河口湖駅前店</value>
+        </Data>
+        <Data name="類型">
+          <value>food</value>
+        </Data>
+        <Data name="行程天數">
+          <value>Day 1（1/23 六）</value>
+        </Data>
+        <Data name="區域">
+          <value>河口湖周邊</value>
+        </Data>
+        <Data name="分類">
+          <value>晚餐（內用）</value>
+        </Data>
+        <Data name="備註">
+          <value>就在河口湖站對面（步行約 2 分鐘），最經典的ほうとう餺飥麵。注意只開到 19:00，需 18:00 前到、吃完準時走才趕得上 20:00 冬花火。地址：船津 3631-2。</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=%E3%81%BB%E3%81%86%E3%81%A8%E3%81%86%E4%B8%8D%E5%8B%95+%E6%B2%B3%E5%8F%A3%E6%B9%96%E9%A7%85%E5%89%8D%E5%BA%97</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>138.768845,35.497910,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>🍽️ 恵比寿 夜ノ森 河口湖（外帶便當・可預約）</name>
+      <styleUrl>#style-d1</styleUrl>
+      <description>日文原名：恵比寿 夜ノ森 河口湖
+類型：food｜行程歸屬：Day 1（1/23 六）｜區域：河口湖周邊｜分類：晚餐（外帶）
+標籤：🍽️ D1 外帶首選
+說明：前一天可預約・有兒童餐・距富士晴極近
+備註：最適合包棟外帶！有完整外帶便當單，含小孩套餐、唐揚便當、牡蠣炸便當等；11:00–19:00 接受訂購，前一天可預約。距富士晴 House 開車約 3 分。地址：船津 1196-1。
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E6%81%B5%E6%AF%94%E5%AF%BF+%E5%A4%9C%E3%83%8E%E6%A3%AE+%E6%B2%B3%E5%8F%A3%E6%B9%96</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>恵比寿 夜ノ森 河口湖</value>
+        </Data>
+        <Data name="類型">
+          <value>food</value>
+        </Data>
+        <Data name="行程天數">
+          <value>Day 1（1/23 六）</value>
+        </Data>
+        <Data name="區域">
+          <value>河口湖周邊</value>
+        </Data>
+        <Data name="分類">
+          <value>晚餐（外帶）</value>
+        </Data>
+        <Data name="備註">
+          <value>最適合包棟外帶！有完整外帶便當單，含小孩套餐、唐揚便當、牡蠣炸便當等；11:00–19:00 接受訂購，前一天可預約。距富士晴 House 開車約 3 分。地址：船津 1196-1。</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=%E6%81%B5%E6%AF%94%E5%AF%BF+%E5%A4%9C%E3%83%8E%E6%A3%AE+%E6%B2%B3%E5%8F%A3%E6%B9%96</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>138.754684,35.500778,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>🍽️ ふじさき亭（外帶和食・可預約）</name>
+      <styleUrl>#style-d1</styleUrl>
+      <description>日文原名：ふじさき亭 河口湖
+類型：food｜行程歸屬：Day 1（1/23 六）｜區域：河口湖周邊｜分類：晚餐（外帶）
+標籤：🍽️ D1 外帶（可預約）
+說明：民泊外帶友善・距富士晴＆大池公園極近
+備註：官網明寫外帶接受預約，且常接河口湖附近民泊、露營客人，在地和食買回富士晴 House 慢慢吃很合適（就在大池公園旁）。地址：小立 1236。
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E3%81%B5%E3%81%98%E3%81%95%E3%81%8D%E4%BA%AD+%E6%B2%B3%E5%8F%A3%E6%B9%96</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>ふじさき亭 河口湖</value>
+        </Data>
+        <Data name="類型">
+          <value>food</value>
+        </Data>
+        <Data name="行程天數">
+          <value>Day 1（1/23 六）</value>
+        </Data>
+        <Data name="區域">
+          <value>河口湖周邊</value>
+        </Data>
+        <Data name="分類">
+          <value>晚餐（外帶）</value>
+        </Data>
+        <Data name="備註">
+          <value>官網明寫外帶接受預約，且常接河口湖附近民泊、露營客人，在地和食買回富士晴 House 慢慢吃很合適（就在大池公園旁）。地址：小立 1236。</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=%E3%81%B5%E3%81%98%E3%81%95%E3%81%8D%E4%BA%AD+%E6%B2%B3%E5%8F%A3%E6%B9%96</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>138.760178,35.507874,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>🍽️ ほうとう蔵 歩成 河口湖店（外帶招牌餺飥）</name>
+      <styleUrl>#style-d1</styleUrl>
+      <description>日文原名：ほうとう蔵 歩成 河口湖店
+類型：food｜行程歸屬：Day 1（1/23 六）｜區域：河口湖周邊｜分類：晚餐（外帶）
+標籤：🍽️ D1 外帶名物
+說明：黃金ほうとう ¥1,815・有馬刺/鳥雜煮
+備註：想在民宿吃當地招牌可外帶名物「黃金ほうとう」¥1,815，另有馬刺、鳥雜煮等單品可加菜。地址：船津 6931。
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E3%81%BB%E3%81%86%E3%81%A8%E3%81%86%E8%94%B5+%E6%AD%A9%E6%88%90+%E6%B2%B3%E5%8F%A3%E6%B9%96%E5%BA%97</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>ほうとう蔵 歩成 河口湖店</value>
+        </Data>
+        <Data name="類型">
+          <value>food</value>
+        </Data>
+        <Data name="行程天數">
+          <value>Day 1（1/23 六）</value>
+        </Data>
+        <Data name="區域">
+          <value>河口湖周邊</value>
+        </Data>
+        <Data name="分類">
+          <value>晚餐（外帶）</value>
+        </Data>
+        <Data name="備註">
+          <value>想在民宿吃當地招牌可外帶名物「黃金ほうとう」¥1,815，另有馬刺、鳥雜煮等單品可加菜。地址：船津 6931。</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=%E3%81%BB%E3%81%86%E3%81%A8%E3%81%86%E8%94%B5+%E6%AD%A9%E6%88%90+%E6%B2%B3%E5%8F%A3%E6%B9%96%E5%BA%97</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>138.759918,35.490543,0</coordinates>
       </Point>
     </Placemark>
   </Document>

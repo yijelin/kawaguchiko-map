@@ -997,7 +997,8 @@
           <div class="itin-step clickable key-meal" onclick="focusSpot(3)"><span class="itin-time">12:30–13:45</span><div><strong>🍱 午餐（河口湖站周邊）</strong>：<span class="itin-spot-link">#3 河口湖站</span> 周邊吃餺飥麵，取回行李</div></div>
           <div class="itin-step clickable" onclick="focusSpot(17)"><span class="itin-time">14:00</span><div><span class="itin-spot-link">#17 ニッポンレンタカー</span> 取車（<strong>務必配雪胎</strong>）</div></div>
           <div class="itin-step clickable" onclick="focusSpot(4)"><span class="itin-time">14:30–16:45</span><div><span class="itin-spot-link">#4 音樂與森林美術館</span>（室內抗寒首選；備案：<span class="itin-spot-link" onclick="event.stopPropagation();focusSpot(5)">#5 富士山世界遺產中心</span>）</div></div>
-          <div class="itin-step clickable key-return" onclick="focusSpot(18)"><span class="itin-time">17:00 回飯店</span><div><strong>🏨 結束白天行程入住 <span class="itin-spot-link">#18 富士晴 House B棟</span></strong>（旁有大超市採買<strong>🍽️ 晚餐</strong>／河口湖周邊用餐）</div></div>
+          <div class="itin-step clickable key-return" onclick="focusSpot(18)"><span class="itin-time">17:00 回飯店</span><div><strong>🏨 結束白天行程入住 <span class="itin-spot-link">#18 富士晴 House B棟</span></strong>（旁有大超市補給）</div></div>
+          <div class="itin-step clickable key-meal" onclick="focusByName('甲州ほうとう 小作 河口湖店（內用晚餐）')"><span class="itin-time">17:30–19:30</span><div><strong>🍽️ D1 晚餐 6 選 1</strong>（點地圖白底藍框 🍽️ 看位置）：<br>・<strong>內用</strong>：<span class="itin-spot-link">小作 河口湖店</span>（10 人最推/L.O. 19:30/現場排）／<span class="itin-spot-link" onclick="event.stopPropagation();focusByName('冨士天ぷら いだ天（內用晚餐・可預約）')">いだ天</span>（可預約/到 22:00/小孩愛天丼）／<span class="itin-spot-link" onclick="event.stopPropagation();focusByName('ほうとう不動 河口湖駅前店（內用晚餐）')">ほうとう不動</span>（站前/19:00 關需 18:00 前到）<br>・<strong>外帶回民宿</strong>：<span class="itin-spot-link" onclick="event.stopPropagation();focusByName('恵比寿 夜ノ森 河口湖（外帶便當・可預約）')">恵比寿 夜ノ森</span>（前天可約/有兒童餐）／<span class="itin-spot-link" onclick="event.stopPropagation();focusByName('ふじさき亭（外帶和食・可預約）')">ふじさき亭</span>（可約民泊和食）／<span class="itin-spot-link" onclick="event.stopPropagation();focusByName('ほうとう蔵 歩成 河口湖店（外帶招牌餺飥）')">歩成</span>（外帶黃金ほうとう ¥1,815・馬刺）</div></div>
           <div class="itin-step clickable" onclick="focusSpot(19)"><span class="itin-time">20:00–20:20</span><div>天氣好前往 <span class="itin-spot-link">#19 大池公園</span> 看冬花火（建議 19:30 出發、20:30 回民宿休息）</div></div>
         </div>
         <div class="itin-tip">⚠ 富士晴 House 退房後務必通知房東！</div>
@@ -2305,14 +2306,14 @@
     "title": "河口湖冬季行程地圖",
     "subtitle": "依天數配色：🔵 Day 1 ｜ 🟠 Day 2 ｜ 🟢 Day 3 ｜ ⚪ 未排進行程",
     "remoteRegion": "北杜市（遠程）",
-    "coreLabel": "河口湖＆朝霧（20）",
-    "allLabel": "全部含海蒂村（21）",
+    "coreLabel": "河口湖＆朝霧（26）",
+    "allLabel": "全部含海蒂村（27）",
     "routeBtnLabel": "🚗 車程",
     "itinTabLabel": "📅 河口湖 3 天行程",
-    "hasFood": false,
+    "hasFood": true,
     "spotCount": 21,
-    "foodCount": 0,
-    "totalCount": 21,
+    "foodCount": 6,
+    "totalCount": 27,
     "dayMeta": {
       "D1": {
         "color": "#1a73e8",
@@ -2363,6 +2364,10 @@
         "mode": "unplanned",
         "label": "未排入",
         "dot": "#94a3b8"
+      },
+      {
+        "mode": "food_only",
+        "label": "🍽️ 只看餐廳"
       }
     ],
     "legendRows": [
@@ -2393,6 +2398,12 @@
         "strong": "",
         "text": "未排進行程（排除／順路備案）",
         "muted": true
+      },
+      {
+        "dotClass": "food",
+        "dotStyle": "background:#ffffff;border:2px solid #1a73e8;",
+        "strong": "🍽️ D1 晚餐選項",
+        "text": "白底藍框（內用／外帶）"
       }
     ],
     "spots": [
@@ -2752,6 +2763,108 @@
         "dayPlan": "備案（D3 預備景點）",
         "dayGroup": "UNPLANNED",
         "overlap": "預備用灰色景點（D3 上午時間充裕時順遊）"
+      },
+      {
+        "id": 22,
+        "displayNum": null,
+        "itemType": "food",
+        "name": "甲州ほうとう 小作 河口湖店（內用晚餐）",
+        "jp": "甲州ほうとう 小作 河口湖店",
+        "region": "河口湖周邊",
+        "category": "晚餐（內用）",
+        "lat": 35.496143,
+        "lng": 138.757141,
+        "note": "10 人大家庭最推！座位多、有停車場、開車去很方便。最後點餐 19:30，時間最不趕；不可預約需現場排隊。地址：船津 1638-1。",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E7%94%B2%E5%B7%9E%E3%81%BB%E3%81%86%E3%81%A8%E3%81%86+%E5%B0%8F%E4%BD%9C+%E6%B2%B3%E5%8F%A3%E6%B9%96%E5%BA%97",
+        "winter": "🍽️ D1 內用首選",
+        "dayPlan": "D1（1/23 六）",
+        "dayGroup": "D1",
+        "overlap": "10 人最穩・L.O. 19:30・不可預約需現場排"
+      },
+      {
+        "id": 23,
+        "displayNum": null,
+        "itemType": "food",
+        "name": "冨士天ぷら いだ天（內用晚餐・可預約）",
+        "jp": "冨士天ぷら いだ天",
+        "region": "河口湖周邊",
+        "category": "晚餐（內用）",
+        "lat": 35.497856,
+        "lng": 138.765732,
+        "note": "可事前預約！開到 22:00（L.O. 21:30），萬一前面行程延誤也不怕；距河口湖站步行約 3 分鐘，天婦羅丼小孩也好入口。地址：船津 3486-4。",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E5%86%A8%E5%A3%AB%E5%A4%A9%E3%81%B7%E3%82%89+%E3%81%84%E3%81%A0%E5%A4%A9",
+        "winter": "🍽️ D1 內用（可預約）",
+        "dayPlan": "D1（1/23 六）",
+        "dayGroup": "D1",
+        "overlap": "可預約・開到 22:00・天丼小孩友善"
+      },
+      {
+        "id": 24,
+        "displayNum": null,
+        "itemType": "food",
+        "name": "ほうとう不動 河口湖駅前店（內用晚餐）",
+        "jp": "ほうとう不動 河口湖駅前店",
+        "region": "河口湖周邊",
+        "category": "晚餐（內用）",
+        "lat": 35.49791,
+        "lng": 138.768845,
+        "note": "就在河口湖站對面（步行約 2 分鐘），最經典的ほうとう餺飥麵。注意只開到 19:00，需 18:00 前到、吃完準時走才趕得上 20:00 冬花火。地址：船津 3631-2。",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E3%81%BB%E3%81%86%E3%81%A8%E3%81%86%E4%B8%8D%E5%8B%95+%E6%B2%B3%E5%8F%A3%E6%B9%96%E9%A7%85%E5%89%8D%E5%BA%97",
+        "winter": "🍽️ D1 內用（注意打烊）",
+        "dayPlan": "D1（1/23 六）",
+        "dayGroup": "D1",
+        "overlap": "僅開到 19:00・需 18:00 前入座"
+      },
+      {
+        "id": 25,
+        "displayNum": null,
+        "itemType": "food",
+        "name": "恵比寿 夜ノ森 河口湖（外帶便當・可預約）",
+        "jp": "恵比寿 夜ノ森 河口湖",
+        "region": "河口湖周邊",
+        "category": "晚餐（外帶）",
+        "lat": 35.500778,
+        "lng": 138.754684,
+        "note": "最適合包棟外帶！有完整外帶便當單，含小孩套餐、唐揚便當、牡蠣炸便當等；11:00–19:00 接受訂購，前一天可預約。距富士晴 House 開車約 3 分。地址：船津 1196-1。",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E6%81%B5%E6%AF%94%E5%AF%BF+%E5%A4%9C%E3%83%8E%E6%A3%AE+%E6%B2%B3%E5%8F%A3%E6%B9%96",
+        "winter": "🍽️ D1 外帶首選",
+        "dayPlan": "D1（1/23 六）",
+        "dayGroup": "D1",
+        "overlap": "前一天可預約・有兒童餐・距富士晴極近"
+      },
+      {
+        "id": 26,
+        "displayNum": null,
+        "itemType": "food",
+        "name": "ふじさき亭（外帶和食・可預約）",
+        "jp": "ふじさき亭 河口湖",
+        "region": "河口湖周邊",
+        "category": "晚餐（外帶）",
+        "lat": 35.507874,
+        "lng": 138.760178,
+        "note": "官網明寫外帶接受預約，且常接河口湖附近民泊、露營客人，在地和食買回富士晴 House 慢慢吃很合適（就在大池公園旁）。地址：小立 1236。",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E3%81%B5%E3%81%98%E3%81%95%E3%81%8D%E4%BA%AD+%E6%B2%B3%E5%8F%A3%E6%B9%96",
+        "winter": "🍽️ D1 外帶（可預約）",
+        "dayPlan": "D1（1/23 六）",
+        "dayGroup": "D1",
+        "overlap": "民泊外帶友善・距富士晴＆大池公園極近"
+      },
+      {
+        "id": 27,
+        "displayNum": null,
+        "itemType": "food",
+        "name": "ほうとう蔵 歩成 河口湖店（外帶招牌餺飥）",
+        "jp": "ほうとう蔵 歩成 河口湖店",
+        "region": "河口湖周邊",
+        "category": "晚餐（外帶）",
+        "lat": 35.490543,
+        "lng": 138.759918,
+        "note": "想在民宿吃當地招牌可外帶名物「黃金ほうとう」¥1,815，另有馬刺、鳥雜煮等單品可加菜。地址：船津 6931。",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E3%81%BB%E3%81%86%E3%81%A8%E3%81%86%E8%94%B5+%E6%AD%A9%E6%88%90+%E6%B2%B3%E5%8F%A3%E6%B9%96%E5%BA%97",
+        "winter": "🍽️ D1 外帶名物",
+        "dayPlan": "D1（1/23 六）",
+        "dayGroup": "D1",
+        "overlap": "黃金ほうとう ¥1,815・有馬刺/鳥雜煮"
       }
     ],
     "routes": [
@@ -3632,7 +3745,7 @@
             D3: "⏰ 09:00 出發 ｜ 🍱 11:30 淺草 ｜ 🍽️ 17:00 台場 ｜ 🏨 19:45 回飯店"
           },
           kawaguchiko: {
-            D1: "⏰ 10:00 站前開始 ｜ 🍱 12:30 河口湖站 ｜ 🍽️ 超市/周邊 ｜ 🏨 17:00 入住富士晴",
+            D1: "⏰ 10:00 站前開始 ｜ 🍱 12:30 河口湖站 ｜ 🍽️ 17:30 小作/いだ天/夜ノ森外帶 ｜ 🏨 17:00 入住富士晴",
             D2: "⏰ 08:30 出發 ｜ 🍱 11:45 朝霧高原 ｜ 🍽️ 18:00 美富士園 ｜ 🏨 16:30 回飯店",
             D3: "⏰ 08:45 出發 ｜ 🍱 12:25 河口湖站 ｜ 🍽️ 松本晚餐 ｜ 🚗 14:00 還車結束"
           }
