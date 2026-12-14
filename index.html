@@ -536,6 +536,34 @@
       border-style: dashed;
       opacity: 0.85;
     }
+    .pin-name-tag {
+      display: none;
+      position: absolute;
+      left: calc(100% + 4px);
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.94);
+      color: #0f172a;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 5px;
+      padding: 1px 5px;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.25;
+      white-space: nowrap;
+      max-width: 125px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.22);
+      pointer-events: auto;
+    }
+    .pin-marker.pin-unplanned .pin-name-tag {
+      color: #475569;
+      border-style: dashed;
+    }
+    #map.zoom-show-names .pin-name-tag {
+      display: block;
+    }
     .badge.food-badge {
       border-radius: 7px;
       background: #ffffff !important;
@@ -3278,18 +3306,27 @@
       return true;
     }
 
+    function getShortMapName(spot) {
+      const clean = (spot.name || "").replace(/（[^）]*）/g, "").trim() || spot.name;
+      if (isAnchorSpot(spot) && spot.displayNum) {
+        return `#${spot.displayNum} ${clean}`;
+      }
+      return clean;
+    }
+
     function createPinIcon(spot) {
       const anchor = isAnchorSpot(spot);
       const food = isFoodSpot(spot);
       const unplanned = isUnplanned(spot);
       const color = getSpotSolidColor(spot);
       const label = getPinLabel(spot);
+      const nameTag = `<span class="pin-name-tag" style="border-color:${unplanned ? "#94a3b8" : color};">${getShortMapName(spot)}</span>`;
 
       if (food) {
         const cls = "pin-marker pin-food" + (unplanned ? " pin-unplanned" : "");
         return L.divIcon({
           className: "",
-          html: `<div class="${cls}" style="border-color:${color};">${label}</div>`,
+          html: `<div class="${cls}" style="border-color:${color};">${label}${nameTag}</div>`,
           iconSize: [27, 27],
           iconAnchor: [13.5, 13.5],
           popupAnchor: [0, -14]
@@ -3301,7 +3338,7 @@
       const bg = getSpotBg(spot);
       return L.divIcon({
         className: "",
-        html: `<div class="${cls}" style="background:${bg};">${label}</div>`,
+        html: `<div class="${cls}" style="background:${bg};">${label}${nameTag}</div>`,
         iconSize: [size, size],
         iconAnchor: [size / 2, size / 2],
         popupAnchor: [0, -size / 2]
@@ -3955,7 +3992,14 @@
       document.getElementById("spots-panel").classList.add("hidden");
     });
 
+    function syncZoomNameVisibility() {
+      const show = map.getZoom() >= 14;
+      map.getContainer().classList.toggle("zoom-show-names", show);
+    }
+    map.on("zoomend", syncZoomNameVisibility);
+
     switchLeg(activeLegId);
+    syncZoomNameVisibility();
   </script>
 </body>
 </html>
