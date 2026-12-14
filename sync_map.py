@@ -25,6 +25,7 @@ BASE_COLORS = {
     "D1":        ("#1a73e8", "ffe8731a", "style-d1"),
     "D2":        ("#ea580c", "ff0c58ea", "style-d2"),
     "D3":        ("#15803d", "ff3d8015", "style-d3"),
+    "D4":        ("#7c3aed", "ffed3a7c", "style-d4"),
     "SHARED":    ("#0284c7", "ffc78402", "style-shared"),
     "UNPLANNED": ("#94a3b8", "ffb8a394", "style-unplanned"),
 }
@@ -300,6 +301,88 @@ LEG_CONFIGS = [
             {"day": "UNPLANNED", "from": 21, "to": 17, "label": "18-20分", "time": "車程約 18–20 分鐘", "distance": "約 9.0 公里", "detail": "【還車時間提醒】忍野八海開回河口湖站前還車處約 18–20 分鐘，建議最晚 13:20 出發。", "color": "#94a3b8", "mode": "driving"},
         ],
     },
+    {
+        "id": "nagano_ski",
+        "tabLabel": "🎿 松本・栂池 (1/25–28)",
+        "title": "清里・松本・栂池滑雪行程地圖",
+        "subtitle": "🔵 D1 清里→松本 ｜ 🟠 D2 松本/安曇野→栂池 ｜ 🟢 D3 滑雪Day1 ｜ 🟣 D4 滑雪→長野還車",
+        "csv": "松本栂池景點清單.csv",
+        "kml": "松本栂池景點地圖.kml",
+        "remoteRegion": "",
+        "coreBtnPrefix": "全程",
+        "allBtnPrefix": "全程",
+        "routeBtnLabel": "🚗 車程",
+        "itinTabLabel": "📅 松本・栂池 4 天行程",
+        "dayLabels": {
+            "D1": "Day 1（1/25 一）清里→松本",
+            "D2": "Day 2（1/26 二）松本・安曇野→栂池",
+            "D3": "Day 3（1/27 三）栂池滑雪 Day 1",
+            "D4": "Day 4（1/28 四）滑雪→長野還車",
+            "SHARED": "栂池連住據點（D2–D3）",
+            "UNPLANNED": "未排進行程（順路備案）",
+        },
+        "dayFilters": [
+            {"mode": "all", "label": "全部"},
+            {"mode": "D1", "label": "D1 (1/25)", "dot": "#1a73e8"},
+            {"mode": "D2", "label": "D2 (1/26)", "dot": "#ea580c"},
+            {"mode": "D3", "label": "D3 (1/27)", "dot": "#15803d"},
+            {"mode": "D4", "label": "D4 (1/28)", "dot": "#7c3aed"},
+            {"mode": "food_only", "label": "🍽️ 只看餐廳"},
+        ],
+        "legendRows": [
+            {"dotStyle": "background:#1a73e8;", "strong": "Day 1（1/25 一）", "text": "清里 ROCK・萌木の村→松本"},
+            {"dotStyle": "background:#ea580c;", "strong": "Day 2（1/26 二）", "text": "松本城・安曇野採買→栂池"},
+            {"dotStyle": "background:#15803d;", "strong": "Day 3（1/27 三）", "text": "栂池高原滑雪 Day 1（6hr 課）"},
+            {"dotStyle": "background:#7c3aed;", "strong": "Day 4（1/28 四）", "text": "初雪 3hr→長野 20:00 還車"},
+            {"dotClass": "sq", "dotStyle": "background:linear-gradient(135deg,#ea580c 50%,#15803d 50%);", "strong": "栂池連住", "text": "松ノ木亭（1/26–28）"},
+            {"dotClass": "dashed", "dotStyle": "background:#94a3b8;", "strong": "", "text": "順路備案（海蒂村）", "muted": True},
+            {"dotClass": "food", "dotStyle": "background:#ffffff;border:2px solid #ea580c;", "strong": "🍽️ 午餐選項", "text": "清里 ROCK・松本午餐"},
+        ],
+        "routes": [
+            {
+                "day": "D1", "fromName": "萌木の村", "toName": "清泉寮",
+                "label": "5分", "time": "車程約 5 分鐘", "distance": "約 2.5 公里",
+                "detail": "【Day 1】萌木の村吃完 ROCK 午餐後往北 5 分鐘即達清泉寮吃霜淇淋看雪山。",
+                "color": "#1a73e8", "mode": "driving",
+            },
+            {
+                "day": "D1", "fromName": "清泉寮", "toName": "松本里士滿飯店（1/25 住宿）",
+                "label": "75-85分", "time": "高速約 75–85 分鐘", "distance": "約 80 公里",
+                "detail": "【Day 1】自清里經中央道／長野道北上松本市區，預約 18:00 報到入住里士滿飯店。",
+                "color": "#1a73e8", "mode": "driving",
+            },
+            {
+                "day": "UNPLANNED", "fromName": "海蒂村（Heidi's Village）", "toName": "萌木の村",
+                "label": "25分", "time": "車程約 25 分鐘", "distance": "約 18 公里",
+                "detail": "【D1 順路備案】海蒂村在河口湖往清里順路上，距萌木の村約 25 分鐘車程。",
+                "color": "#94a3b8", "mode": "driving",
+            },
+            {
+                "day": "D2", "fromName": "松本城", "toName": "ムラサキスポーツ（AEON Mall 松本店）",
+                "label": "5-8分", "time": "車程約 5–8 分（步行 15 分）", "distance": "約 1.5 公里",
+                "detail": "【Day 2】上午逛完松本城／繩手通／美術館，順遊 AEON Mall 採買滑雪護具。",
+                "color": "#ea580c", "mode": "driving",
+            },
+            {
+                "day": "D2", "fromName": "ムラサキスポーツ（AEON Mall 松本店）", "toName": "Montbell 安曇野店",
+                "label": "20分", "time": "車程約 20 分鐘", "distance": "約 12 公里",
+                "detail": "【Day 2】離開松本市區往北開 20 分順路逛 Montbell 安曇野店（11:00–20:00）。",
+                "color": "#ea580c", "mode": "driving",
+            },
+            {
+                "day": "D2", "fromName": "Montbell 安曇野店", "toName": "松ノ木亭（栂池 D2–D3 連住）",
+                "label": "75-90分", "time": "冬季雪地車程約 75–90 分鐘", "distance": "約 62 公里",
+                "detail": "【Day 2】沿國道 147／148 號北上白馬・栂池高原，建議 14:00 後先去 Woody 領雪具再入住松ノ木亭（21:00 後須聯絡）。",
+                "color": "#ea580c", "mode": "driving",
+            },
+            {
+                "day": "D4", "fromName": "栂池高原滑雪場（D4 初雪 3hr＋自由滑）", "toName": "ニッポンレンタカー 長野駅東口（還車處）",
+                "label": "70-80分", "time": "冬季車程約 70–80 分鐘", "distance": "約 52 公里",
+                "detail": "【Day 4】1/28 下午滑完還完雪具，經白馬長野收費道路往長野站東口，最晚 20:00 前加滿油還車！",
+                "color": "#7c3aed", "mode": "driving",
+            },
+        ],
+    },
 ]
 
 
@@ -316,6 +399,8 @@ def classify_day_group(day_plan: str, winter: str) -> str:
         return "D2"
     if "D3" in dp:
         return "D3"
+    if "D4" in dp:
+        return "D4"
     return "UNPLANNED"
 
 
@@ -475,6 +560,7 @@ def build_legs_data():
         day_meta = {
             k: {"color": BASE_COLORS[k][0], "label": cfg["dayLabels"][k]}
             for k in BASE_COLORS
+            if k in cfg["dayLabels"]
         }
         legs[cfg["id"]] = {
             "id": cfg["id"],

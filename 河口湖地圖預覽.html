@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2027 日本家族旅遊互動地圖（東京・河口湖）</title>
+  <title>2027 日本家族旅遊互動地圖（東京・河口湖・松本栂池）</title>
   <link
     rel="stylesheet"
     href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
@@ -20,6 +20,7 @@
       --d1: #1a73e8;
       --d2: #ea580c;
       --d3: #15803d;
+      --d4: #7c3aed;
       --gray: #94a3b8;
     }
 
@@ -109,8 +110,8 @@
       background: rgba(255, 255, 255, 0.12);
       color: #e2e8f0;
       border-radius: 7px;
-      padding: 5px 9px;
-      font-size: 12px;
+      padding: 4.5px 6px;
+      font-size: 11.2px;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
@@ -213,6 +214,7 @@
     .day-btn.active[data-mode="D1"]      { background: var(--d1); color: #fff; border-color: var(--d1); }
     .day-btn.active[data-mode="D2"]      { background: var(--d2); color: #fff; border-color: var(--d2); }
     .day-btn.active[data-mode="D3"]      { background: var(--d3); color: #fff; border-color: var(--d3); }
+    .day-btn.active[data-mode="D4"]      { background: var(--d4); color: #fff; border-color: var(--d4); }
     .day-btn.active[data-mode="unplanned"] { background: #64748b; color: #fff; border-color: #64748b; }
     .day-btn.active .dot { border: 1.5px solid #ffffff; }
 
@@ -326,6 +328,7 @@
     .pill-d1      { background: #dbeafe; color: #1d4ed8; border: 1px solid #93c5fd; }
     .pill-d2      { background: #ffedd5; color: #c2410c; border: 1px solid #fdba74; }
     .pill-d3      { background: #dcfce7; color: #15803d; border: 1px solid #86efac; }
+    .pill-d4      { background: #ede9fe; color: #6d28d9; border: 1px solid #c4b5fd; }
     .pill-shared  { background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc; }
     .pill-gray    { background: #e2e8f0; color: #475569; border: 1px solid #cbd5e1; }
 
@@ -391,6 +394,7 @@
     .itin-head.d1 { background: var(--d1); }
     .itin-head.d2 { background: var(--d2); }
     .itin-head.d3 { background: var(--d3); }
+    .itin-head.d4 { background: var(--d4); }
     .itin-head-title {
       font-size: 13px;
       font-weight: 700;
@@ -1063,6 +1067,58 @@
         </div>
         <div class="itin-tip">⚪ 灰色預備／未排入點：<span class="itin-spot-link" onclick="focusSpot(21)">#21 忍野八海</span>（D3 預備順遊）、#10 鳴澤道之驛（回程順路補給）、#6 八木崎公園（無花）、#8 鳴澤冰穴（陡滑重複）。</div>
       </div>
+      </div>
+
+      <!-- 松本・安曇野・栂池滑雪 4 天行程 (1/25–1/28) -->
+      <div id="itin-nagano_ski" class="itin-leg-pane hidden">
+        <div class="itin-day">
+          <div class="itin-head d1">
+            <div class="itin-head-title">🔵 Day 1｜1/25（一）清里午餐・萌木の村 → 松本入住</div>
+            <button class="itin-show-btn" type="button" onclick="applyDayMode('D1')">地圖看 D1</button>
+          </div>
+          <div class="itin-list">
+            <div class="itin-step clickable key-meal" onclick="focusByName('清里 ROCK（萌木の村午餐）')"><span class="itin-time">午餐</span><div>河口湖出發北上清里（約 1 小時），於 <span class="itin-spot-link">🍽️ 清里 ROCK</span> 吃招牌咖哩午餐（14:00 爸媽 Anna 河口湖還車；你們家續駕 7 人座北上）</div></div>
+            <div class="itin-step clickable" onclick="focusByName('萌木の村')"><span class="itin-time">下午</span><div>逛 <span class="itin-spot-link">萌木の村</span> → 車程 5 分至 <span class="itin-spot-link" onclick="event.stopPropagation();focusByName('清泉寮')">清泉寮</span> 吃濃郁霜淇淋＆看雪山（順路備案：<span class="itin-spot-link" onclick="event.stopPropagation();focusByName('海蒂村（Heidi\'s Village）')">海蒂村</span>）</div></div>
+            <div class="itin-step clickable key-return" onclick="focusByName('松本里士滿飯店（1/25 住宿）')"><span class="itin-time">18:00 報到</span><div><strong>🏨 入住 <span class="itin-spot-link">松本里士滿飯店</span></strong>（清里出發高速約 75–85 分｜預約 18:00 報到、停車 ¥1,200、無早餐）→ <strong>🍽️ 松本市區晚餐</strong></div></div>
+          </div>
+        </div>
+
+        <div class="itin-day">
+          <div class="itin-head d2">
+            <div class="itin-head-title">🟠 Day 2｜1/26（二）松本市區・安曇野採買 → 栂池</div>
+            <button class="itin-show-btn" type="button" onclick="applyDayMode('D2')">地圖看 D2</button>
+          </div>
+          <div class="itin-list">
+            <div class="itin-step clickable key-depart" onclick="focusByName('松本城')"><span class="itin-time">08:45 出發</span><div>上午松本市區散策：<span class="itin-spot-link">松本城</span> → <span class="itin-spot-link" onclick="event.stopPropagation();focusByName('松本市役所展望台')">市役所展望台</span>（08:30–17:15 免費）→ <span class="itin-spot-link" onclick="event.stopPropagation();focusByName('繩手通商店街＆四柱神社')">繩手通＆四柱神社</span> → <span class="itin-spot-link" onclick="event.stopPropagation();focusByName('松本市美術館')">松本市美術館</span>（彈性：<span class="itin-spot-link" onclick="event.stopPropagation();focusByName('松本市阿爾卑斯公園')">阿爾卑斯公園</span>）</div></div>
+            <div class="itin-step clickable key-meal" onclick="focusByName('信州元祖 あみやばーぐ（松本駅前店）')"><span class="itin-time">12:00 午餐</span><div><strong>🍱 松本午餐 2 選 1</strong>：<span class="itin-spot-link">🍽️ 信州元祖あみやばーぐ</span>（漢堡排）或 <span class="itin-spot-link" onclick="event.stopPropagation();focusByName('からあげセンター（松本 MIDORI 4F）')">🍽️ からあげセンター</span>（山賊燒）</div></div>
+            <div class="itin-step clickable" onclick="focusByName('ムラサキスポーツ（AEON Mall 松本店）')"><span class="itin-time">13:30–16:00</span><div>裝備採買：<span class="itin-spot-link">ムラサキスポーツ（AEON Mall 松本）</span>（10:00–21:00）→ 北上 20 分逛 <span class="itin-spot-link" onclick="event.stopPropagation();focusByName('Montbell 安曇野店')">Montbell 安曇野店</span>（11:00–20:00）</div></div>
+            <div class="itin-step clickable key-return" onclick="focusByName('Woody Rental 栂池店（雪具領取）')"><span class="itin-time">17:30–18:30</span><div>北上栂池（約 75–90 分），先至 <span class="itin-spot-link">🎿 Woody Rental 領雪具</span>（編號 A-44868，14:00 後可提前領）→ <strong>🏨 入住 <span class="itin-spot-link" onclick="event.stopPropagation();focusByName('松ノ木亭（栂池 D2–D3 連住）')">松ノ木亭</span></strong>（連住 2 晚）</div></div>
+          </div>
+          <div class="itin-tip">⚠ 松ノ木亭若超過 21:00 Check-in 務必提前聯絡飯店！</div>
+        </div>
+
+        <div class="itin-day">
+          <div class="itin-head d3">
+            <div class="itin-head-title">🟢 Day 3｜1/27（三）栂池高原全日滑雪 Day 1</div>
+            <button class="itin-show-btn" type="button" onclick="applyDayMode('D3')">地圖看 D3</button>
+          </div>
+          <div class="itin-list">
+            <div class="itin-step clickable key-depart" onclick="focusByName('栂池高原滑雪場（D3 教練課 6hr）')"><span class="itin-time">全日滑雪</span><div><span class="itin-spot-link">栂池高原滑雪場</span>：<strong>雪板地圖 Toomi 教練課 6hr</strong>（含中間 1hr 休息｜教練 Chris｜一大兩小已付 NT$18,900）</div></div>
+            <div class="itin-step clickable key-return" onclick="focusByName('松ノ木亭（栂池 D2–D3 連住）')"><span class="itin-time">傍晚回宿</span><div><strong>🏨 續住 <span class="itin-spot-link">松ノ木亭</span></strong>（雪票備忘：早鳥一日票 QR <code>1AB4B0CZ</code> ＋ NSD 兒童季票）</div></div>
+          </div>
+        </div>
+
+        <div class="itin-day">
+          <div class="itin-head d4">
+            <div class="itin-head-title">🟣 Day 4｜1/28（四）栂池滑雪 Day 2 → 長野 20:00 還車</div>
+            <button class="itin-show-btn" type="button" onclick="applyDayMode('D4')">地圖看 D4</button>
+          </div>
+          <div class="itin-list">
+            <div class="itin-step clickable key-depart" onclick="focusByName('栂池高原滑雪場（D4 初雪 3hr＋自由滑）')"><span class="itin-time">09:30–12:30</span><div><span class="itin-spot-link">栂池高原滑雪場</span>：<strong>初雪 3hr 教練課</strong>（一大兩小九折已付 ¥58,500）→ 雪場午餐 → 下午自由滑雪</div></div>
+            <div class="itin-step clickable" onclick="focusByName('Woody Rental 栂池店（雪具領取）')"><span class="itin-time">約 16:30–17:30</span><div><span class="itin-spot-link">🎿 Woody Rental</span> 歸還雪具、松ノ木亭取行李，驅車前往長野市（車程約 70–80 分）</div></div>
+            <div class="itin-step clickable key-return" onclick="focusByName('ニッポンレンタカー 長野駅東口（還車處）')"><span class="itin-time">最晚 20:00</span><div><strong>🚗 加滿油於 <span class="itin-spot-link">ニッポンレンタカー 長野駅東口</span> 還車</strong>（編號 RC42461285674725359）→ 步行 5 分 <strong>🏨 入住 <span class="itin-spot-link" onclick="event.stopPropagation();focusByName('東橫INN 長野站東口（1/28 住宿）')">東橫INN 長野站東口</span></strong>（長野站晚餐）</div></div>
+          </div>
+        </div>
       </div>
     </div>
   </aside>
@@ -3160,6 +3216,539 @@
         "mode": "driving"
       }
     ]
+  },
+  "nagano_ski": {
+    "id": "nagano_ski",
+    "tabLabel": "🎿 松本・栂池 (1/25–28)",
+    "title": "清里・松本・栂池滑雪行程地圖",
+    "subtitle": "🔵 D1 清里→松本 ｜ 🟠 D2 松本/安曇野→栂池 ｜ 🟢 D3 滑雪Day1 ｜ 🟣 D4 滑雪→長野還車",
+    "remoteRegion": "",
+    "coreLabel": "全程（20）",
+    "allLabel": "全程（20）",
+    "routeBtnLabel": "🚗 車程",
+    "itinTabLabel": "📅 松本・栂池 4 天行程",
+    "hasFood": true,
+    "spotCount": 17,
+    "foodCount": 3,
+    "totalCount": 20,
+    "dayMeta": {
+      "D1": {
+        "color": "#1a73e8",
+        "label": "Day 1（1/25 一）清里→松本"
+      },
+      "D2": {
+        "color": "#ea580c",
+        "label": "Day 2（1/26 二）松本・安曇野→栂池"
+      },
+      "D3": {
+        "color": "#15803d",
+        "label": "Day 3（1/27 三）栂池滑雪 Day 1"
+      },
+      "D4": {
+        "color": "#7c3aed",
+        "label": "Day 4（1/28 四）滑雪→長野還車"
+      },
+      "SHARED": {
+        "color": "#0284c7",
+        "label": "栂池連住據點（D2–D3）"
+      },
+      "UNPLANNED": {
+        "color": "#94a3b8",
+        "label": "未排進行程（順路備案）"
+      }
+    },
+    "dayFilters": [
+      {
+        "mode": "all",
+        "label": "全部"
+      },
+      {
+        "mode": "D1",
+        "label": "D1 (1/25)",
+        "dot": "#1a73e8"
+      },
+      {
+        "mode": "D2",
+        "label": "D2 (1/26)",
+        "dot": "#ea580c"
+      },
+      {
+        "mode": "D3",
+        "label": "D3 (1/27)",
+        "dot": "#15803d"
+      },
+      {
+        "mode": "D4",
+        "label": "D4 (1/28)",
+        "dot": "#7c3aed"
+      },
+      {
+        "mode": "food_only",
+        "label": "🍽️ 只看餐廳"
+      }
+    ],
+    "legendRows": [
+      {
+        "dotStyle": "background:#1a73e8;",
+        "strong": "Day 1（1/25 一）",
+        "text": "清里 ROCK・萌木の村→松本"
+      },
+      {
+        "dotStyle": "background:#ea580c;",
+        "strong": "Day 2（1/26 二）",
+        "text": "松本城・安曇野採買→栂池"
+      },
+      {
+        "dotStyle": "background:#15803d;",
+        "strong": "Day 3（1/27 三）",
+        "text": "栂池高原滑雪 Day 1（6hr 課）"
+      },
+      {
+        "dotStyle": "background:#7c3aed;",
+        "strong": "Day 4（1/28 四）",
+        "text": "初雪 3hr→長野 20:00 還車"
+      },
+      {
+        "dotClass": "sq",
+        "dotStyle": "background:linear-gradient(135deg,#ea580c 50%,#15803d 50%);",
+        "strong": "栂池連住",
+        "text": "松ノ木亭（1/26–28）"
+      },
+      {
+        "dotClass": "dashed",
+        "dotStyle": "background:#94a3b8;",
+        "strong": "",
+        "text": "順路備案（海蒂村）",
+        "muted": true
+      },
+      {
+        "dotClass": "food",
+        "dotStyle": "background:#ffffff;border:2px solid #ea580c;",
+        "strong": "🍽️ 午餐選項",
+        "text": "清里 ROCK・松本午餐"
+      }
+    ],
+    "spots": [
+      {
+        "id": 1,
+        "displayNum": null,
+        "itemType": "food",
+        "name": "清里 ROCK（萌木の村午餐）",
+        "jp": "萌木の村 ROCK",
+        "region": "清里・北杜",
+        "category": "午餐選項",
+        "lat": 35.9206,
+        "lng": 138.4368,
+        "note": "萌木の村內超人氣咖哩與精釀啤酒餐廳，適合自駕北上松本途中享用熱騰騰的招牌牛肉咖哩。",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E8%90%8C%E6%9C%A8%E3%81%AE%E6%9D%91+ROCK",
+        "winter": "🍽️ D1 清里午餐",
+        "dayPlan": "D1（1/25 一）",
+        "dayGroup": "D1",
+        "overlap": "1/25 河口湖出發北上清里午餐據點"
+      },
+      {
+        "id": 2,
+        "displayNum": 1,
+        "itemType": "spot",
+        "name": "萌木の村",
+        "jp": "萌木の村",
+        "region": "清里・北杜",
+        "category": "園區／散策",
+        "lat": 35.9212,
+        "lng": 138.4362,
+        "note": "清里經典森林系聚落、手作工坊與森林旋轉木馬，吃完 ROCK 午餐即可原地散步。",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E8%90%8C%E6%9C%A8%E3%81%AE%E6%9D%91",
+        "winter": "⭐ 冬季散策",
+        "dayPlan": "D1（1/25 一）",
+        "dayGroup": "D1",
+        "overlap": "清里森林童話聚落（與 ROCK 同園區）"
+      },
+      {
+        "id": 3,
+        "displayNum": 2,
+        "itemType": "spot",
+        "name": "清泉寮",
+        "jp": "清泉寮",
+        "region": "清里・北杜",
+        "category": "牧場／甜點",
+        "lat": 35.9397,
+        "lng": 138.4316,
+        "note": "清里高原地標，可賞八岳與富士山雪景並品嚐招牌濃郁霜淇淋。[清泉寮資訊](https://www.atpress.ne.jp/news/571468)",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E6%B8%85%E6%B3%89%E5%AF%AE",
+        "winter": "✅ 冬季適合",
+        "dayPlan": "D1（1/25 一）",
+        "dayGroup": "D1",
+        "overlap": "距萌木の村車程 5 分・人氣霜淇淋＆展望台"
+      },
+      {
+        "id": 4,
+        "displayNum": 3,
+        "itemType": "spot",
+        "name": "海蒂村（Heidi's Village）",
+        "jp": "山梨県立フラワーセンター ハイジの村",
+        "region": "清里・北杜",
+        "category": "備案景點",
+        "lat": 35.786964,
+        "lng": 138.466736,
+        "note": "位於河口湖往清里順路上，因冬季非花季列為灰色備案，視當天時間決定是否短暫停留。",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E5%B1%B1%E6%A2%A8%E7%9C%8C%E7%AB%8B%E3%83%95%E3%83%A9%E3%83%AF%E3%83%BC%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC+%E3%83%8F%E3%82%A4%E3%82%B8%E3%81%AE%E6%9D%91",
+        "winter": "⚪ 順路備案",
+        "dayPlan": "備案（D1 順路備案）",
+        "dayGroup": "UNPLANNED",
+        "overlap": "1 月戶外花壇休眠僅溫室有花（1–3 月免費）"
+      },
+      {
+        "id": 5,
+        "displayNum": 4,
+        "itemType": "anchor",
+        "name": "松本里士滿飯店（1/25 住宿）",
+        "jp": "リッチモンドホテル松本",
+        "region": "松本市區",
+        "category": "住宿",
+        "lat": 36.232777,
+        "lng": 137.967468,
+        "note": "Twin Room 27.1m²（NT$2,796，2027/1/25 17:59 前可取消）。距松本城與車站皆步行可達。[飯店房型頁](https://richmondhotel.jp/matsumoto/rooms/)",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E3%83%AA%E3%83%83%E3%83%81%E3%83%A2%E3%83%B3%E3%83%89%E3%83%9B%E3%83%86%E3%83%AB%E6%9D%BE%E6%9C%AC",
+        "winter": "🏨 1/25 住宿",
+        "dayPlan": "D1（1/25 一）",
+        "dayGroup": "D1",
+        "overlap": "預約 18:00 報到・停車 ¥1,200・無早餐"
+      },
+      {
+        "id": 6,
+        "displayNum": 5,
+        "itemType": "spot",
+        "name": "松本城",
+        "jp": "松本城",
+        "region": "松本市區",
+        "category": "古蹟／名城",
+        "lat": 36.238808,
+        "lng": 137.969513,
+        "note": "日本現存十二天守之一，冬季晴天可拍黑城與雪白北阿爾卑斯山同框，距里士滿飯店步行約 8 分。",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E6%9D%BE%E6%9C%AC%E5%9F%8E",
+        "winter": "⭐ 冬季必去",
+        "dayPlan": "D2（1/26 二）",
+        "dayGroup": "D2",
+        "overlap": "日本國寶黑城＋北阿爾卑斯雪山背景"
+      },
+      {
+        "id": 7,
+        "displayNum": 6,
+        "itemType": "spot",
+        "name": "松本市役所展望台",
+        "jp": "松本市役所 展望室",
+        "region": "松本市區",
+        "category": "展望台",
+        "lat": 36.237988,
+        "lng": 137.971451,
+        "note": "就在松本城東側旁（步行 3 分），室內溫暖且免費俯瞰松本城全景與連峰雪景。",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E6%9D%BE%E6%9C%AC%E5%B8%82%E5%BD%B9%E6%89%80",
+        "winter": "✅ 免費室內",
+        "dayPlan": "D2（1/26 二）",
+        "dayGroup": "D2",
+        "overlap": "08:30–17:15 開放・俯瞰松本城絕佳角度"
+      },
+      {
+        "id": 8,
+        "displayNum": 7,
+        "itemType": "spot",
+        "name": "繩手通商店街＆四柱神社",
+        "jp": "縄手通り商店街・四柱神社",
+        "region": "松本市區",
+        "category": "老街／神社",
+        "lat": 36.235062,
+        "lng": 137.97084,
+        "note": "女鳥羽川畔充滿昭和風情的青蛙主題老街與四柱神社，適合上午逛完松本城順遊。",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E7%B8%84%E6%89%8B%E9%80%9A%E3%82%8A%E5%95%86%E5%BA%97%E8%A1%97+%E6%9D%BE%E6%9C%AC",
+        "winter": "✅ 冬季適合",
+        "dayPlan": "D2（1/26 二）",
+        "dayGroup": "D2",
+        "overlap": "松本城往南步行 5 分・青蛙街散策"
+      },
+      {
+        "id": 9,
+        "displayNum": 8,
+        "itemType": "spot",
+        "name": "松本市美術館",
+        "jp": "松本市美術館",
+        "region": "松本市區",
+        "category": "美術館",
+        "lat": 36.231308,
+        "lng": 137.976547,
+        "note": "草間彌生故鄉美術館，門口巨大《幻之華》與點點自動販賣機必拍，鄰近 AEON Mall 松本。",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E6%9D%BE%E6%9C%AC%E5%B8%82%E7%BE%8E%E8%A1%93%E9%A4%A8",
+        "winter": "✅ 室內推薦",
+        "dayPlan": "D2（1/26 二）",
+        "dayGroup": "D2",
+        "overlap": "草間彌生波點南瓜與常設展"
+      },
+      {
+        "id": 10,
+        "displayNum": 9,
+        "itemType": "spot",
+        "name": "松本市阿爾卑斯公園",
+        "jp": "松本市アルプス公園",
+        "region": "松本市區",
+        "category": "公園／展望",
+        "lat": 36.261261,
+        "lng": 137.952942,
+        "note": "高台公園可遠眺北阿爾卑斯連峰與安曇野平原，視 D2 上午時間彈性安排。",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E6%9D%BE%E6%9C%AC%E5%B8%82%E3%82%A2%E3%83%AB%E3%83%97%E3%82%B9%E5%85%AC%E5%9C%92",
+        "winter": "✅ 冬季適合",
+        "dayPlan": "D2（1/26 二）",
+        "dayGroup": "D2",
+        "overlap": "距松本城車程 10 分・北阿爾卑斯絕景"
+      },
+      {
+        "id": 11,
+        "displayNum": null,
+        "itemType": "food",
+        "name": "信州元祖 あみやばーぐ（松本駅前店）",
+        "jp": "信州元祖あみやばーぐ 松本駅前店",
+        "region": "松本市區",
+        "category": "午餐選項",
+        "lat": 36.231884,
+        "lng": 137.966263,
+        "note": "地址：松本市中央 1-5-20 みどりやビル 1F，距里士滿飯店步行 2 分，D2 午餐候選。",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E4%BF%A1%E5%B7%9E%E5%85%83%E7%A5%96%E3%81%82%E3%81%BF%E3%82%84%E3%81%B0%E3%83%BC%E3%81%90+%E6%9D%BE%E6%9C%AC",
+        "winter": "🍽️ D2 松本午餐",
+        "dayPlan": "D2（1/26 二）",
+        "dayGroup": "D2",
+        "overlap": "松本車站前・燒肉店招牌漢堡排"
+      },
+      {
+        "id": 12,
+        "displayNum": null,
+        "itemType": "food",
+        "name": "からあげセンター（松本 MIDORI 4F）",
+        "jp": "松本からあげセンター MIDORI松本店",
+        "region": "松本市區",
+        "category": "午餐選項",
+        "lat": 36.230938,
+        "lng": 137.965363,
+        "note": "地址：松本市深志 1-1-1 駅ビル MIDORI 4F，必吃酥脆多汁山賊燒與炸雞定食，小孩超愛。",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E6%9D%BE%E6%9C%AC%E3%81%8B%E3%82%89%E3%81%82%E3%81%92%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC",
+        "winter": "🍽️ D2 松本午餐",
+        "dayPlan": "D2（1/26 二）",
+        "dayGroup": "D2",
+        "overlap": "松本站共構 MIDORI 4F・信州名物山賊燒"
+      },
+      {
+        "id": 13,
+        "displayNum": 10,
+        "itemType": "spot",
+        "name": "ムラサキスポーツ（AEON Mall 松本店）",
+        "jp": "ムラサキスポーツ イオンモール松本店",
+        "region": "松本市區",
+        "category": "滑雪裝備採買",
+        "lat": 36.233635,
+        "lng": 137.978333,
+        "note": "位於 AEON Mall 松本（距美術館步行 3 分），適合行前補齊滑雪護膝、護臀等裝備。",
+        "url": "https://maps.app.goo.gl/3YsTYiLfbx8Ygo7G9",
+        "winter": "🛍️ 護具採買",
+        "dayPlan": "D2（1/26 二）",
+        "dayGroup": "D2",
+        "overlap": "10:00–21:00・買滑雪護具/防寒裝備"
+      },
+      {
+        "id": 14,
+        "displayNum": 11,
+        "itemType": "spot",
+        "name": "Montbell 安曇野店",
+        "jp": "モンベル あづみの店",
+        "region": "安曇野",
+        "category": "戶外採買",
+        "lat": 36.302013,
+        "lng": 137.921783,
+        "note": "距松本市區北上約 20 分車程，大間好停車，可補齊冬季保暖中層、手套與配件。",
+        "url": "https://maps.app.goo.gl/SsUL4XVtG7KeW1wW7",
+        "winter": "🛍️ 順路採買",
+        "dayPlan": "D2（1/26 二）",
+        "dayGroup": "D2",
+        "overlap": "11:00–20:00・松本往栂池順路必逛"
+      },
+      {
+        "id": 15,
+        "displayNum": 12,
+        "itemType": "anchor",
+        "name": "Woody Rental 栂池店（雪具領取）",
+        "jp": "ウッディレンタル 栂池店",
+        "region": "栂池高原",
+        "category": "雪具租借",
+        "lat": 36.7621,
+        "lng": 137.8825,
+        "note": "位於栂池高原「丘の上ホテル」內（距纜車步行 3 分）。已享早鳥優惠，建議 1/26 抵達栂池後先試穿領取裝備省去隔天排隊。[Woody 官網](https://rentalshop-woody.jp/ja/price)",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E3%82%A6%E3%83%83%E3%83%87%E3%82%A3%E3%83%AC%E3%83%B3%E3%82%BF%E3%83%AB+%E6%A0%82%E6%B1%A0%E5%BA%97",
+        "winter": "🎿 裝備租借據點",
+        "dayPlan": "D2（1/26 二）",
+        "dayGroup": "D2",
+        "overlap": "已預約編號 A-44868（共 ¥47,200）・可前一天 14:00 後領取"
+      },
+      {
+        "id": 16,
+        "displayNum": 13,
+        "itemType": "anchor",
+        "name": "松ノ木亭（栂池 D2–D3 連住）",
+        "jp": "松ノ木亭",
+        "region": "栂池高原",
+        "category": "住宿",
+        "lat": 36.7595,
+        "lng": 137.8832,
+        "note": "栂池高原兩晚住宿（1/26 入住～1/28 退房），近親の原雪道與纜車站。⚠ 21:00 後抵達務必提前通知飯店！",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E6%9D%BE%E3%83%8E%E6%9C%A8%E4%BA%AD+%E6%A0%82%E6%B1%A0",
+        "winter": "🏨 1/26–28 連住",
+        "dayPlan": "D2・D3 共用",
+        "dayGroup": "SHARED",
+        "overlap": "¥63,140・21:00 後 Check-in 須事先聯絡"
+      },
+      {
+        "id": 17,
+        "displayNum": 14,
+        "itemType": "spot",
+        "name": "栂池高原滑雪場（D3 教練課 6hr）",
+        "jp": "つがいけマウンテンリゾート",
+        "region": "栂池高原",
+        "category": "滑雪（Day 1）",
+        "lat": 36.761,
+        "lng": 137.8842,
+        "note": "一大兩小共三人（含中間 1hr 休息）。早鳥一日票兩張 QR：1AB4B0CZ ＋ NSD 兒童季票。雪道寬緩超適合親子！",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E3%81%A4%E3%81%8C%E3%81%84%E3%81%91%E3%83%9E%E3%82%A6%E3%83%B3%E3%83%86%E3%83%B3%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%88",
+        "winter": "⭐ 滑雪主場",
+        "dayPlan": "D3（1/27 三）",
+        "dayGroup": "D3",
+        "overlap": "Toomi 教練課 6hr（教練 Chris・已付 NT$18,900）"
+      },
+      {
+        "id": 18,
+        "displayNum": 15,
+        "itemType": "spot",
+        "name": "栂池高原滑雪場（D4 初雪 3hr＋自由滑）",
+        "jp": "つがいけマウンテンリゾート",
+        "region": "栂池高原",
+        "category": "滑雪（Day 2）",
+        "lat": 36.7616,
+        "lng": 137.885,
+        "note": "上午 3 小時教練課（一大兩小九折已付款），下午自由滑雪後歸還 Woody 雪具，約 16:30–17:30 驅車前往長野市還車。[初雪官網](https://www.hatsuyukihakuba.com/)",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E3%81%A4%E3%81%8C%E3%81%84%E3%81%91%E3%83%9E%E3%82%A6%E3%83%B3%E3%83%86%E3%83%B3%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%88",
+        "winter": "⭐ 滑雪 Day 2",
+        "dayPlan": "D4（1/28 四）",
+        "dayGroup": "D4",
+        "overlap": "09:30–12:30 初雪 3hr 教練課（已付 ¥58,500）＋下午自由滑"
+      },
+      {
+        "id": 19,
+        "displayNum": 16,
+        "itemType": "anchor",
+        "name": "ニッポンレンタカー 長野駅東口（還車處）",
+        "jp": "ニッポンレンタカー 長野駅東口営業所",
+        "region": "長野站東口",
+        "category": "還車據點",
+        "lat": 36.643436,
+        "lng": 138.193649,
+        "note": "地址：長野市七瀬 3-14 サンライズ東口 1F（電話 050-1712-2887）。1/23 河口湖取車 → 1/28 最晚 20:00 於此異地還車（還車前記得加滿油！）。",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E3%83%8B%E3%83%83%E3%83%9D%E3%83%B3%E3%83%AC%E3%83%B3%E3%82%BF%E3%82%AB%E3%83%BC+%E9%95%B7%E9%87%8E%E9%A7%85%E6%9D%B1%E5%8F%A3",
+        "winter": "🚗 最晚 20:00 還車",
+        "dayPlan": "D4（1/28 四）",
+        "dayGroup": "D4",
+        "overlap": "預約編號 RC42461285674725359（7 人座 ¥96,180 現地決済）"
+      },
+      {
+        "id": 20,
+        "displayNum": 17,
+        "itemType": "anchor",
+        "name": "東橫INN 長野站東口（1/28 住宿）",
+        "jp": "東横INN長野駅東口",
+        "region": "長野站東口",
+        "category": "住宿",
+        "lat": 36.638416,
+        "lng": 138.19426,
+        "note": "距還車處步行約 5–6 分鐘（1/27 前可取消），方便隔天 1/29（五）逛善光寺與搭北陸新幹線回上野！",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E6%A8%AAINN%E9%95%B7%E9%87%8E%E9%A7%85%E6%9D%B1%E5%8F%A3",
+        "winter": "🏨 1/28 住宿",
+        "dayPlan": "D4（1/28 四）",
+        "dayGroup": "D4",
+        "overlap": "已付款 NT$4,284.84（禁菸三人房 31m²・附免費早餐）"
+      }
+    ],
+    "routes": [
+      {
+        "day": "D1",
+        "from": 2,
+        "to": 3,
+        "label": "5分",
+        "time": "車程約 5 分鐘",
+        "distance": "約 2.5 公里",
+        "detail": "【Day 1】萌木の村吃完 ROCK 午餐後往北 5 分鐘即達清泉寮吃霜淇淋看雪山。",
+        "color": "#1a73e8",
+        "mode": "driving"
+      },
+      {
+        "day": "D1",
+        "from": 3,
+        "to": 5,
+        "label": "75-85分",
+        "time": "高速約 75–85 分鐘",
+        "distance": "約 80 公里",
+        "detail": "【Day 1】自清里經中央道／長野道北上松本市區，預約 18:00 報到入住里士滿飯店。",
+        "color": "#1a73e8",
+        "mode": "driving"
+      },
+      {
+        "day": "UNPLANNED",
+        "from": 4,
+        "to": 2,
+        "label": "25分",
+        "time": "車程約 25 分鐘",
+        "distance": "約 18 公里",
+        "detail": "【D1 順路備案】海蒂村在河口湖往清里順路上，距萌木の村約 25 分鐘車程。",
+        "color": "#94a3b8",
+        "mode": "driving"
+      },
+      {
+        "day": "D2",
+        "from": 6,
+        "to": 13,
+        "label": "5-8分",
+        "time": "車程約 5–8 分（步行 15 分）",
+        "distance": "約 1.5 公里",
+        "detail": "【Day 2】上午逛完松本城／繩手通／美術館，順遊 AEON Mall 採買滑雪護具。",
+        "color": "#ea580c",
+        "mode": "driving"
+      },
+      {
+        "day": "D2",
+        "from": 13,
+        "to": 14,
+        "label": "20分",
+        "time": "車程約 20 分鐘",
+        "distance": "約 12 公里",
+        "detail": "【Day 2】離開松本市區往北開 20 分順路逛 Montbell 安曇野店（11:00–20:00）。",
+        "color": "#ea580c",
+        "mode": "driving"
+      },
+      {
+        "day": "D2",
+        "from": 14,
+        "to": 16,
+        "label": "75-90分",
+        "time": "冬季雪地車程約 75–90 分鐘",
+        "distance": "約 62 公里",
+        "detail": "【Day 2】沿國道 147／148 號北上白馬・栂池高原，建議 14:00 後先去 Woody 領雪具再入住松ノ木亭（21:00 後須聯絡）。",
+        "color": "#ea580c",
+        "mode": "driving"
+      },
+      {
+        "day": "D4",
+        "from": 18,
+        "to": 19,
+        "label": "70-80分",
+        "time": "冬季車程約 70–80 分鐘",
+        "distance": "約 52 公里",
+        "detail": "【Day 4】1/28 下午滑完還完雪具，經白馬長野收費道路往長野站東口，最晚 20:00 前加滿油還車！",
+        "color": "#7c3aed",
+        "mode": "driving"
+      }
+    ]
   }
 };
     /* __LEGS_DATA_END__ */
@@ -3247,6 +3836,9 @@
     function getSpotBg(spot) {
       const meta = getLeg().dayMeta;
       if (spot.dayGroup === "SHARED") {
+        if (activeLegId === "nagano_ski") {
+          return "linear-gradient(135deg, #ea580c 50%, #15803d 50%)";
+        }
         return "linear-gradient(135deg, #1a73e8 50%, #15803d 50%)";
       }
       return (meta[spot.dayGroup] && meta[spot.dayGroup].color) || "#94a3b8";
@@ -3257,10 +3849,10 @@
     }
     function getWinterPillClass(winter) {
       if (!winter) return "pill-ok";
-      if (winter.includes("大推") || winter.includes("晴天") || winter.includes("夕陽")) return "pill-star";
+      if (winter.includes("大推") || winter.includes("晴天") || winter.includes("夕陽") || winter.includes("必去") || winter.includes("滑雪主場")) return "pill-star";
       if (winter.includes("不適合")) return "pill-bad";
       if (winter.includes("留意")) return "pill-warn";
-      if (winter.includes("住宿") || winter.includes("連住") || winter.includes("租還車") || winter.includes("煙火") || winter.includes("花火") || winter.includes("抵達")) return "pill-anchor";
+      if (winter.includes("住宿") || winter.includes("連住") || winter.includes("租還車") || winter.includes("還車") || winter.includes("裝備") || winter.includes("煙火") || winter.includes("花火") || winter.includes("抵達")) return "pill-anchor";
       if (winter.includes("備選") || winter.includes("備案")) return "pill-gray";
       return "pill-ok";
     }
@@ -3268,6 +3860,7 @@
       if (dayGroup === "D1") return "pill-d1";
       if (dayGroup === "D2") return "pill-d2";
       if (dayGroup === "D3") return "pill-d3";
+      if (dayGroup === "D4") return "pill-d4";
       if (dayGroup === "SHARED") return "pill-shared";
       return "pill-gray";
     }
@@ -3280,7 +3873,8 @@
       if (isFoodSpot(spot)) return getFoodEmoji(spot);
       if (isAnchorSpot(spot)) {
         if ((spot.winter || "").includes("住宿") || (spot.winter || "").includes("連住")) return "🏨";
-        if ((spot.winter || "").includes("租還車")) return "🚗";
+        if ((spot.winter || "").includes("租還車") || (spot.winter || "").includes("還車")) return "🚗";
+        if ((spot.winter || "").includes("裝備")) return "🎿";
         if ((spot.winter || "").includes("煙火") || (spot.winter || "").includes("花火")) return "🎆";
         return "📌";
       }
@@ -3294,7 +3888,7 @@
       if (food && !showFood) return false;
       if (unplanned) return showUnplanned;
       if (activeDayMode === "all") return true;
-      if (activeDayMode === "D1") return spot.dayGroup === "D1" || spot.dayGroup === "SHARED";
+      if (activeDayMode === "D1") return spot.dayGroup === "D1" || (spot.dayGroup === "SHARED" && activeLegId !== "nagano_ski");
       if (activeDayMode === "D2") {
         if (activeLegId === "kawaguchiko") return spot.dayGroup === "D2" || spot.id === 18;
         return spot.dayGroup === "D2" || spot.dayGroup === "SHARED";
@@ -3302,6 +3896,9 @@
       if (activeDayMode === "D3") {
         if (activeLegId === "kawaguchiko") return spot.dayGroup === "D3" || spot.dayGroup === "SHARED" || spot.id === 20;
         return spot.dayGroup === "D3" || spot.dayGroup === "SHARED";
+      }
+      if (activeDayMode === "D4") {
+        return spot.dayGroup === "D4" || spot.dayGroup === "SHARED";
       }
       return true;
     }
@@ -3738,8 +4335,9 @@
       const list = document.getElementById("spot-list");
       list.innerHTML = "";
       const leg = getLeg();
-      const groupOrder = ["SHARED", "D1", "D2", "D3", "UNPLANNED"];
+      const groupOrder = ["SHARED", "D1", "D2", "D3", "D4", "UNPLANNED"];
       groupOrder.forEach((gk) => {
+        if (!leg.dayMeta[gk]) return;
         const groupSpots = leg.spots.filter((s) => s.dayGroup === gk && matchesDayMode(s));
         if (groupSpots.length === 0) return;
 
@@ -3774,6 +4372,12 @@
             D1: "⏰ 10:00 站前開始 ｜ 🍱 12:30 河口湖站 ｜ 🍽️ 17:30 小作/いだ天/夜ノ森外帶 ｜ 🏨 17:00 入住富士晴",
             D2: "⏰ 08:20 出發 ｜ 🍱 12:00 富士牛奶樂園餐廳 ｜ 🍽️ 18:00 美富士園 ｜ 🏨 16:15 入住飯店",
             D3: "⏰ 08:45 出發 ｜ 🍱 12:25 河口湖站 ｜ 🍽️ 松本晚餐 ｜ 🚗 14:00 還車結束"
+          },
+          nagano_ski: {
+            D1: "🍱 清里 ROCK 午餐 ｜ 下午萌木の村＆清泉寮 ｜ 🏨 18:00 入住松本里士滿",
+            D2: "⏰ 08:45 松本城散策 ｜ 🍱 松本午餐 ｜ 下午採買→Woody 領雪具 ｜ 🏨 入住松ノ木亭",
+            D3: "🎿 栂池高原全日滑雪（Toomi 6hr 教練課） ｜ 🏨 續住松ノ木亭",
+            D4: "⏰ 09:30 初雪 3hr 課→自由滑 ｜ 🚗 最晚 20:00 長野站東口還車 ｜ 🏨 東橫INN 長野"
           }
         };
         const timeText = dayTimeSummary[activeLegId] && dayTimeSummary[activeLegId][gk];

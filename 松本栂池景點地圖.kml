@@ -1,0 +1,781 @@
+<?xml version='1.0' encoding='utf-8'?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>清里・松本・栂池滑雪行程地圖（依天數配色）</name>
+    <description>由 松本栂池景點清單.csv 同步產生的 20 個地點標註。</description>
+    <Style id="style-d1">
+      <IconStyle>
+        <color>ffe8731a</color>
+        <scale>1.1</scale>
+        <Icon>
+          <href>http://maps.google.com/mapfiles/kml/pushpin/wht-pushpin.png</href>
+        </Icon>
+      </IconStyle>
+    </Style>
+    <Style id="style-d2">
+      <IconStyle>
+        <color>ff0c58ea</color>
+        <scale>1.1</scale>
+        <Icon>
+          <href>http://maps.google.com/mapfiles/kml/pushpin/wht-pushpin.png</href>
+        </Icon>
+      </IconStyle>
+    </Style>
+    <Style id="style-d3">
+      <IconStyle>
+        <color>ff3d8015</color>
+        <scale>1.1</scale>
+        <Icon>
+          <href>http://maps.google.com/mapfiles/kml/pushpin/wht-pushpin.png</href>
+        </Icon>
+      </IconStyle>
+    </Style>
+    <Style id="style-d4">
+      <IconStyle>
+        <color>ffed3a7c</color>
+        <scale>1.1</scale>
+        <Icon>
+          <href>http://maps.google.com/mapfiles/kml/pushpin/wht-pushpin.png</href>
+        </Icon>
+      </IconStyle>
+    </Style>
+    <Style id="style-shared">
+      <IconStyle>
+        <color>ffc78402</color>
+        <scale>1.1</scale>
+        <Icon>
+          <href>http://maps.google.com/mapfiles/kml/pushpin/wht-pushpin.png</href>
+        </Icon>
+      </IconStyle>
+    </Style>
+    <Style id="style-unplanned">
+      <IconStyle>
+        <color>ffb8a394</color>
+        <scale>1.1</scale>
+        <Icon>
+          <href>http://maps.google.com/mapfiles/kml/pushpin/wht-pushpin.png</href>
+        </Icon>
+      </IconStyle>
+    </Style>
+    <Placemark>
+      <name>🍽️ 清里 ROCK（萌木の村午餐）</name>
+      <styleUrl>#style-d1</styleUrl>
+      <description>日文原名：萌木の村 ROCK
+類型：food｜行程歸屬：Day 1（1/25 一）清里→松本｜區域：清里・北杜｜分類：午餐選項
+標籤：🍽️ D1 清里午餐
+說明：1/25 河口湖出發北上清里午餐據點
+備註：萌木の村內超人氣咖哩與精釀啤酒餐廳，適合自駕北上松本途中享用熱騰騰的招牌牛肉咖哩。
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E8%90%8C%E6%9C%A8%E3%81%AE%E6%9D%91+ROCK</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>萌木の村 ROCK</value>
+        </Data>
+        <Data name="類型">
+          <value>food</value>
+        </Data>
+        <Data name="行程天數">
+          <value>Day 1（1/25 一）清里→松本</value>
+        </Data>
+        <Data name="區域">
+          <value>清里・北杜</value>
+        </Data>
+        <Data name="分類">
+          <value>午餐選項</value>
+        </Data>
+        <Data name="備註">
+          <value>萌木の村內超人氣咖哩與精釀啤酒餐廳，適合自駕北上松本途中享用熱騰騰的招牌牛肉咖哩。</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=%E8%90%8C%E6%9C%A8%E3%81%AE%E6%9D%91+ROCK</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>138.436800,35.920600,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>萌木の村</name>
+      <styleUrl>#style-d1</styleUrl>
+      <description>日文原名：萌木の村
+類型：spot｜行程歸屬：Day 1（1/25 一）清里→松本｜區域：清里・北杜｜分類：園區／散策
+標籤：⭐ 冬季散策
+說明：清里森林童話聚落（與 ROCK 同園區）
+備註：清里經典森林系聚落、手作工坊與森林旋轉木馬，吃完 ROCK 午餐即可原地散步。
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E8%90%8C%E6%9C%A8%E3%81%AE%E6%9D%91</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>萌木の村</value>
+        </Data>
+        <Data name="類型">
+          <value>spot</value>
+        </Data>
+        <Data name="行程天數">
+          <value>Day 1（1/25 一）清里→松本</value>
+        </Data>
+        <Data name="區域">
+          <value>清里・北杜</value>
+        </Data>
+        <Data name="分類">
+          <value>園區／散策</value>
+        </Data>
+        <Data name="備註">
+          <value>清里經典森林系聚落、手作工坊與森林旋轉木馬，吃完 ROCK 午餐即可原地散步。</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=%E8%90%8C%E6%9C%A8%E3%81%AE%E6%9D%91</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>138.436200,35.921200,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>清泉寮</name>
+      <styleUrl>#style-d1</styleUrl>
+      <description>日文原名：清泉寮
+類型：spot｜行程歸屬：Day 1（1/25 一）清里→松本｜區域：清里・北杜｜分類：牧場／甜點
+標籤：✅ 冬季適合
+說明：距萌木の村車程 5 分・人氣霜淇淋＆展望台
+備註：清里高原地標，可賞八岳與富士山雪景並品嚐招牌濃郁霜淇淋。[清泉寮資訊](https://www.atpress.ne.jp/news/571468)
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E6%B8%85%E6%B3%89%E5%AF%AE</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>清泉寮</value>
+        </Data>
+        <Data name="類型">
+          <value>spot</value>
+        </Data>
+        <Data name="行程天數">
+          <value>Day 1（1/25 一）清里→松本</value>
+        </Data>
+        <Data name="區域">
+          <value>清里・北杜</value>
+        </Data>
+        <Data name="分類">
+          <value>牧場／甜點</value>
+        </Data>
+        <Data name="備註">
+          <value>清里高原地標，可賞八岳與富士山雪景並品嚐招牌濃郁霜淇淋。[清泉寮資訊](https://www.atpress.ne.jp/news/571468)</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=%E6%B8%85%E6%B3%89%E5%AF%AE</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>138.431600,35.939700,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>海蒂村（Heidi's Village）</name>
+      <styleUrl>#style-unplanned</styleUrl>
+      <description>日文原名：山梨県立フラワーセンター ハイジの村
+類型：spot｜行程歸屬：未排進行程（順路備案）｜區域：清里・北杜｜分類：備案景點
+標籤：⚪ 順路備案
+說明：1 月戶外花壇休眠僅溫室有花（1–3 月免費）
+備註：位於河口湖往清里順路上，因冬季非花季列為灰色備案，視當天時間決定是否短暫停留。
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E5%B1%B1%E6%A2%A8%E7%9C%8C%E7%AB%8B%E3%83%95%E3%83%A9%E3%83%AF%E3%83%BC%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC+%E3%83%8F%E3%82%A4%E3%82%B8%E3%81%AE%E6%9D%91</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>山梨県立フラワーセンター ハイジの村</value>
+        </Data>
+        <Data name="類型">
+          <value>spot</value>
+        </Data>
+        <Data name="行程天數">
+          <value>未排進行程（順路備案）</value>
+        </Data>
+        <Data name="區域">
+          <value>清里・北杜</value>
+        </Data>
+        <Data name="分類">
+          <value>備案景點</value>
+        </Data>
+        <Data name="備註">
+          <value>位於河口湖往清里順路上，因冬季非花季列為灰色備案，視當天時間決定是否短暫停留。</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=%E5%B1%B1%E6%A2%A8%E7%9C%8C%E7%AB%8B%E3%83%95%E3%83%A9%E3%83%AF%E3%83%BC%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC+%E3%83%8F%E3%82%A4%E3%82%B8%E3%81%AE%E6%9D%91</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>138.466736,35.786964,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>松本里士滿飯店（1/25 住宿）</name>
+      <styleUrl>#style-d1</styleUrl>
+      <description>日文原名：リッチモンドホテル松本
+類型：anchor｜行程歸屬：Day 1（1/25 一）清里→松本｜區域：松本市區｜分類：住宿
+標籤：🏨 1/25 住宿
+說明：預約 18:00 報到・停車 ¥1,200・無早餐
+備註：Twin Room 27.1m²（NT$2,796，2027/1/25 17:59 前可取消）。距松本城與車站皆步行可達。[飯店房型頁](https://richmondhotel.jp/matsumoto/rooms/)
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E3%83%AA%E3%83%83%E3%83%81%E3%83%A2%E3%83%B3%E3%83%89%E3%83%9B%E3%83%86%E3%83%AB%E6%9D%BE%E6%9C%AC</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>リッチモンドホテル松本</value>
+        </Data>
+        <Data name="類型">
+          <value>anchor</value>
+        </Data>
+        <Data name="行程天數">
+          <value>Day 1（1/25 一）清里→松本</value>
+        </Data>
+        <Data name="區域">
+          <value>松本市區</value>
+        </Data>
+        <Data name="分類">
+          <value>住宿</value>
+        </Data>
+        <Data name="備註">
+          <value>Twin Room 27.1m²（NT$2,796，2027/1/25 17:59 前可取消）。距松本城與車站皆步行可達。[飯店房型頁](https://richmondhotel.jp/matsumoto/rooms/)</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=%E3%83%AA%E3%83%83%E3%83%81%E3%83%A2%E3%83%B3%E3%83%89%E3%83%9B%E3%83%86%E3%83%AB%E6%9D%BE%E6%9C%AC</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>137.967468,36.232777,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>松本城</name>
+      <styleUrl>#style-d2</styleUrl>
+      <description>日文原名：松本城
+類型：spot｜行程歸屬：Day 2（1/26 二）松本・安曇野→栂池｜區域：松本市區｜分類：古蹟／名城
+標籤：⭐ 冬季必去
+說明：日本國寶黑城＋北阿爾卑斯雪山背景
+備註：日本現存十二天守之一，冬季晴天可拍黑城與雪白北阿爾卑斯山同框，距里士滿飯店步行約 8 分。
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E6%9D%BE%E6%9C%AC%E5%9F%8E</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>松本城</value>
+        </Data>
+        <Data name="類型">
+          <value>spot</value>
+        </Data>
+        <Data name="行程天數">
+          <value>Day 2（1/26 二）松本・安曇野→栂池</value>
+        </Data>
+        <Data name="區域">
+          <value>松本市區</value>
+        </Data>
+        <Data name="分類">
+          <value>古蹟／名城</value>
+        </Data>
+        <Data name="備註">
+          <value>日本現存十二天守之一，冬季晴天可拍黑城與雪白北阿爾卑斯山同框，距里士滿飯店步行約 8 分。</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=%E6%9D%BE%E6%9C%AC%E5%9F%8E</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>137.969513,36.238808,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>松本市役所展望台</name>
+      <styleUrl>#style-d2</styleUrl>
+      <description>日文原名：松本市役所 展望室
+類型：spot｜行程歸屬：Day 2（1/26 二）松本・安曇野→栂池｜區域：松本市區｜分類：展望台
+標籤：✅ 免費室內
+說明：08:30–17:15 開放・俯瞰松本城絕佳角度
+備註：就在松本城東側旁（步行 3 分），室內溫暖且免費俯瞰松本城全景與連峰雪景。
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E6%9D%BE%E6%9C%AC%E5%B8%82%E5%BD%B9%E6%89%80</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>松本市役所 展望室</value>
+        </Data>
+        <Data name="類型">
+          <value>spot</value>
+        </Data>
+        <Data name="行程天數">
+          <value>Day 2（1/26 二）松本・安曇野→栂池</value>
+        </Data>
+        <Data name="區域">
+          <value>松本市區</value>
+        </Data>
+        <Data name="分類">
+          <value>展望台</value>
+        </Data>
+        <Data name="備註">
+          <value>就在松本城東側旁（步行 3 分），室內溫暖且免費俯瞰松本城全景與連峰雪景。</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=%E6%9D%BE%E6%9C%AC%E5%B8%82%E5%BD%B9%E6%89%80</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>137.971451,36.237988,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>繩手通商店街＆四柱神社</name>
+      <styleUrl>#style-d2</styleUrl>
+      <description>日文原名：縄手通り商店街・四柱神社
+類型：spot｜行程歸屬：Day 2（1/26 二）松本・安曇野→栂池｜區域：松本市區｜分類：老街／神社
+標籤：✅ 冬季適合
+說明：松本城往南步行 5 分・青蛙街散策
+備註：女鳥羽川畔充滿昭和風情的青蛙主題老街與四柱神社，適合上午逛完松本城順遊。
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E7%B8%84%E6%89%8B%E9%80%9A%E3%82%8A%E5%95%86%E5%BA%97%E8%A1%97+%E6%9D%BE%E6%9C%AC</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>縄手通り商店街・四柱神社</value>
+        </Data>
+        <Data name="類型">
+          <value>spot</value>
+        </Data>
+        <Data name="行程天數">
+          <value>Day 2（1/26 二）松本・安曇野→栂池</value>
+        </Data>
+        <Data name="區域">
+          <value>松本市區</value>
+        </Data>
+        <Data name="分類">
+          <value>老街／神社</value>
+        </Data>
+        <Data name="備註">
+          <value>女鳥羽川畔充滿昭和風情的青蛙主題老街與四柱神社，適合上午逛完松本城順遊。</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=%E7%B8%84%E6%89%8B%E9%80%9A%E3%82%8A%E5%95%86%E5%BA%97%E8%A1%97+%E6%9D%BE%E6%9C%AC</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>137.970840,36.235062,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>松本市美術館</name>
+      <styleUrl>#style-d2</styleUrl>
+      <description>日文原名：松本市美術館
+類型：spot｜行程歸屬：Day 2（1/26 二）松本・安曇野→栂池｜區域：松本市區｜分類：美術館
+標籤：✅ 室內推薦
+說明：草間彌生波點南瓜與常設展
+備註：草間彌生故鄉美術館，門口巨大《幻之華》與點點自動販賣機必拍，鄰近 AEON Mall 松本。
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E6%9D%BE%E6%9C%AC%E5%B8%82%E7%BE%8E%E8%A1%93%E9%A4%A8</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>松本市美術館</value>
+        </Data>
+        <Data name="類型">
+          <value>spot</value>
+        </Data>
+        <Data name="行程天數">
+          <value>Day 2（1/26 二）松本・安曇野→栂池</value>
+        </Data>
+        <Data name="區域">
+          <value>松本市區</value>
+        </Data>
+        <Data name="分類">
+          <value>美術館</value>
+        </Data>
+        <Data name="備註">
+          <value>草間彌生故鄉美術館，門口巨大《幻之華》與點點自動販賣機必拍，鄰近 AEON Mall 松本。</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=%E6%9D%BE%E6%9C%AC%E5%B8%82%E7%BE%8E%E8%A1%93%E9%A4%A8</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>137.976547,36.231308,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>松本市阿爾卑斯公園</name>
+      <styleUrl>#style-d2</styleUrl>
+      <description>日文原名：松本市アルプス公園
+類型：spot｜行程歸屬：Day 2（1/26 二）松本・安曇野→栂池｜區域：松本市區｜分類：公園／展望
+標籤：✅ 冬季適合
+說明：距松本城車程 10 分・北阿爾卑斯絕景
+備註：高台公園可遠眺北阿爾卑斯連峰與安曇野平原，視 D2 上午時間彈性安排。
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E6%9D%BE%E6%9C%AC%E5%B8%82%E3%82%A2%E3%83%AB%E3%83%97%E3%82%B9%E5%85%AC%E5%9C%92</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>松本市アルプス公園</value>
+        </Data>
+        <Data name="類型">
+          <value>spot</value>
+        </Data>
+        <Data name="行程天數">
+          <value>Day 2（1/26 二）松本・安曇野→栂池</value>
+        </Data>
+        <Data name="區域">
+          <value>松本市區</value>
+        </Data>
+        <Data name="分類">
+          <value>公園／展望</value>
+        </Data>
+        <Data name="備註">
+          <value>高台公園可遠眺北阿爾卑斯連峰與安曇野平原，視 D2 上午時間彈性安排。</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=%E6%9D%BE%E6%9C%AC%E5%B8%82%E3%82%A2%E3%83%AB%E3%83%97%E3%82%B9%E5%85%AC%E5%9C%92</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>137.952942,36.261261,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>🍽️ 信州元祖 あみやばーぐ（松本駅前店）</name>
+      <styleUrl>#style-d2</styleUrl>
+      <description>日文原名：信州元祖あみやばーぐ 松本駅前店
+類型：food｜行程歸屬：Day 2（1/26 二）松本・安曇野→栂池｜區域：松本市區｜分類：午餐選項
+標籤：🍽️ D2 松本午餐
+說明：松本車站前・燒肉店招牌漢堡排
+備註：地址：松本市中央 1-5-20 みどりやビル 1F，距里士滿飯店步行 2 分，D2 午餐候選。
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E4%BF%A1%E5%B7%9E%E5%85%83%E7%A5%96%E3%81%82%E3%81%BF%E3%82%84%E3%81%B0%E3%83%BC%E3%81%90+%E6%9D%BE%E6%9C%AC</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>信州元祖あみやばーぐ 松本駅前店</value>
+        </Data>
+        <Data name="類型">
+          <value>food</value>
+        </Data>
+        <Data name="行程天數">
+          <value>Day 2（1/26 二）松本・安曇野→栂池</value>
+        </Data>
+        <Data name="區域">
+          <value>松本市區</value>
+        </Data>
+        <Data name="分類">
+          <value>午餐選項</value>
+        </Data>
+        <Data name="備註">
+          <value>地址：松本市中央 1-5-20 みどりやビル 1F，距里士滿飯店步行 2 分，D2 午餐候選。</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=%E4%BF%A1%E5%B7%9E%E5%85%83%E7%A5%96%E3%81%82%E3%81%BF%E3%82%84%E3%81%B0%E3%83%BC%E3%81%90+%E6%9D%BE%E6%9C%AC</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>137.966263,36.231884,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>🍽️ からあげセンター（松本 MIDORI 4F）</name>
+      <styleUrl>#style-d2</styleUrl>
+      <description>日文原名：松本からあげセンター MIDORI松本店
+類型：food｜行程歸屬：Day 2（1/26 二）松本・安曇野→栂池｜區域：松本市區｜分類：午餐選項
+標籤：🍽️ D2 松本午餐
+說明：松本站共構 MIDORI 4F・信州名物山賊燒
+備註：地址：松本市深志 1-1-1 駅ビル MIDORI 4F，必吃酥脆多汁山賊燒與炸雞定食，小孩超愛。
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E6%9D%BE%E6%9C%AC%E3%81%8B%E3%82%89%E3%81%82%E3%81%92%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>松本からあげセンター MIDORI松本店</value>
+        </Data>
+        <Data name="類型">
+          <value>food</value>
+        </Data>
+        <Data name="行程天數">
+          <value>Day 2（1/26 二）松本・安曇野→栂池</value>
+        </Data>
+        <Data name="區域">
+          <value>松本市區</value>
+        </Data>
+        <Data name="分類">
+          <value>午餐選項</value>
+        </Data>
+        <Data name="備註">
+          <value>地址：松本市深志 1-1-1 駅ビル MIDORI 4F，必吃酥脆多汁山賊燒與炸雞定食，小孩超愛。</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=%E6%9D%BE%E6%9C%AC%E3%81%8B%E3%82%89%E3%81%82%E3%81%92%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>137.965363,36.230938,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>ムラサキスポーツ（AEON Mall 松本店）</name>
+      <styleUrl>#style-d2</styleUrl>
+      <description>日文原名：ムラサキスポーツ イオンモール松本店
+類型：spot｜行程歸屬：Day 2（1/26 二）松本・安曇野→栂池｜區域：松本市區｜分類：滑雪裝備採買
+標籤：🛍️ 護具採買
+說明：10:00–21:00・買滑雪護具/防寒裝備
+備註：位於 AEON Mall 松本（距美術館步行 3 分），適合行前補齊滑雪護膝、護臀等裝備。
+Google Maps：https://maps.app.goo.gl/3YsTYiLfbx8Ygo7G9</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>ムラサキスポーツ イオンモール松本店</value>
+        </Data>
+        <Data name="類型">
+          <value>spot</value>
+        </Data>
+        <Data name="行程天數">
+          <value>Day 2（1/26 二）松本・安曇野→栂池</value>
+        </Data>
+        <Data name="區域">
+          <value>松本市區</value>
+        </Data>
+        <Data name="分類">
+          <value>滑雪裝備採買</value>
+        </Data>
+        <Data name="備註">
+          <value>位於 AEON Mall 松本（距美術館步行 3 分），適合行前補齊滑雪護膝、護臀等裝備。</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://maps.app.goo.gl/3YsTYiLfbx8Ygo7G9</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>137.978333,36.233635,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Montbell 安曇野店</name>
+      <styleUrl>#style-d2</styleUrl>
+      <description>日文原名：モンベル あづみの店
+類型：spot｜行程歸屬：Day 2（1/26 二）松本・安曇野→栂池｜區域：安曇野｜分類：戶外採買
+標籤：🛍️ 順路採買
+說明：11:00–20:00・松本往栂池順路必逛
+備註：距松本市區北上約 20 分車程，大間好停車，可補齊冬季保暖中層、手套與配件。
+Google Maps：https://maps.app.goo.gl/SsUL4XVtG7KeW1wW7</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>モンベル あづみの店</value>
+        </Data>
+        <Data name="類型">
+          <value>spot</value>
+        </Data>
+        <Data name="行程天數">
+          <value>Day 2（1/26 二）松本・安曇野→栂池</value>
+        </Data>
+        <Data name="區域">
+          <value>安曇野</value>
+        </Data>
+        <Data name="分類">
+          <value>戶外採買</value>
+        </Data>
+        <Data name="備註">
+          <value>距松本市區北上約 20 分車程，大間好停車，可補齊冬季保暖中層、手套與配件。</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://maps.app.goo.gl/SsUL4XVtG7KeW1wW7</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>137.921783,36.302013,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Woody Rental 栂池店（雪具領取）</name>
+      <styleUrl>#style-d2</styleUrl>
+      <description>日文原名：ウッディレンタル 栂池店
+類型：anchor｜行程歸屬：Day 2（1/26 二）松本・安曇野→栂池｜區域：栂池高原｜分類：雪具租借
+標籤：🎿 裝備租借據點
+說明：已預約編號 A-44868（共 ¥47,200）・可前一天 14:00 後領取
+備註：位於栂池高原「丘の上ホテル」內（距纜車步行 3 分）。已享早鳥優惠，建議 1/26 抵達栂池後先試穿領取裝備省去隔天排隊。[Woody 官網](https://rentalshop-woody.jp/ja/price)
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E3%82%A6%E3%83%83%E3%83%87%E3%82%A3%E3%83%AC%E3%83%B3%E3%82%BF%E3%83%AB+%E6%A0%82%E6%B1%A0%E5%BA%97</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>ウッディレンタル 栂池店</value>
+        </Data>
+        <Data name="類型">
+          <value>anchor</value>
+        </Data>
+        <Data name="行程天數">
+          <value>Day 2（1/26 二）松本・安曇野→栂池</value>
+        </Data>
+        <Data name="區域">
+          <value>栂池高原</value>
+        </Data>
+        <Data name="分類">
+          <value>雪具租借</value>
+        </Data>
+        <Data name="備註">
+          <value>位於栂池高原「丘の上ホテル」內（距纜車步行 3 分）。已享早鳥優惠，建議 1/26 抵達栂池後先試穿領取裝備省去隔天排隊。[Woody 官網](https://rentalshop-woody.jp/ja/price)</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=%E3%82%A6%E3%83%83%E3%83%87%E3%82%A3%E3%83%AC%E3%83%B3%E3%82%BF%E3%83%AB+%E6%A0%82%E6%B1%A0%E5%BA%97</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>137.882500,36.762100,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>松ノ木亭（栂池 D2–D3 連住）</name>
+      <styleUrl>#style-shared</styleUrl>
+      <description>日文原名：松ノ木亭
+類型：anchor｜行程歸屬：栂池連住據點（D2–D3）｜區域：栂池高原｜分類：住宿
+標籤：🏨 1/26–28 連住
+說明：¥63,140・21:00 後 Check-in 須事先聯絡
+備註：栂池高原兩晚住宿（1/26 入住～1/28 退房），近親の原雪道與纜車站。⚠ 21:00 後抵達務必提前通知飯店！
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E6%9D%BE%E3%83%8E%E6%9C%A8%E4%BA%AD+%E6%A0%82%E6%B1%A0</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>松ノ木亭</value>
+        </Data>
+        <Data name="類型">
+          <value>anchor</value>
+        </Data>
+        <Data name="行程天數">
+          <value>栂池連住據點（D2–D3）</value>
+        </Data>
+        <Data name="區域">
+          <value>栂池高原</value>
+        </Data>
+        <Data name="分類">
+          <value>住宿</value>
+        </Data>
+        <Data name="備註">
+          <value>栂池高原兩晚住宿（1/26 入住～1/28 退房），近親の原雪道與纜車站。⚠ 21:00 後抵達務必提前通知飯店！</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=%E6%9D%BE%E3%83%8E%E6%9C%A8%E4%BA%AD+%E6%A0%82%E6%B1%A0</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>137.883200,36.759500,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>栂池高原滑雪場（D3 教練課 6hr）</name>
+      <styleUrl>#style-d3</styleUrl>
+      <description>日文原名：つがいけマウンテンリゾート
+類型：spot｜行程歸屬：Day 3（1/27 三）栂池滑雪 Day 1｜區域：栂池高原｜分類：滑雪（Day 1）
+標籤：⭐ 滑雪主場
+說明：Toomi 教練課 6hr（教練 Chris・已付 NT$18,900）
+備註：一大兩小共三人（含中間 1hr 休息）。早鳥一日票兩張 QR：1AB4B0CZ ＋ NSD 兒童季票。雪道寬緩超適合親子！
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E3%81%A4%E3%81%8C%E3%81%84%E3%81%91%E3%83%9E%E3%82%A6%E3%83%B3%E3%83%86%E3%83%B3%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%88</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>つがいけマウンテンリゾート</value>
+        </Data>
+        <Data name="類型">
+          <value>spot</value>
+        </Data>
+        <Data name="行程天數">
+          <value>Day 3（1/27 三）栂池滑雪 Day 1</value>
+        </Data>
+        <Data name="區域">
+          <value>栂池高原</value>
+        </Data>
+        <Data name="分類">
+          <value>滑雪（Day 1）</value>
+        </Data>
+        <Data name="備註">
+          <value>一大兩小共三人（含中間 1hr 休息）。早鳥一日票兩張 QR：1AB4B0CZ ＋ NSD 兒童季票。雪道寬緩超適合親子！</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=%E3%81%A4%E3%81%8C%E3%81%84%E3%81%91%E3%83%9E%E3%82%A6%E3%83%B3%E3%83%86%E3%83%B3%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%88</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>137.884200,36.761000,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>栂池高原滑雪場（D4 初雪 3hr＋自由滑）</name>
+      <styleUrl>#style-d4</styleUrl>
+      <description>日文原名：つがいけマウンテンリゾート
+類型：spot｜行程歸屬：Day 4（1/28 四）滑雪→長野還車｜區域：栂池高原｜分類：滑雪（Day 2）
+標籤：⭐ 滑雪 Day 2
+說明：09:30–12:30 初雪 3hr 教練課（已付 ¥58,500）＋下午自由滑
+備註：上午 3 小時教練課（一大兩小九折已付款），下午自由滑雪後歸還 Woody 雪具，約 16:30–17:30 驅車前往長野市還車。[初雪官網](https://www.hatsuyukihakuba.com/)
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E3%81%A4%E3%81%8C%E3%81%84%E3%81%91%E3%83%9E%E3%82%A6%E3%83%B3%E3%83%86%E3%83%B3%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%88</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>つがいけマウンテンリゾート</value>
+        </Data>
+        <Data name="類型">
+          <value>spot</value>
+        </Data>
+        <Data name="行程天數">
+          <value>Day 4（1/28 四）滑雪→長野還車</value>
+        </Data>
+        <Data name="區域">
+          <value>栂池高原</value>
+        </Data>
+        <Data name="分類">
+          <value>滑雪（Day 2）</value>
+        </Data>
+        <Data name="備註">
+          <value>上午 3 小時教練課（一大兩小九折已付款），下午自由滑雪後歸還 Woody 雪具，約 16:30–17:30 驅車前往長野市還車。[初雪官網](https://www.hatsuyukihakuba.com/)</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=%E3%81%A4%E3%81%8C%E3%81%84%E3%81%91%E3%83%9E%E3%82%A6%E3%83%B3%E3%83%86%E3%83%B3%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%88</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>137.885000,36.761600,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>ニッポンレンタカー 長野駅東口（還車處）</name>
+      <styleUrl>#style-d4</styleUrl>
+      <description>日文原名：ニッポンレンタカー 長野駅東口営業所
+類型：anchor｜行程歸屬：Day 4（1/28 四）滑雪→長野還車｜區域：長野站東口｜分類：還車據點
+標籤：🚗 最晚 20:00 還車
+說明：預約編號 RC42461285674725359（7 人座 ¥96,180 現地決済）
+備註：地址：長野市七瀬 3-14 サンライズ東口 1F（電話 050-1712-2887）。1/23 河口湖取車 → 1/28 最晚 20:00 於此異地還車（還車前記得加滿油！）。
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E3%83%8B%E3%83%83%E3%83%9D%E3%83%B3%E3%83%AC%E3%83%B3%E3%82%BF%E3%82%AB%E3%83%BC+%E9%95%B7%E9%87%8E%E9%A7%85%E6%9D%B1%E5%8F%A3</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>ニッポンレンタカー 長野駅東口営業所</value>
+        </Data>
+        <Data name="類型">
+          <value>anchor</value>
+        </Data>
+        <Data name="行程天數">
+          <value>Day 4（1/28 四）滑雪→長野還車</value>
+        </Data>
+        <Data name="區域">
+          <value>長野站東口</value>
+        </Data>
+        <Data name="分類">
+          <value>還車據點</value>
+        </Data>
+        <Data name="備註">
+          <value>地址：長野市七瀬 3-14 サンライズ東口 1F（電話 050-1712-2887）。1/23 河口湖取車 → 1/28 最晚 20:00 於此異地還車（還車前記得加滿油！）。</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=%E3%83%8B%E3%83%83%E3%83%9D%E3%83%B3%E3%83%AC%E3%83%B3%E3%82%BF%E3%82%AB%E3%83%BC+%E9%95%B7%E9%87%8E%E9%A7%85%E6%9D%B1%E5%8F%A3</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>138.193649,36.643436,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>東橫INN 長野站東口（1/28 住宿）</name>
+      <styleUrl>#style-d4</styleUrl>
+      <description>日文原名：東横INN長野駅東口
+類型：anchor｜行程歸屬：Day 4（1/28 四）滑雪→長野還車｜區域：長野站東口｜分類：住宿
+標籤：🏨 1/28 住宿
+說明：已付款 NT$4,284.84（禁菸三人房 31m²・附免費早餐）
+備註：距還車處步行約 5–6 分鐘（1/27 前可取消），方便隔天 1/29（五）逛善光寺與搭北陸新幹線回上野！
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E6%9D%B1%E6%A8%AAINN%E9%95%B7%E9%87%8E%E9%A7%85%E6%9D%B1%E5%8F%A3</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>東横INN長野駅東口</value>
+        </Data>
+        <Data name="類型">
+          <value>anchor</value>
+        </Data>
+        <Data name="行程天數">
+          <value>Day 4（1/28 四）滑雪→長野還車</value>
+        </Data>
+        <Data name="區域">
+          <value>長野站東口</value>
+        </Data>
+        <Data name="分類">
+          <value>住宿</value>
+        </Data>
+        <Data name="備註">
+          <value>距還車處步行約 5–6 分鐘（1/27 前可取消），方便隔天 1/29（五）逛善光寺與搭北陸新幹線回上野！</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=%E6%9D%B1%E6%A8%AAINN%E9%95%B7%E9%87%8E%E9%A7%85%E6%9D%B1%E5%8F%A3</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>138.194260,36.638416,0</coordinates>
+      </Point>
+    </Placemark>
+  </Document>
+</kml>
