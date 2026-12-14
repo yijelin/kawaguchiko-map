@@ -30,6 +30,15 @@
         </Icon>
       </IconStyle>
     </Style>
+    <Style id="style-d4">
+      <IconStyle>
+        <color>ffed3a7c</color>
+        <scale>1.1</scale>
+        <Icon>
+          <href>http://maps.google.com/mapfiles/kml/pushpin/wht-pushpin.png</href>
+        </Icon>
+      </IconStyle>
+    </Style>
     <Style id="style-shared">
       <IconStyle>
         <color>ffc78402</color>
@@ -126,8 +135,8 @@ Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E6%B2%B3%E5%8
       <description>日文原名：河口湖駅
 類型：spot｜行程歸屬：D1・D3 共用據點｜區域：河口湖周邊｜分類：交通／餐飲
 標籤：✅ 冬季適合
-說明：抵達／午餐／租還車樞紐
-備註：D1 10:00 抵達寄放行李與午餐據點，周邊多餺飥麵與伴手禮店；步行 2 分即達ニッポンレンタカー取還車。
+說明：07:30 富士回遊 3 號→09:28 抵站（12/23 09:00 搶票）
+備註：D1（1/23）06:55 從新宿 NY Hotel 出發（建議計程車 5 分至 JR 新宿站南口），搭 07:30 富士回遊 3 號（FUJI EXCURSION 3）09:28 直達河口湖站寄放行李！⚠ 訂票提醒：全車指定席僅 3 節車廂極搶手，請於 12/23（三）台灣時間 09:00 準時搶票（備案：07:00/07:30 JR 特急大月轉車或早班高速巴士）。周邊多餺飥麵與伴手禮店，步行 2 分即達ニッポンレンタカー取還車。[🎫 JR-EAST 訂票網](https://www.eki-net.com/en/jreast-train-reservation/Top/Index)
 Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E6%B2%B3%E5%8F%A3%E6%B9%96%E9%A7%85</description>
       <ExtendedData>
         <Data name="日文原名">
@@ -146,7 +155,7 @@ Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E6%B2%B3%E5%8
           <value>交通／餐飲</value>
         </Data>
         <Data name="備註">
-          <value>D1 10:00 抵達寄放行李與午餐據點，周邊多餺飥麵與伴手禮店；步行 2 分即達ニッポンレンタカー取還車。</value>
+          <value>D1（1/23）06:55 從新宿 NY Hotel 出發（建議計程車 5 分至 JR 新宿站南口），搭 07:30 富士回遊 3 號（FUJI EXCURSION 3）09:28 直達河口湖站寄放行李！⚠ 訂票提醒：全車指定席僅 3 節車廂極搶手，請於 12/23（三）台灣時間 09:00 準時搶票（備案：07:00/07:30 JR 特急大月轉車或早班高速巴士）。周邊多餺飥麵與伴手禮店，步行 2 分即達ニッポンレンタカー取還車。[🎫 JR-EAST 訂票網](https://www.eki-net.com/en/jreast-train-reservation/Top/Index)</value>
         </Data>
         <Data name="Google Maps 連結">
           <value>https://www.google.com/maps/search/?api=1&amp;query=%E6%B2%B3%E5%8F%A3%E6%B9%96%E9%A7%85</value>
