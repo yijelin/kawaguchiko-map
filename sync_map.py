@@ -393,6 +393,12 @@ LEG_CONFIGS = [
                 "color": "#7c3aed", "mode": "driving",
             },
             {
+                "day": "D4", "fromName": "ニッポンレンタカー 長野駅東口（還車處）", "toName": "東橫INN 長野站東口（1/28 住宿）",
+                "label": "🚶 步行 5分", "time": "步行約 5 分鐘", "distance": "約 0.4 公里",
+                "detail": "【Day 4】於ニッポンレンタカー長野駅東口還車後，往南經長野駅東口公園步行約 5 分即達東橫INN。",
+                "color": "#7c3aed", "mode": "walking",
+            },
+            {
                 "day": "UNPLANNED", "fromName": "道の駅 安曇野松川（寄って停まつかわ）", "toName": "Montbell 安曇野店",
                 "label": "20分", "time": "車程約 20 分鐘", "distance": "約 16 公里",
                 "detail": "【D2 中段休息參考】從 Montbell 安曇野店北上約 20 分抵達道の駅 安曇野松川（距松本市區約 35–40 分）。",
@@ -451,6 +457,12 @@ LEG_CONFIGS = [
             {"dotClass": "food", "dotStyle": "background:#ffffff;border:2px solid #1a73e8;", "strong": "🍽️ 餐廳選項", "text": "ねぎし牛舌／成田川豐（備案）"},
         ],
         "routes": [
+            {
+                "day": "D1", "fromName": "東橫INN 長野站東口（1/29 退房出發）", "toName": "JR 長野站（北陸新幹線→上野）",
+                "label": "🚶 步行 7分", "time": "步行約 7 分鐘（約 450 公尺）", "distance": "約 0.45 公里",
+                "detail": "【Day 1】東橫INN 退房後沿長野駅東口公園步行約 7 分（450 公尺）即達 JR 長野站東口／善光寺口巴士站。",
+                "color": "#1a73e8", "mode": "walking",
+            },
             {
                 "day": "D1", "fromName": "JR 長野站（北陸新幹線→上野）", "toName": "善光寺＆戒壇巡禮（仲見世通）",
                 "label": "🚌 巴士 15分", "time": "巴士約 15 分鐘", "distance": "約 2.2 公里",
