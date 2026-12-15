@@ -1,0 +1,673 @@
+<?xml version='1.0' encoding='utf-8'?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>長野・上野返程行程地圖（依天數配色）</name>
+    <description>由 長野上野景點清單.csv 同步產生的 17 個地點標註。</description>
+    <Style id="style-d1">
+      <IconStyle>
+        <color>ffe8731a</color>
+        <scale>1.1</scale>
+        <Icon>
+          <href>http://maps.google.com/mapfiles/kml/pushpin/wht-pushpin.png</href>
+        </Icon>
+      </IconStyle>
+    </Style>
+    <Style id="style-d2">
+      <IconStyle>
+        <color>ff0c58ea</color>
+        <scale>1.1</scale>
+        <Icon>
+          <href>http://maps.google.com/mapfiles/kml/pushpin/wht-pushpin.png</href>
+        </Icon>
+      </IconStyle>
+    </Style>
+    <Style id="style-d3">
+      <IconStyle>
+        <color>ff3d8015</color>
+        <scale>1.1</scale>
+        <Icon>
+          <href>http://maps.google.com/mapfiles/kml/pushpin/wht-pushpin.png</href>
+        </Icon>
+      </IconStyle>
+    </Style>
+    <Style id="style-d4">
+      <IconStyle>
+        <color>ffed3a7c</color>
+        <scale>1.1</scale>
+        <Icon>
+          <href>http://maps.google.com/mapfiles/kml/pushpin/wht-pushpin.png</href>
+        </Icon>
+      </IconStyle>
+    </Style>
+    <Style id="style-shared">
+      <IconStyle>
+        <color>ffc78402</color>
+        <scale>1.1</scale>
+        <Icon>
+          <href>http://maps.google.com/mapfiles/kml/pushpin/wht-pushpin.png</href>
+        </Icon>
+      </IconStyle>
+    </Style>
+    <Style id="style-unplanned">
+      <IconStyle>
+        <color>ffb8a394</color>
+        <scale>1.1</scale>
+        <Icon>
+          <href>http://maps.google.com/mapfiles/kml/pushpin/wht-pushpin.png</href>
+        </Icon>
+      </IconStyle>
+    </Style>
+    <Placemark>
+      <name>東橫INN 長野站東口（1/29 退房出發）</name>
+      <styleUrl>#style-d1</styleUrl>
+      <description>日文原名：東横INN長野駅東口
+類型：anchor｜行程歸屬：Day 1（1/29 五）善光寺→北陸新幹線返上野｜區域：長野站周邊｜分類：住宿／出發
+標籤：🏨 1/29 退房
+說明：免費早餐後約 08:30 退房寄放行李（或改寄 JR 長野站置物櫃）
+備註：已付款 NT$4,284.84（禁菸三人房 31m²，附免費早餐）。建議 08:30 退房寄行李後搭巴士前往善光寺；下午搭新幹線前再回站取行李。
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E6%9D%B1%E6%A8%AAINN%E9%95%B7%E9%87%8E%E9%A7%85%E6%9D%B1%E5%8F%A3</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>東横INN長野駅東口</value>
+        </Data>
+        <Data name="類型">
+          <value>anchor</value>
+        </Data>
+        <Data name="行程天數">
+          <value>Day 1（1/29 五）善光寺→北陸新幹線返上野</value>
+        </Data>
+        <Data name="區域">
+          <value>長野站周邊</value>
+        </Data>
+        <Data name="分類">
+          <value>住宿／出發</value>
+        </Data>
+        <Data name="備註">
+          <value>已付款 NT$4,284.84（禁菸三人房 31m²，附免費早餐）。建議 08:30 退房寄行李後搭巴士前往善光寺；下午搭新幹線前再回站取行李。</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=%E6%9D%B1%E6%A8%AAINN%E9%95%B7%E9%87%8E%E9%A7%85%E6%9D%B1%E5%8F%A3</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>138.194260,36.638416,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>善光寺＆戒壇巡禮（仲見世通）</name>
+      <styleUrl>#style-d1</styleUrl>
+      <description>日文原名：善光寺
+類型：spot｜行程歸屬：Day 1（1/29 五）善光寺→北陸新幹線返上野｜區域：長野市區｜分類：古蹟／參拜
+標籤：⭐ 冬季必去
+說明：必體驗「戒壇巡禮」摸極樂之鎖・午餐建議在表參道吃信州蕎麥麵＆おやき
+備註：擁有約 1,400 年歷史的國寶級名剎，從長野站善光寺口搭巴士約 15 分。本堂下方「戒壇巡禮」為全黑地下迴廊摸鎖體驗，大人小孩都難忘；仲見世通與表參道有多家信州蕎麥麵、おやき烤菜包與蘋果派，適合順便吃午餐。
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E5%96%84%E5%85%89%E5%AF%BA+%E9%95%B7%E9%87%8E</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>善光寺</value>
+        </Data>
+        <Data name="類型">
+          <value>spot</value>
+        </Data>
+        <Data name="行程天數">
+          <value>Day 1（1/29 五）善光寺→北陸新幹線返上野</value>
+        </Data>
+        <Data name="區域">
+          <value>長野市區</value>
+        </Data>
+        <Data name="分類">
+          <value>古蹟／參拜</value>
+        </Data>
+        <Data name="備註">
+          <value>擁有約 1,400 年歷史的國寶級名剎，從長野站善光寺口搭巴士約 15 分。本堂下方「戒壇巡禮」為全黑地下迴廊摸鎖體驗，大人小孩都難忘；仲見世通與表參道有多家信州蕎麥麵、おやき烤菜包與蘋果派，適合順便吃午餐。</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=%E5%96%84%E5%85%89%E5%AF%BA+%E9%95%B7%E9%87%8E</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>138.187700,36.661700,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>城山動物園</name>
+      <styleUrl>#style-d1</styleUrl>
+      <description>日文原名：長野市城山動物園
+類型：spot｜行程歸屬：Day 1（1/29 五）善光寺→北陸新幹線返上野｜區域：長野市區｜分類：親子／動物園
+標籤：✅ 免費親子
+說明：入園免費・距善光寺步行 8 分（冬季 10:00–16:00，週一休）
+備註：緊鄰善光寺東側城山公園內的小巧親子動物園，免費入園，有海獅、企鵝、松鼠猴與小型遊樂設施，逛完善光寺順遊輕鬆不累。
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E9%95%B7%E9%87%8E%E5%B8%82%E5%9F%8E%E5%B1%B1%E5%8B%95%E7%89%A9%E5%9C%92</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>長野市城山動物園</value>
+        </Data>
+        <Data name="類型">
+          <value>spot</value>
+        </Data>
+        <Data name="行程天數">
+          <value>Day 1（1/29 五）善光寺→北陸新幹線返上野</value>
+        </Data>
+        <Data name="區域">
+          <value>長野市區</value>
+        </Data>
+        <Data name="分類">
+          <value>親子／動物園</value>
+        </Data>
+        <Data name="備註">
+          <value>緊鄰善光寺東側城山公園內的小巧親子動物園，免費入園，有海獅、企鵝、松鼠猴與小型遊樂設施，逛完善光寺順遊輕鬆不累。</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=%E9%95%B7%E9%87%8E%E5%B8%82%E5%9F%8E%E5%B1%B1%E5%8B%95%E7%89%A9%E5%9C%92</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>138.193588,36.665264,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>JR 長野站（北陸新幹線→上野）</name>
+      <styleUrl>#style-d1</styleUrl>
+      <description>日文原名：JR長野駅
+類型：anchor｜行程歸屬：Day 1（1/29 五）善光寺→北陸新幹線返上野｜區域：長野站周邊｜分類：新幹線交通
+標籤：🚅 新幹線 1h25m
+說明：16:11 或 16:20 發車（18:00 前抵上野）｜大人 ¥8,240・兒童 ¥4,120｜⚠ 12/29–30 開放訂票
+備註：北陸新幹線「かがやき（全車指定席）」直達上野約 1 小時 25 分（はくたか／あさま另有自由席）。上車前可在共構商場 MIDORI 長野買信州蘋果伴手禮、七味粉、鐵路便當或用餐。⚠ 開放訂票日為 12/29 或 12/30，建議提早訂位確保全家連坐！
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=JR%E9%95%B7%E9%87%8E%E9%A7%85</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>JR長野駅</value>
+        </Data>
+        <Data name="類型">
+          <value>anchor</value>
+        </Data>
+        <Data name="行程天數">
+          <value>Day 1（1/29 五）善光寺→北陸新幹線返上野</value>
+        </Data>
+        <Data name="區域">
+          <value>長野站周邊</value>
+        </Data>
+        <Data name="分類">
+          <value>新幹線交通</value>
+        </Data>
+        <Data name="備註">
+          <value>北陸新幹線「かがやき（全車指定席）」直達上野約 1 小時 25 分（はくたか／あさま另有自由席）。上車前可在共構商場 MIDORI 長野買信州蘋果伴手禮、七味粉、鐵路便當或用餐。⚠ 開放訂票日為 12/29 或 12/30，建議提早訂位確保全家連坐！</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=JR%E9%95%B7%E9%87%8E%E9%A7%85</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>138.187347,36.643005,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>MYSTAYS 上野入谷口酒店（1/29–31 連住兩晚）</name>
+      <styleUrl>#style-d1</styleUrl>
+      <description>日文原名：ホテルマイステイズ上野入谷口
+類型：anchor｜行程歸屬：Day 1（1/29 五）善光寺→北陸新幹線返上野｜區域：上野｜分類：住宿
+標籤：🏨 1/29–31 連住兩晚
+說明：豪華三人房 24m²・約 NT$9,923（¥49,953）｜12/29 扣款（入住 28 天前免費取消）
+備註：1/29 入住～1/31 退房連住 2 晚（Booking.com 預訂）。距 JR 上野站入谷口步行約 5 分，周邊便利商店與餐飲多，1/31 退房後往京成上野站搭 Skyliner 也很方便。
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E3%83%9B%E3%83%86%E3%83%AB%E3%83%9E%E3%82%A4%E3%82%B9%E3%83%86%E3%82%A4%E3%82%BA%E4%B8%8A%E9%87%8E%E5%85%A5%E8%B0%B7%E5%8F%A3</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>ホテルマイステイズ上野入谷口</value>
+        </Data>
+        <Data name="類型">
+          <value>anchor</value>
+        </Data>
+        <Data name="行程天數">
+          <value>Day 1（1/29 五）善光寺→北陸新幹線返上野</value>
+        </Data>
+        <Data name="區域">
+          <value>上野</value>
+        </Data>
+        <Data name="分類">
+          <value>住宿</value>
+        </Data>
+        <Data name="備註">
+          <value>1/29 入住～1/31 退房連住 2 晚（Booking.com 預訂）。距 JR 上野站入谷口步行約 5 分，周邊便利商店與餐飲多，1/31 退房後往京成上野站搭 Skyliner 也很方便。</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=%E3%83%9B%E3%83%86%E3%83%AB%E3%83%9E%E3%82%A4%E3%82%B9%E3%83%86%E3%82%A4%E3%82%BA%E4%B8%8A%E9%87%8E%E5%85%A5%E8%B0%B7%E5%8F%A3</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>139.781982,35.712887,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>🍽️ 牛たんとろろ麦めし ねぎし（上野站前店）</name>
+      <styleUrl>#style-d1</styleUrl>
+      <description>日文原名：ねぎし 上野駅前店
+類型：food｜行程歸屬：Day 1（1/29 五）善光寺→北陸新幹線返上野｜區域：上野｜分類：晚餐選項
+標籤：🍽️ D1 指定晚餐
+說明：18:00 抵上野放完行李後享用炭烤牛舌＋山藥泥麥飯
+備註：人氣連鎖炭烤牛舌專門店（上野站前店，近 JR 上野站廣小路口），白牛舌、紅牛舌與山藥泥麥飯可免費續飯，也有照燒雞／豬肉定食方便小孩享用。
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E3%81%AD%E3%81%8E%E3%81%97+%E4%B8%8A%E9%87%8E%E9%A7%85%E5%89%8D%E5%BA%97</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>ねぎし 上野駅前店</value>
+        </Data>
+        <Data name="類型">
+          <value>food</value>
+        </Data>
+        <Data name="行程天數">
+          <value>Day 1（1/29 五）善光寺→北陸新幹線返上野</value>
+        </Data>
+        <Data name="區域">
+          <value>上野</value>
+        </Data>
+        <Data name="分類">
+          <value>晚餐選項</value>
+        </Data>
+        <Data name="備註">
+          <value>人氣連鎖炭烤牛舌專門店（上野站前店，近 JR 上野站廣小路口），白牛舌、紅牛舌與山藥泥麥飯可免費續飯，也有照燒雞／豬肉定食方便小孩享用。</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=%E3%81%AD%E3%81%8E%E3%81%97+%E4%B8%8A%E9%87%8E%E9%A7%85%E5%89%8D%E5%BA%97</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>139.775543,35.711380,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>上野恩賜公園＆國立科學博物館</name>
+      <styleUrl>#style-d2</styleUrl>
+      <description>日文原名：国立科学博物館
+類型：spot｜行程歸屬：Day 2（1/30 六）上野公園・HARBS・採買｜區域：上野｜分類：室內／博物館
+標籤：⭐ 冬季室內大推
+說明：09:00–17:00（高中生以下免費！）・巨型恐龍化石＆互動科學展
+備註：前兩天剛滑完雪，D2 上午安排室內溫暖又超受小孩歡迎的國立科學博物館！地球館有巨型恐龍骨架、動物標本與互動科學區，大人 ¥630、高中生以下免費，距飯店步行約 10 分。
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E5%9B%BD%E7%AB%8B%E7%A7%91%E5%AD%A6%E5%8D%9A%E7%89%A9%E9%A4%A8+%E4%B8%8A%E9%87%8E</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>国立科学博物館</value>
+        </Data>
+        <Data name="類型">
+          <value>spot</value>
+        </Data>
+        <Data name="行程天數">
+          <value>Day 2（1/30 六）上野公園・HARBS・採買</value>
+        </Data>
+        <Data name="區域">
+          <value>上野</value>
+        </Data>
+        <Data name="分類">
+          <value>室內／博物館</value>
+        </Data>
+        <Data name="備註">
+          <value>前兩天剛滑完雪，D2 上午安排室內溫暖又超受小孩歡迎的國立科學博物館！地球館有巨型恐龍骨架、動物標本與互動科學區，大人 ¥630、高中生以下免費，距飯店步行約 10 分。</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=%E5%9B%BD%E7%AB%8B%E7%A7%91%E5%AD%A6%E5%8D%9A%E7%89%A9%E9%A4%A8+%E4%B8%8A%E9%87%8E</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>139.776062,35.716393,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>上野動物園</name>
+      <styleUrl>#style-d2</styleUrl>
+      <description>日文原名：恩賜上野動物園
+類型：spot｜行程歸屬：Day 2（1/30 六）上野公園・HARBS・採買｜區域：上野｜分類：親子／動物園
+標籤：✅ 親子熱門
+說明：09:30–17:00・距科博館步行 5 分（小學生以下免費）
+備註：就在上野恩賜公園內，視小孩體力與國立科學博物館二選一或輕鬆順遊，園區分為東園與西園（兒童動物園），門票大人 ¥600、小學生以下免費。
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E6%81%A9%E8%B3%9C%E4%B8%8A%E9%87%8E%E5%8B%95%E7%89%A9%E5%9C%92</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>恩賜上野動物園</value>
+        </Data>
+        <Data name="類型">
+          <value>spot</value>
+        </Data>
+        <Data name="行程天數">
+          <value>Day 2（1/30 六）上野公園・HARBS・採買</value>
+        </Data>
+        <Data name="區域">
+          <value>上野</value>
+        </Data>
+        <Data name="分類">
+          <value>親子／動物園</value>
+        </Data>
+        <Data name="備註">
+          <value>就在上野恩賜公園內，視小孩體力與國立科學博物館二選一或輕鬆順遊，園區分為東園與西園（兒童動物園），門票大人 ¥600、小學生以下免費。</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=%E6%81%A9%E8%B3%9C%E4%B8%8A%E9%87%8E%E5%8B%95%E7%89%A9%E5%9C%92</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>139.772903,35.715878,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>阿美橫丁＆多慶屋（伴手禮・藥妝採買）</name>
+      <styleUrl>#style-d2</styleUrl>
+      <description>日文原名：アメヤ横丁・多慶屋
+類型：spot｜行程歸屬：Day 2（1/30 六）上野公園・HARBS・採買｜區域：上野・御徒町｜分類：購物／午餐
+標籤：🛍️ 採買首選
+說明：12:00 建議在阿美橫丁周邊吃午餐，飯後逛二木菓子＆多慶屋（紫大樓）一次補貨
+備註：上野最熱鬧的商店街與老牌免稅量販店「多慶屋（紫大樓，步行 4 分）」，零食（二木菓子）、藥妝、干貝糖都能一次買齊，且可先提回 MYSTAYS 放戰利品！
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E3%82%A2%E3%83%A1%E3%83%A4%E6%A8%AA%E4%B8%81+%E4%B8%8A%E9%87%8E</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>アメヤ横丁・多慶屋</value>
+        </Data>
+        <Data name="類型">
+          <value>spot</value>
+        </Data>
+        <Data name="行程天數">
+          <value>Day 2（1/30 六）上野公園・HARBS・採買</value>
+        </Data>
+        <Data name="區域">
+          <value>上野・御徒町</value>
+        </Data>
+        <Data name="分類">
+          <value>購物／午餐</value>
+        </Data>
+        <Data name="備註">
+          <value>上野最熱鬧的商店街與老牌免稅量販店「多慶屋（紫大樓，步行 4 分）」，零食（二木菓子）、藥妝、干貝糖都能一次買齊，且可先提回 MYSTAYS 放戰利品！</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=%E3%82%A2%E3%83%A1%E3%83%A4%E6%A8%AA%E4%B8%81+%E4%B8%8A%E9%87%8E</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>139.774704,35.709587,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>PARCO_ya 上野（HARBS 上野店）</name>
+      <styleUrl>#style-d2</styleUrl>
+      <description>日文原名：PARCO_ya上野 HARBS
+類型：spot｜行程歸屬：Day 2（1/30 六）上野公園・HARBS・採買｜區域：上野・御徒町｜分類：甜點／逛街
+標籤：⭐ 必吃千層蛋糕
+說明：14:30–16:00 建議直接在 2F「HARBS 上野店」享用招牌水果千層蛋糕（10:00–20:00）
+備註：行程指定必訪！HARBS 上野店就在 PARCO_ya 上野 2 樓，招牌水果千層蛋糕與冬季草莓鮮奶油蛋糕超人氣；週六下午容易排隊，建議提早候位或外帶回飯店享用。同棟亦可逛日系選物。
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=HARBS+%E4%B8%8A%E9%87%8E+PARCO_ya</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>PARCO_ya上野 HARBS</value>
+        </Data>
+        <Data name="類型">
+          <value>spot</value>
+        </Data>
+        <Data name="行程天數">
+          <value>Day 2（1/30 六）上野公園・HARBS・採買</value>
+        </Data>
+        <Data name="區域">
+          <value>上野・御徒町</value>
+        </Data>
+        <Data name="分類">
+          <value>甜點／逛街</value>
+        </Data>
+        <Data name="備註">
+          <value>行程指定必訪！HARBS 上野店就在 PARCO_ya 上野 2 樓，招牌水果千層蛋糕與冬季草莓鮮奶油蛋糕超人氣；週六下午容易排隊，建議提早候位或外帶回飯店享用。同棟亦可逛日系選物。</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=HARBS+%E4%B8%8A%E9%87%8E+PARCO_ya</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>139.772964,35.706970,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>秋葉原 Yodobashi（電器・扭蛋・玩具模型）</name>
+      <styleUrl>#style-d2</styleUrl>
+      <description>日文原名：ヨドバシカメラ マルチメディアAkiba
+類型：spot｜行程歸屬：Day 2（1/30 六）上野公園・HARBS・採買｜區域：秋葉原｜分類：購物／親子
+標籤：🛍️ 室內好逛
+說明：JR 山手線御徒町→秋葉原 1 站（2 分）｜6F 整層玩具扭蛋＋8F 美食街晚餐
+備註：超大型室內商場不怕冷（09:30–22:00），6 樓整層為玩具、樂高、寶可夢卡片與扭蛋區，1–5 樓可補買電器，8 樓美食街選擇豐富，很適合 D2 傍晚逛街兼吃晚餐。
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E3%83%A8%E3%83%89%E3%83%90%E3%82%B7%E3%82%AB%E3%83%A1%E3%83%A9+%E3%83%9E%E3%83%AB%E3%83%81%E3%83%A1%E3%83%87%E3%82%A3%E3%82%A2Akiba</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>ヨドバシカメラ マルチメディアAkiba</value>
+        </Data>
+        <Data name="類型">
+          <value>spot</value>
+        </Data>
+        <Data name="行程天數">
+          <value>Day 2（1/30 六）上野公園・HARBS・採買</value>
+        </Data>
+        <Data name="區域">
+          <value>秋葉原</value>
+        </Data>
+        <Data name="分類">
+          <value>購物／親子</value>
+        </Data>
+        <Data name="備註">
+          <value>超大型室內商場不怕冷（09:30–22:00），6 樓整層為玩具、樂高、寶可夢卡片與扭蛋區，1–5 樓可補買電器，8 樓美食街選擇豐富，很適合 D2 傍晚逛街兼吃晚餐。</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=%E3%83%A8%E3%83%89%E3%83%90%E3%82%B7%E3%82%AB%E3%83%A1%E3%83%A9+%E3%83%9E%E3%83%AB%E3%83%81%E3%83%A1%E3%83%87%E3%82%A3%E3%82%A2Akiba</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>139.774612,35.698639,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>京成上野站（Skyliner 乘車處）</name>
+      <styleUrl>#style-d3</styleUrl>
+      <description>日文原名：京成上野駅
+類型：anchor｜行程歸屬：Day 3（1/31 日）Skyliner→成田 15:40 返台｜區域：上野｜分類：機場交通
+標籤：🚆 Skyliner 41分
+說明：12:30 飯店出發（步行 15 分，帶行李可叫計程車 5 分）→ 搭 Skyliner 41 分直達
+備註：全車指定席，京成上野站直達成田第 2 航廈僅 41 分鐘（約每 20 分一班，飯店出發到機場總計抓 1 小時）。建議 12:30 準時從 MYSTAYS 出發，可搭約 12:40 或 13:00 班次。
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E4%BA%AC%E6%88%90%E4%B8%8A%E9%87%8E%E9%A7%85</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>京成上野駅</value>
+        </Data>
+        <Data name="類型">
+          <value>anchor</value>
+        </Data>
+        <Data name="行程天數">
+          <value>Day 3（1/31 日）Skyliner→成田 15:40 返台</value>
+        </Data>
+        <Data name="區域">
+          <value>上野</value>
+        </Data>
+        <Data name="分類">
+          <value>機場交通</value>
+        </Data>
+        <Data name="備註">
+          <value>全車指定席，京成上野站直達成田第 2 航廈僅 41 分鐘（約每 20 分一班，飯店出發到機場總計抓 1 小時）。建議 12:30 準時從 MYSTAYS 出發，可搭約 12:40 或 13:00 班次。</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=%E4%BA%AC%E6%88%90%E4%B8%8A%E9%87%8E%E9%A7%85</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>139.774155,35.711426,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>成田國際機場 第2航廈（15:40 返台）</name>
+      <styleUrl>#style-d3</styleUrl>
+      <description>日文原名：成田国際空港 第2ターミナル
+類型：anchor｜行程歸屬：Day 3（1/31 日）Skyliner→成田 15:40 返台｜區域：成田機場｜分類：返程航班
+標籤：✈️ 15:40 起飛返台
+說明：機票訂位代號 EUGUDK｜約 13:30 抵機場報到＋免稅店最後採買
+備註：15:40 起飛返台（訂位代號 EUGUDK）。建議 13:30 前後抵達第 2 航廈托運出境。抵達桃園機場後已訂「格上接送」（單號 202612005239，兩大兩小＋兩張增高墊）。
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E6%88%90%E7%94%B0%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF+%E7%AC%AC2%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>成田国際空港 第2ターミナル</value>
+        </Data>
+        <Data name="類型">
+          <value>anchor</value>
+        </Data>
+        <Data name="行程天數">
+          <value>Day 3（1/31 日）Skyliner→成田 15:40 返台</value>
+        </Data>
+        <Data name="區域">
+          <value>成田機場</value>
+        </Data>
+        <Data name="分類">
+          <value>返程航班</value>
+        </Data>
+        <Data name="備註">
+          <value>15:40 起飛返台（訂位代號 EUGUDK）。建議 13:30 前後抵達第 2 航廈托運出境。抵達桃園機場後已訂「格上接送」（單號 202612005239，兩大兩小＋兩張增高墊）。</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=%E6%88%90%E7%94%B0%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF+%E7%AC%AC2%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>140.386300,35.772000,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>松代象山地下壕</name>
+      <styleUrl>#style-unplanned</styleUrl>
+      <description>日文原名：松代象山地下壕
+類型：spot｜行程歸屬：備案景點／美食（較遠或早出發備選）｜區域：長野市・松代｜分類：備案景點
+標籤：⚪ D1 較遠備案
+說明：距長野站車程／巴士約 30 分・免費參觀（09:00–16:00）
+備註：二戰末期開鑿的巨大地下坑道遺址（開放長約 500 公尺）。因 1/29 已無租車且距長野站較遠，列為灰色備案。
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E6%9D%BE%E4%BB%A3%E8%B1%A1%E5%B1%B1%E5%9C%B0%E4%B8%8B%E5%A3%95</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>松代象山地下壕</value>
+        </Data>
+        <Data name="類型">
+          <value>spot</value>
+        </Data>
+        <Data name="行程天數">
+          <value>備案景點／美食（較遠或早出發備選）</value>
+        </Data>
+        <Data name="區域">
+          <value>長野市・松代</value>
+        </Data>
+        <Data name="分類">
+          <value>備案景點</value>
+        </Data>
+        <Data name="備註">
+          <value>二戰末期開鑿的巨大地下坑道遺址（開放長約 500 公尺）。因 1/29 已無租車且距長野站較遠，列為灰色備案。</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=%E6%9D%BE%E4%BB%A3%E8%B1%A1%E5%B1%B1%E5%9C%B0%E4%B8%8B%E5%A3%95</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>138.195190,36.553970,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>茶臼山動物園</name>
+      <styleUrl>#style-unplanned</styleUrl>
+      <description>日文原名：長野市茶臼山動物園
+類型：spot｜行程歸屬：備案景點／美食（較遠或早出發備選）｜區域：長野市・篠之井｜分類：備案景點
+標籤：⚪ D1 較遠備案
+說明：人氣小熊貓園區・距長野站車程約 25–30 分（冬季 10:00–16:00）
+備註：以小熊貓（紅熊貓）與長頸鹿聞名的山丘動物園。1/29 無租車改搭公車轉乘較花時間，建議優先選善光寺旁的 #3 城山動物園。
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E9%95%B7%E9%87%8E%E5%B8%82%E8%8C%B6%E8%87%BC%E5%B1%B1%E5%8B%95%E7%89%A9%E5%9C%92</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>長野市茶臼山動物園</value>
+        </Data>
+        <Data name="類型">
+          <value>spot</value>
+        </Data>
+        <Data name="行程天數">
+          <value>備案景點／美食（較遠或早出發備選）</value>
+        </Data>
+        <Data name="區域">
+          <value>長野市・篠之井</value>
+        </Data>
+        <Data name="分類">
+          <value>備案景點</value>
+        </Data>
+        <Data name="備註">
+          <value>以小熊貓（紅熊貓）與長頸鹿聞名的山丘動物園。1/29 無租車改搭公車轉乘較花時間，建議優先選善光寺旁的 #3 城山動物園。</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=%E9%95%B7%E9%87%8E%E5%B8%82%E8%8C%B6%E8%87%BC%E5%B1%B1%E5%8B%95%E7%89%A9%E5%9C%92</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>138.117355,36.585590,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>西武園遊樂園（D2 全日備案）</name>
+      <styleUrl>#style-unplanned</styleUrl>
+      <description>日文原名：西武園ゆうえんち
+類型：spot｜行程歸屬：備案景點／美食（較遠或早出發備選）｜區域：埼玉・所澤（遠程）｜分類：備案景點
+標籤：⚪ D2 主題樂園備案
+說明：昭和復古商店街＋哥吉拉大冒險（上野出發電車約 65–75 分）
+備註：昭和復古風格主題樂園，有夕日之丘商店街、哥吉拉 The Ride 與親子遊樂設施。若 1/30 體力充沛想改衝主題樂園可列備案（冬季戶外較冷，請留意開放時間）。
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E8%A5%BF%E6%AD%A6%E5%9C%92%E3%82%86%E3%81%86%E3%81%88%E3%82%93%E3%81%A1</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>西武園ゆうえんち</value>
+        </Data>
+        <Data name="類型">
+          <value>spot</value>
+        </Data>
+        <Data name="行程天數">
+          <value>備案景點／美食（較遠或早出發備選）</value>
+        </Data>
+        <Data name="區域">
+          <value>埼玉・所澤（遠程）</value>
+        </Data>
+        <Data name="分類">
+          <value>備案景點</value>
+        </Data>
+        <Data name="備註">
+          <value>昭和復古風格主題樂園，有夕日之丘商店街、哥吉拉 The Ride 與親子遊樂設施。若 1/30 體力充沛想改衝主題樂園可列備案（冬季戶外較冷，請留意開放時間）。</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=%E8%A5%BF%E6%AD%A6%E5%9C%92%E3%82%86%E3%81%86%E3%81%88%E3%82%93%E3%81%A1</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>139.441452,35.768818,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>🍽️ 川豐本店（成田鰻魚飯・D3 早出發備案）</name>
+      <styleUrl>#style-unplanned</styleUrl>
+      <description>日文原名：川豊 本店
+類型：food｜行程歸屬：備案景點／美食（較遠或早出發備選）｜區域：成田山表參道｜分類：備案美食
+標籤：⚪ D3 早出發備案
+說明：10:00 開門現殺炭烤鰻魚飯（須 09:30 前離開上野才來得及）
+備註：成田山表參道百年鰻魚飯名店！若 1/31 想吃成田鰻魚飯，建議 09:30 前提早離開上野搭京成電鐵至京成成田站（寄行李），10:00 抽號碼牌吃早午餐，12:40 搭京成 1 站（10 分）即達成田機場第 2 航廈。
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E5%B7%9D%E8%B1%8A+%E6%9C%AC%E5%BA%97+%E6%88%90%E7%94%B0</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>川豊 本店</value>
+        </Data>
+        <Data name="類型">
+          <value>food</value>
+        </Data>
+        <Data name="行程天數">
+          <value>備案景點／美食（較遠或早出發備選）</value>
+        </Data>
+        <Data name="區域">
+          <value>成田山表參道</value>
+        </Data>
+        <Data name="分類">
+          <value>備案美食</value>
+        </Data>
+        <Data name="備註">
+          <value>成田山表參道百年鰻魚飯名店！若 1/31 想吃成田鰻魚飯，建議 09:30 前提早離開上野搭京成電鐵至京成成田站（寄行李），10:00 抽號碼牌吃早午餐，12:40 搭京成 1 站（10 分）即達成田機場第 2 航廈。</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=%E5%B7%9D%E8%B1%8A+%E6%9C%AC%E5%BA%97+%E6%88%90%E7%94%B0</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>140.316879,35.783443,0</coordinates>
+      </Point>
+    </Placemark>
+  </Document>
+</kml>

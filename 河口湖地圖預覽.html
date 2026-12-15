@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2027 日本家族旅遊互動地圖（東京・河口湖・松本栂池）</title>
+  <title>2027 日本家族旅遊互動地圖（東京・河口湖・松本栂池・長野上野）</title>
   <link
     rel="stylesheet"
     href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
@@ -96,16 +96,12 @@
       line-height: 1.4;
     }
     .leg-switcher {
-      display: flex;
-      gap: 6px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 5px;
       margin-top: 8px;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
     }
-    .leg-switcher::-webkit-scrollbar { display: none; }
     .leg-btn {
-      flex: 1 0 auto;
       border: 1px solid rgba(255, 255, 255, 0.34);
       background: rgba(255, 255, 255, 0.12);
       color: #e2e8f0;
@@ -115,6 +111,8 @@
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
       transition: all 0.15s ease;
       text-align: center;
     }
@@ -882,8 +880,8 @@
         text-overflow: ellipsis;
       }
       .header p { display: none; }
-      .leg-switcher { margin-top: 6px; gap: 5px; }
-      .leg-btn { padding: 4px 8px; font-size: 11.5px; }
+      .leg-switcher { margin-top: 5px; gap: 4px; }
+      .leg-btn { padding: 3.5px 5px; font-size: 11px; }
       .sheet-actions { display: flex; gap: 4px; }
       .sheet-btn { padding: 3px 6.5px; font-size: 11px; }
 
@@ -1119,6 +1117,51 @@
             <div class="itin-step clickable" onclick="focusByName('Woody Rental 栂池店（雪具領取）')"><span class="itin-time">約 16:30–17:30</span><div><span class="itin-spot-link">🎿 Woody Rental</span> 歸還雪具、松ノ木亭取行李，驅車前往長野市（車程約 70–80 分）</div></div>
             <div class="itin-step clickable key-return" onclick="focusByName('ニッポンレンタカー 長野駅東口（還車處）')"><span class="itin-time">最晚 20:00</span><div><strong>🚗 加滿油於 <span class="itin-spot-link">ニッポンレンタカー 長野駅東口</span> 還車</strong>（編號 RC42461285674725359）→ 步行 5 分 <strong>🏨 入住 <span class="itin-spot-link" onclick="event.stopPropagation();focusByName('東橫INN 長野站東口（1/28 住宿）')">東橫INN 長野站東口</span></strong>（長野站晚餐）</div></div>
           </div>
+        </div>
+      </div>
+
+      <!-- 長野・上野返程 3 天行程 (1/29–1/31) -->
+      <div id="itin-nagano_ueno" class="itin-leg-pane hidden">
+        <div class="itin-day">
+          <div class="itin-head d1">
+            <div class="itin-head-title">🔵 Day 1｜1/29（五）長野善光寺 → 北陸新幹線返上野</div>
+            <button class="itin-show-btn" type="button" onclick="applyDayMode('D1')">地圖看 D1</button>
+          </div>
+          <div class="itin-list">
+            <div class="itin-step clickable key-depart" onclick="focusByName('東橫INN 長野站東口（1/29 退房出發）')"><span class="itin-time">08:30 出發</span><div><span class="itin-spot-link">🏨 東橫INN 長野站東口</span> 免費早餐後退房寄行李 → 長野站善光寺口搭巴士（約 15 分）</div></div>
+            <div class="itin-step clickable" onclick="focusByName('善光寺＆戒壇巡禮（仲見世通）')"><span class="itin-time">09:00–12:00</span><div><span class="itin-spot-link">善光寺＆戒壇巡禮</span>（必摸極樂之鎖＋仲見世通散步）→ 步行 8 分順遊免費 <span class="itin-spot-link" onclick="event.stopPropagation();focusByName('城山動物園')">城山動物園</span>（10:00–16:00）</div></div>
+            <div class="itin-step clickable key-meal" onclick="focusByName('善光寺＆戒壇巡禮（仲見世通）')"><span class="itin-time">12:00–14:30</span><div><strong>🍱 午餐（表參道或 MIDORI 長野）</strong>：善光寺表參道吃信州蕎麥麵＆おやき烤菜包，返站逛 MIDORI 長野採買伴手禮</div></div>
+            <div class="itin-step clickable" onclick="focusByName('JR 長野站（北陸新幹線→上野）')"><span class="itin-time">16:11 / 16:20</span><div>取行李赴 <span class="itin-spot-link">🚅 JR 長野站</span> 搭<strong>北陸新幹線（1h25m）</strong>返上野（かがやき全車指定席，大人 ¥8,240／兒童 ¥4,120；18:00 前抵達）</div></div>
+            <div class="itin-step clickable key-return" onclick="focusByName('MYSTAYS 上野入谷口酒店（1/29–31 連住兩晚）')"><span class="itin-time">18:00–20:00</span><div><strong>🏨 入住 <span class="itin-spot-link">MYSTAYS 上野入谷口酒店</span></strong>（連住 2 晚）→ <strong>🍽️ 晚餐：<span class="itin-spot-link" onclick="event.stopPropagation();focusByName('牛たんとろろ麦めし ねぎし（上野站前店）')">ねぎし炭烤牛舌</span></strong>（上野站前店）→ 20:00 回飯店休息</div></div>
+          </div>
+          <div class="itin-tip">🎫 <strong>北陸新幹線訂票提醒：</strong>預計 <strong>12/29 或 12/30</strong> 開放訂票（MYSTAYS 亦於 12/29 扣款）。<br>⚪ 長野較遠備案（灰色點）：<span class="itin-spot-link" onclick="focusByName('松代象山地下壕')">松代象山地下壕</span>、<span class="itin-spot-link" onclick="focusByName('茶臼山動物園')">茶臼山動物園</span>。</div>
+        </div>
+
+        <div class="itin-day">
+          <div class="itin-head d2">
+            <div class="itin-head-title">🟠 Day 2｜1/30（六）上野公園・HARBS・阿美橫丁＆秋葉原採買</div>
+            <button class="itin-show-btn" type="button" onclick="applyDayMode('D2')">地圖看 D2</button>
+          </div>
+          <div class="itin-list">
+            <div class="itin-step clickable key-depart" onclick="focusByName('上野恩賜公園＆國立科學博物館')"><span class="itin-time">09:00 出發</span><div><strong>步行 10 分輕鬆出發</strong>：滑雪後放鬆行程，首推室內溫暖的 <span class="itin-spot-link">國立科學博物館</span>（恐龍展・高中生↓免費），視體力順遊 <span class="itin-spot-link" onclick="event.stopPropagation();focusByName('上野動物園')">上野動物園</span></div></div>
+            <div class="itin-step clickable key-meal" onclick="focusByName('阿美橫丁＆多慶屋（伴手禮・藥妝採買）')"><span class="itin-time">12:00–14:30</span><div><strong>🍱 午餐＆採買（阿美橫丁・多慶屋）</strong>：用餐後逛 <span class="itin-spot-link">阿美橫丁・二木菓子・多慶屋（紫大樓）</span> 一次補齊藥妝與伴手禮，可先提回飯店放！</div></div>
+            <div class="itin-step clickable key-meal" onclick="focusByName('PARCO_ya 上野（HARBS 上野店）')"><span class="itin-time">14:30–16:00</span><div><strong>🍰 下午茶（行程指定）</strong>：<span class="itin-spot-link">PARCO_ya 上野 2F「HARBS 上野店」</span> 招牌水果千層蛋糕（10:00–20:00）</div></div>
+            <div class="itin-step clickable key-return" onclick="focusByName('秋葉原 Yodobashi（電器・扭蛋・玩具模型）')"><span class="itin-time">16:30–19:30</span><div>JR 1 站至 <span class="itin-spot-link">秋葉原 Yodobashi</span>（6F 整層玩具扭蛋＆電器補貨）→ <strong>🍽️ 8F 美食街或上野晚餐</strong> → <strong>🏨 19:30 回 MYSTAYS 打包行李</strong></div></div>
+          </div>
+          <div class="itin-tip">⚪ D2 全日主題樂園備案（灰色點）：若體力充沛可改去 <span class="itin-spot-link" onclick="focusByName('西武園遊樂園（D2 全日備案）')">西武園遊樂園</span>（上野搭電車約 65–75 分）。</div>
+        </div>
+
+        <div class="itin-day">
+          <div class="itin-head d3">
+            <div class="itin-head-title">🟢 Day 3｜1/31（日）上午收尾 → 12:30 出發 Skyliner → 15:40 返台</div>
+            <button class="itin-show-btn" type="button" onclick="applyDayMode('D3')">地圖看 D3</button>
+          </div>
+          <div class="itin-list">
+            <div class="itin-step clickable" onclick="focusByName('MYSTAYS 上野入谷口酒店（1/29–31 連住兩晚）')"><span class="itin-time">09:30–12:00</span><div>飯店退房寄放行李，上野周邊最後補貨＆<strong>🍱 11:15 上野早午餐</strong></div></div>
+            <div class="itin-step clickable key-depart" onclick="focusByName('京成上野站（Skyliner 乘車處）')"><span class="itin-time">12:30 出發</span><div><strong>準時從 MYSTAYS 出發</strong>往 <span class="itin-spot-link">🚆 京成上野站</span>（步行 15 分，帶大行李建議叫計程車 5 分）→ 搭 <strong>Skyliner（41 分）</strong>直達成田（全程抓 1 小時）</div></div>
+            <div class="itin-step clickable key-return" onclick="focusByName('成田國際機場 第2航廈（15:40 返台）')"><span class="itin-time">13:30–15:40</span><div>抵 <span class="itin-spot-link">✈️ 成田機場 第2航廈</span> 托運報到、逛免稅店 → <strong>15:40 起飛返台</strong>（訂位代號 <code>EUGUDK</code>）</div></div>
+          </div>
+          <div class="itin-tip">🚐 <strong>桃機回程接送已訂：</strong>格上接送單號 <code>202612005239</code>（兩大兩小＋兩張增高墊）。<br>⚪ D3 早出發美食備案（灰色點）：若想吃 <span class="itin-spot-link" onclick="focusByName('川豐本店（成田鰻魚飯・D3 早出發備案）')">成田鰻魚飯（川豐本店）</span>，須 <strong>09:30 前</strong>離開上野才來得及 10:00 開門場次！</div>
         </div>
       </div>
     </div>
@@ -3818,6 +3861,555 @@
         "labelRatio": 0.5
       }
     ]
+  },
+  "nagano_ueno": {
+    "id": "nagano_ueno",
+    "tabLabel": "🚅 長野・上野 (1/29–31)",
+    "title": "長野・上野返程行程地圖",
+    "subtitle": "🔵 D1 善光寺→新幹線返上野 ｜ 🟠 D2 上野公園・HARBS・採買 ｜ 🟢 D3 Skyliner 返台 ｜ ⚪ 備案",
+    "remoteRegion": "",
+    "coreLabel": "全程（17）",
+    "allLabel": "全程（17）",
+    "routeBtnLabel": "🚆 動線",
+    "itinTabLabel": "📅 長野・上野 3 天行程",
+    "hasFood": true,
+    "spotCount": 15,
+    "foodCount": 2,
+    "totalCount": 17,
+    "dayMeta": {
+      "D1": {
+        "color": "#1a73e8",
+        "label": "Day 1（1/29 五）善光寺→北陸新幹線返上野"
+      },
+      "D2": {
+        "color": "#ea580c",
+        "label": "Day 2（1/30 六）上野公園・HARBS・採買"
+      },
+      "D3": {
+        "color": "#15803d",
+        "label": "Day 3（1/31 日）Skyliner→成田 15:40 返台"
+      },
+      "UNPLANNED": {
+        "color": "#94a3b8",
+        "label": "備案景點／美食（較遠或早出發備選）"
+      }
+    },
+    "dayFilters": [
+      {
+        "mode": "all",
+        "label": "全部"
+      },
+      {
+        "mode": "D1",
+        "label": "D1 (1/29)",
+        "dot": "#1a73e8"
+      },
+      {
+        "mode": "D2",
+        "label": "D2 (1/30)",
+        "dot": "#ea580c"
+      },
+      {
+        "mode": "D3",
+        "label": "D3 (1/31)",
+        "dot": "#15803d"
+      },
+      {
+        "mode": "food_only",
+        "label": "🍽️ 只看餐廳"
+      }
+    ],
+    "legendRows": [
+      {
+        "dotStyle": "background:#1a73e8;",
+        "strong": "Day 1（1/29 五）",
+        "text": "善光寺・城山動物園→新幹線上野"
+      },
+      {
+        "dotStyle": "background:#ea580c;",
+        "strong": "Day 2（1/30 六）",
+        "text": "科博館・阿美橫丁・HARBS・秋葉原"
+      },
+      {
+        "dotStyle": "background:#15803d;",
+        "strong": "Day 3（1/31 日）",
+        "text": "12:30 出發→Skyliner 成田返台"
+      },
+      {
+        "dotClass": "dashed",
+        "dotStyle": "background:#94a3b8;",
+        "strong": "",
+        "text": "備案（松代・茶臼山・西武園・成田鰻魚）",
+        "muted": true
+      },
+      {
+        "dotClass": "food",
+        "dotStyle": "background:#ffffff;border:2px solid #1a73e8;",
+        "strong": "🍽️ 餐廳選項",
+        "text": "ねぎし牛舌／成田川豐（備案）"
+      }
+    ],
+    "spots": [
+      {
+        "id": 1,
+        "displayNum": 1,
+        "itemType": "anchor",
+        "name": "東橫INN 長野站東口（1/29 退房出發）",
+        "jp": "東横INN長野駅東口",
+        "region": "長野站周邊",
+        "category": "住宿／出發",
+        "lat": 36.638416,
+        "lng": 138.19426,
+        "note": "已付款 NT$4,284.84（禁菸三人房 31m²，附免費早餐）。建議 08:30 退房寄行李後搭巴士前往善光寺；下午搭新幹線前再回站取行李。",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E6%A8%AAINN%E9%95%B7%E9%87%8E%E9%A7%85%E6%9D%B1%E5%8F%A3",
+        "winter": "🏨 1/29 退房",
+        "dayPlan": "D1（1/29 五）",
+        "dayGroup": "D1",
+        "overlap": "免費早餐後約 08:30 退房寄放行李（或改寄 JR 長野站置物櫃）"
+      },
+      {
+        "id": 2,
+        "displayNum": 2,
+        "itemType": "spot",
+        "name": "善光寺＆戒壇巡禮（仲見世通）",
+        "jp": "善光寺",
+        "region": "長野市區",
+        "category": "古蹟／參拜",
+        "lat": 36.6617,
+        "lng": 138.1877,
+        "note": "擁有約 1,400 年歷史的國寶級名剎，從長野站善光寺口搭巴士約 15 分。本堂下方「戒壇巡禮」為全黑地下迴廊摸鎖體驗，大人小孩都難忘；仲見世通與表參道有多家信州蕎麥麵、おやき烤菜包與蘋果派，適合順便吃午餐。",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E5%96%84%E5%85%89%E5%AF%BA+%E9%95%B7%E9%87%8E",
+        "winter": "⭐ 冬季必去",
+        "dayPlan": "D1（1/29 五）",
+        "dayGroup": "D1",
+        "overlap": "必體驗「戒壇巡禮」摸極樂之鎖・午餐建議在表參道吃信州蕎麥麵＆おやき"
+      },
+      {
+        "id": 3,
+        "displayNum": 3,
+        "itemType": "spot",
+        "name": "城山動物園",
+        "jp": "長野市城山動物園",
+        "region": "長野市區",
+        "category": "親子／動物園",
+        "lat": 36.665264,
+        "lng": 138.193588,
+        "note": "緊鄰善光寺東側城山公園內的小巧親子動物園，免費入園，有海獅、企鵝、松鼠猴與小型遊樂設施，逛完善光寺順遊輕鬆不累。",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E9%95%B7%E9%87%8E%E5%B8%82%E5%9F%8E%E5%B1%B1%E5%8B%95%E7%89%A9%E5%9C%92",
+        "winter": "✅ 免費親子",
+        "dayPlan": "D1（1/29 五）",
+        "dayGroup": "D1",
+        "overlap": "入園免費・距善光寺步行 8 分（冬季 10:00–16:00，週一休）"
+      },
+      {
+        "id": 4,
+        "displayNum": 4,
+        "itemType": "anchor",
+        "name": "JR 長野站（北陸新幹線→上野）",
+        "jp": "JR長野駅",
+        "region": "長野站周邊",
+        "category": "新幹線交通",
+        "lat": 36.643005,
+        "lng": 138.187347,
+        "note": "北陸新幹線「かがやき（全車指定席）」直達上野約 1 小時 25 分（はくたか／あさま另有自由席）。上車前可在共構商場 MIDORI 長野買信州蘋果伴手禮、七味粉、鐵路便當或用餐。⚠ 開放訂票日為 12/29 或 12/30，建議提早訂位確保全家連坐！",
+        "url": "https://www.google.com/maps/search/?api=1&query=JR%E9%95%B7%E9%87%8E%E9%A7%85",
+        "winter": "🚅 新幹線 1h25m",
+        "dayPlan": "D1（1/29 五）",
+        "dayGroup": "D1",
+        "overlap": "16:11 或 16:20 發車（18:00 前抵上野）｜大人 ¥8,240・兒童 ¥4,120｜⚠ 12/29–30 開放訂票"
+      },
+      {
+        "id": 5,
+        "displayNum": 5,
+        "itemType": "anchor",
+        "name": "MYSTAYS 上野入谷口酒店（1/29–31 連住兩晚）",
+        "jp": "ホテルマイステイズ上野入谷口",
+        "region": "上野",
+        "category": "住宿",
+        "lat": 35.712887,
+        "lng": 139.781982,
+        "note": "1/29 入住～1/31 退房連住 2 晚（Booking.com 預訂）。距 JR 上野站入谷口步行約 5 分，周邊便利商店與餐飲多，1/31 退房後往京成上野站搭 Skyliner 也很方便。",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E3%83%9B%E3%83%86%E3%83%AB%E3%83%9E%E3%82%A4%E3%82%B9%E3%83%86%E3%82%A4%E3%82%BA%E4%B8%8A%E9%87%8E%E5%85%A5%E8%B0%B7%E5%8F%A3",
+        "winter": "🏨 1/29–31 連住兩晚",
+        "dayPlan": "D1（1/29 五）",
+        "dayGroup": "D1",
+        "overlap": "豪華三人房 24m²・約 NT$9,923（¥49,953）｜12/29 扣款（入住 28 天前免費取消）"
+      },
+      {
+        "id": 6,
+        "displayNum": null,
+        "itemType": "food",
+        "name": "牛たんとろろ麦めし ねぎし（上野站前店）",
+        "jp": "ねぎし 上野駅前店",
+        "region": "上野",
+        "category": "晚餐選項",
+        "lat": 35.71138,
+        "lng": 139.775543,
+        "note": "人氣連鎖炭烤牛舌專門店（上野站前店，近 JR 上野站廣小路口），白牛舌、紅牛舌與山藥泥麥飯可免費續飯，也有照燒雞／豬肉定食方便小孩享用。",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E3%81%AD%E3%81%8E%E3%81%97+%E4%B8%8A%E9%87%8E%E9%A7%85%E5%89%8D%E5%BA%97",
+        "winter": "🍽️ D1 指定晚餐",
+        "dayPlan": "D1（1/29 五）",
+        "dayGroup": "D1",
+        "overlap": "18:00 抵上野放完行李後享用炭烤牛舌＋山藥泥麥飯"
+      },
+      {
+        "id": 7,
+        "displayNum": 6,
+        "itemType": "spot",
+        "name": "上野恩賜公園＆國立科學博物館",
+        "jp": "国立科学博物館",
+        "region": "上野",
+        "category": "室內／博物館",
+        "lat": 35.716393,
+        "lng": 139.776062,
+        "note": "前兩天剛滑完雪，D2 上午安排室內溫暖又超受小孩歡迎的國立科學博物館！地球館有巨型恐龍骨架、動物標本與互動科學區，大人 ¥630、高中生以下免費，距飯店步行約 10 分。",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E5%9B%BD%E7%AB%8B%E7%A7%91%E5%AD%A6%E5%8D%9A%E7%89%A9%E9%A4%A8+%E4%B8%8A%E9%87%8E",
+        "winter": "⭐ 冬季室內大推",
+        "dayPlan": "D2（1/30 六）",
+        "dayGroup": "D2",
+        "overlap": "09:00–17:00（高中生以下免費！）・巨型恐龍化石＆互動科學展"
+      },
+      {
+        "id": 8,
+        "displayNum": 7,
+        "itemType": "spot",
+        "name": "上野動物園",
+        "jp": "恩賜上野動物園",
+        "region": "上野",
+        "category": "親子／動物園",
+        "lat": 35.715878,
+        "lng": 139.772903,
+        "note": "就在上野恩賜公園內，視小孩體力與國立科學博物館二選一或輕鬆順遊，園區分為東園與西園（兒童動物園），門票大人 ¥600、小學生以下免費。",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E6%81%A9%E8%B3%9C%E4%B8%8A%E9%87%8E%E5%8B%95%E7%89%A9%E5%9C%92",
+        "winter": "✅ 親子熱門",
+        "dayPlan": "D2（1/30 六）",
+        "dayGroup": "D2",
+        "overlap": "09:30–17:00・距科博館步行 5 分（小學生以下免費）"
+      },
+      {
+        "id": 9,
+        "displayNum": 8,
+        "itemType": "spot",
+        "name": "阿美橫丁＆多慶屋（伴手禮・藥妝採買）",
+        "jp": "アメヤ横丁・多慶屋",
+        "region": "上野・御徒町",
+        "category": "購物／午餐",
+        "lat": 35.709587,
+        "lng": 139.774704,
+        "note": "上野最熱鬧的商店街與老牌免稅量販店「多慶屋（紫大樓，步行 4 分）」，零食（二木菓子）、藥妝、干貝糖都能一次買齊，且可先提回 MYSTAYS 放戰利品！",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E3%82%A2%E3%83%A1%E3%83%A4%E6%A8%AA%E4%B8%81+%E4%B8%8A%E9%87%8E",
+        "winter": "🛍️ 採買首選",
+        "dayPlan": "D2（1/30 六）",
+        "dayGroup": "D2",
+        "overlap": "12:00 建議在阿美橫丁周邊吃午餐，飯後逛二木菓子＆多慶屋（紫大樓）一次補貨"
+      },
+      {
+        "id": 10,
+        "displayNum": 9,
+        "itemType": "spot",
+        "name": "PARCO_ya 上野（HARBS 上野店）",
+        "jp": "PARCO_ya上野 HARBS",
+        "region": "上野・御徒町",
+        "category": "甜點／逛街",
+        "lat": 35.70697,
+        "lng": 139.772964,
+        "note": "行程指定必訪！HARBS 上野店就在 PARCO_ya 上野 2 樓，招牌水果千層蛋糕與冬季草莓鮮奶油蛋糕超人氣；週六下午容易排隊，建議提早候位或外帶回飯店享用。同棟亦可逛日系選物。",
+        "url": "https://www.google.com/maps/search/?api=1&query=HARBS+%E4%B8%8A%E9%87%8E+PARCO_ya",
+        "winter": "⭐ 必吃千層蛋糕",
+        "dayPlan": "D2（1/30 六）",
+        "dayGroup": "D2",
+        "overlap": "14:30–16:00 建議直接在 2F「HARBS 上野店」享用招牌水果千層蛋糕（10:00–20:00）"
+      },
+      {
+        "id": 11,
+        "displayNum": 10,
+        "itemType": "spot",
+        "name": "秋葉原 Yodobashi（電器・扭蛋・玩具模型）",
+        "jp": "ヨドバシカメラ マルチメディアAkiba",
+        "region": "秋葉原",
+        "category": "購物／親子",
+        "lat": 35.698639,
+        "lng": 139.774612,
+        "note": "超大型室內商場不怕冷（09:30–22:00），6 樓整層為玩具、樂高、寶可夢卡片與扭蛋區，1–5 樓可補買電器，8 樓美食街選擇豐富，很適合 D2 傍晚逛街兼吃晚餐。",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E3%83%A8%E3%83%89%E3%83%90%E3%82%B7%E3%82%AB%E3%83%A1%E3%83%A9+%E3%83%9E%E3%83%AB%E3%83%81%E3%83%A1%E3%83%87%E3%82%A3%E3%82%A2Akiba",
+        "winter": "🛍️ 室內好逛",
+        "dayPlan": "D2（1/30 六）",
+        "dayGroup": "D2",
+        "overlap": "JR 山手線御徒町→秋葉原 1 站（2 分）｜6F 整層玩具扭蛋＋8F 美食街晚餐"
+      },
+      {
+        "id": 12,
+        "displayNum": 11,
+        "itemType": "anchor",
+        "name": "京成上野站（Skyliner 乘車處）",
+        "jp": "京成上野駅",
+        "region": "上野",
+        "category": "機場交通",
+        "lat": 35.711426,
+        "lng": 139.774155,
+        "note": "全車指定席，京成上野站直達成田第 2 航廈僅 41 分鐘（約每 20 分一班，飯店出發到機場總計抓 1 小時）。建議 12:30 準時從 MYSTAYS 出發，可搭約 12:40 或 13:00 班次。",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E6%88%90%E4%B8%8A%E9%87%8E%E9%A7%85",
+        "winter": "🚆 Skyliner 41分",
+        "dayPlan": "D3（1/31 日）",
+        "dayGroup": "D3",
+        "overlap": "12:30 飯店出發（步行 15 分，帶行李可叫計程車 5 分）→ 搭 Skyliner 41 分直達"
+      },
+      {
+        "id": 13,
+        "displayNum": 12,
+        "itemType": "anchor",
+        "name": "成田國際機場 第2航廈（15:40 返台）",
+        "jp": "成田国際空港 第2ターミナル",
+        "region": "成田機場",
+        "category": "返程航班",
+        "lat": 35.772,
+        "lng": 140.3863,
+        "note": "15:40 起飛返台（訂位代號 EUGUDK）。建議 13:30 前後抵達第 2 航廈托運出境。抵達桃園機場後已訂「格上接送」（單號 202612005239，兩大兩小＋兩張增高墊）。",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E6%88%90%E7%94%B0%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF+%E7%AC%AC2%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB",
+        "winter": "✈️ 15:40 起飛返台",
+        "dayPlan": "D3（1/31 日）",
+        "dayGroup": "D3",
+        "overlap": "機票訂位代號 EUGUDK｜約 13:30 抵機場報到＋免稅店最後採買"
+      },
+      {
+        "id": 14,
+        "displayNum": 13,
+        "itemType": "spot",
+        "name": "松代象山地下壕",
+        "jp": "松代象山地下壕",
+        "region": "長野市・松代",
+        "category": "備案景點",
+        "lat": 36.55397,
+        "lng": 138.19519,
+        "note": "二戰末期開鑿的巨大地下坑道遺址（開放長約 500 公尺）。因 1/29 已無租車且距長野站較遠，列為灰色備案。",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E6%9D%BE%E4%BB%A3%E8%B1%A1%E5%B1%B1%E5%9C%B0%E4%B8%8B%E5%A3%95",
+        "winter": "⚪ D1 較遠備案",
+        "dayPlan": "備案（D1 較遠景點）",
+        "dayGroup": "UNPLANNED",
+        "overlap": "距長野站車程／巴士約 30 分・免費參觀（09:00–16:00）"
+      },
+      {
+        "id": 15,
+        "displayNum": 14,
+        "itemType": "spot",
+        "name": "茶臼山動物園",
+        "jp": "長野市茶臼山動物園",
+        "region": "長野市・篠之井",
+        "category": "備案景點",
+        "lat": 36.58559,
+        "lng": 138.117355,
+        "note": "以小熊貓（紅熊貓）與長頸鹿聞名的山丘動物園。1/29 無租車改搭公車轉乘較花時間，建議優先選善光寺旁的 #3 城山動物園。",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E9%95%B7%E9%87%8E%E5%B8%82%E8%8C%B6%E8%87%BC%E5%B1%B1%E5%8B%95%E7%89%A9%E5%9C%92",
+        "winter": "⚪ D1 較遠備案",
+        "dayPlan": "備案（D1 較遠景點）",
+        "dayGroup": "UNPLANNED",
+        "overlap": "人氣小熊貓園區・距長野站車程約 25–30 分（冬季 10:00–16:00）"
+      },
+      {
+        "id": 16,
+        "displayNum": 15,
+        "itemType": "spot",
+        "name": "西武園遊樂園（D2 全日備案）",
+        "jp": "西武園ゆうえんち",
+        "region": "埼玉・所澤（遠程）",
+        "category": "備案景點",
+        "lat": 35.768818,
+        "lng": 139.441452,
+        "note": "昭和復古風格主題樂園，有夕日之丘商店街、哥吉拉 The Ride 與親子遊樂設施。若 1/30 體力充沛想改衝主題樂園可列備案（冬季戶外較冷，請留意開放時間）。",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E8%A5%BF%E6%AD%A6%E5%9C%92%E3%82%86%E3%81%86%E3%81%88%E3%82%93%E3%81%A1",
+        "winter": "⚪ D2 主題樂園備案",
+        "dayPlan": "備案（D2 主題樂園備案）",
+        "dayGroup": "UNPLANNED",
+        "overlap": "昭和復古商店街＋哥吉拉大冒險（上野出發電車約 65–75 分）"
+      },
+      {
+        "id": 17,
+        "displayNum": null,
+        "itemType": "food",
+        "name": "川豐本店（成田鰻魚飯・D3 早出發備案）",
+        "jp": "川豊 本店",
+        "region": "成田山表參道",
+        "category": "備案美食",
+        "lat": 35.783443,
+        "lng": 140.316879,
+        "note": "成田山表參道百年鰻魚飯名店！若 1/31 想吃成田鰻魚飯，建議 09:30 前提早離開上野搭京成電鐵至京成成田站（寄行李），10:00 抽號碼牌吃早午餐，12:40 搭京成 1 站（10 分）即達成田機場第 2 航廈。",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E5%B7%9D%E8%B1%8A+%E6%9C%AC%E5%BA%97+%E6%88%90%E7%94%B0",
+        "winter": "⚪ D3 早出發備案",
+        "dayPlan": "備案（D3 機場前美食備案）",
+        "dayGroup": "UNPLANNED",
+        "overlap": "10:00 開門現殺炭烤鰻魚飯（須 09:30 前離開上野才來得及）"
+      }
+    ],
+    "routes": [
+      {
+        "day": "D1",
+        "from": 4,
+        "to": 2,
+        "label": "🚌 巴士 15分",
+        "time": "巴士約 15 分鐘",
+        "distance": "約 2.2 公里",
+        "detail": "【Day 1】長野站善光寺口搭 Alpico 巴士約 15 分直達善光寺大門。",
+        "color": "#1a73e8",
+        "mode": "transit",
+        "labelRatio": 0.5
+      },
+      {
+        "day": "D1",
+        "from": 2,
+        "to": 3,
+        "label": "🚶 步行 8分",
+        "time": "步行約 8 分鐘",
+        "distance": "約 0.65 公里",
+        "detail": "【Day 1】逛完善光寺與戒壇巡禮，往東步行約 8 分即達免費入園的城山動物園。",
+        "color": "#1a73e8",
+        "mode": "walking",
+        "labelRatio": 0.5
+      },
+      {
+        "day": "D1",
+        "from": 4,
+        "to": 5,
+        "label": "🚅 新幹線 1h25m",
+        "time": "北陸新幹線約 1 小時 25 分",
+        "distance": "約 220 公里",
+        "detail": "【Day 1 1/29 北陸新幹線】建議搭 16:11 或 16:20 かがやき（全車指定席）18:00 前抵上野！大人 ¥8,240／兒童 ¥4,120；⚠ 12/29–30 開放訂票。",
+        "color": "#1a73e8",
+        "mode": "transit",
+        "labelRatio": 0.48
+      },
+      {
+        "day": "D2",
+        "from": 5,
+        "to": 7,
+        "label": "🚶 步行 10分",
+        "time": "步行約 10 分鐘",
+        "distance": "約 0.75 公里",
+        "detail": "【Day 2】09:00 從飯店輕鬆散步至上野恩賜公園＆國立科學博物館（室內恐龍展）。",
+        "color": "#ea580c",
+        "mode": "walking",
+        "labelRatio": 0.5
+      },
+      {
+        "day": "D2",
+        "from": 7,
+        "to": 9,
+        "label": "🚶 步行 8分",
+        "time": "步行約 8 分鐘",
+        "distance": "約 0.75 公里",
+        "detail": "【Day 2】中午往南走至阿美橫丁用餐，順逛二木菓子與多慶屋（紫大樓）一次補貨。",
+        "color": "#ea580c",
+        "mode": "walking",
+        "labelRatio": 0.5
+      },
+      {
+        "day": "D2",
+        "from": 9,
+        "to": 10,
+        "label": "🚶 步行 4分",
+        "time": "步行約 4 分鐘",
+        "distance": "約 0.35 公里",
+        "detail": "【Day 2】阿美橫丁步行 4 分至 PARCO_ya 上野 2F 吃 HARBS 水果千層蛋糕。",
+        "color": "#ea580c",
+        "mode": "walking",
+        "labelRatio": 0.5
+      },
+      {
+        "day": "D2",
+        "from": 10,
+        "to": 11,
+        "label": "🚆 山手線 4分",
+        "time": "JR 山手線 1 站約 2–4 分（步行 12 分）",
+        "distance": "約 1.0 公里",
+        "detail": "【Day 2】傍晚從御徒町搭 JR 山手線 1 站至秋葉原 Yodobashi 逛 6F 玩具扭蛋與 8F 美食街晚餐。",
+        "color": "#ea580c",
+        "mode": "transit",
+        "labelRatio": 0.5
+      },
+      {
+        "day": "D3",
+        "from": 5,
+        "to": 12,
+        "label": "🚶 步15分/車5分",
+        "time": "步行約 15 分鐘（帶行李叫計程車約 5 分）",
+        "distance": "約 0.9 公里",
+        "detail": "【Day 3】12:30 準時從 MYSTAYS 上野入谷口出發往京成上野站搭 Skyliner。",
+        "color": "#15803d",
+        "mode": "walking",
+        "labelRatio": 0.5
+      },
+      {
+        "day": "D3",
+        "from": 12,
+        "to": 13,
+        "label": "🚆 Skyliner 41分",
+        "time": "Skyliner 直達 41 分鐘（飯店到機場抓 1 小時）",
+        "distance": "約 63 公里",
+        "detail": "【Day 3 1/31 返台】搭京成 Skyliner 直達成田第 2 航廈，約 13:30 報到、15:40 起飛（訂位代號 EUGUDK）。",
+        "color": "#15803d",
+        "mode": "transit",
+        "labelRatio": 0.56
+      },
+      {
+        "day": "UNPLANNED",
+        "from": 14,
+        "to": 4,
+        "label": "🚌 巴士/車 30分",
+        "time": "巴士／車程約 30 分鐘",
+        "distance": "約 12 公里",
+        "detail": "【D1 較遠備案】松代象山地下壕距長野站約 12 公里，無租車搭公車往返較耗時。",
+        "color": "#94a3b8",
+        "mode": "transit",
+        "labelRatio": 0.5
+      },
+      {
+        "day": "UNPLANNED",
+        "from": 15,
+        "to": 4,
+        "label": "🚗/🚌 25-30分",
+        "time": "車程約 25–30 分（公車轉乘約 45 分）",
+        "distance": "約 11 公里",
+        "detail": "【D1 較遠備案】茶臼山動物園距長野站較遠，無車時建議優先選善光寺旁的城山動物園。",
+        "color": "#94a3b8",
+        "mode": "transit",
+        "labelRatio": 0.5
+      },
+      {
+        "day": "UNPLANNED",
+        "from": 16,
+        "to": 5,
+        "label": "🚆 電車 65-75分",
+        "time": "電車轉乘約 65–75 分鐘",
+        "distance": "約 33 公里",
+        "detail": "【D2 全日備案】上野出發至西武園遊樂園單程約 1 小時 10 分，適合體力充沛想改去主題樂園時使用。",
+        "color": "#94a3b8",
+        "mode": "transit",
+        "labelRatio": 0.5
+      },
+      {
+        "day": "UNPLANNED",
+        "from": 17,
+        "to": 13,
+        "label": "🚆 京成 10分",
+        "time": "京成成田→機場第2航廈 1 站約 10 分",
+        "distance": "約 7.5 公里",
+        "detail": "【D3 早出發備案】成田山表參道川豐本店吃完鰻魚飯，從京成成田站搭 1 站即達成田第 2 航廈。",
+        "color": "#94a3b8",
+        "mode": "transit",
+        "labelRatio": 0.5
+      },
+      {
+        "day": "UNPLANNED",
+        "from": 17,
+        "to": 12,
+        "label": "🚆 京成 65分",
+        "time": "京成特急約 65 分鐘（至京成成田步行 10 分）",
+        "distance": "約 56 公里",
+        "detail": "【D3 早出發備案】若要吃川豐鰻魚飯，須於 09:30 前離開上野才趕得上 10:00 開門場次。",
+        "color": "#94a3b8",
+        "mode": "transit",
+        "labelRatio": 0.5
+      }
+    ]
   }
 };
     /* __LEGS_DATA_END__ */
@@ -3918,10 +4510,10 @@
     }
     function getWinterPillClass(winter) {
       if (!winter) return "pill-ok";
-      if (winter.includes("大推") || winter.includes("晴天") || winter.includes("夕陽") || winter.includes("必去") || winter.includes("滑雪主場")) return "pill-star";
+      if (winter.includes("大推") || winter.includes("晴天") || winter.includes("夕陽") || winter.includes("必去") || winter.includes("必吃") || winter.includes("滑雪主場")) return "pill-star";
       if (winter.includes("不適合")) return "pill-bad";
       if (winter.includes("留意")) return "pill-warn";
-      if (winter.includes("住宿") || winter.includes("連住") || winter.includes("租還車") || winter.includes("還車") || winter.includes("裝備") || winter.includes("煙火") || winter.includes("花火") || winter.includes("抵達")) return "pill-anchor";
+      if (winter.includes("住宿") || winter.includes("退房") || winter.includes("連住") || winter.includes("租還車") || winter.includes("還車") || winter.includes("裝備") || winter.includes("煙火") || winter.includes("花火") || winter.includes("抵達") || winter.includes("新幹線") || winter.includes("Skyliner") || winter.includes("返台")) return "pill-anchor";
       if (winter.includes("備選") || winter.includes("備案")) return "pill-gray";
       return "pill-ok";
     }
@@ -3941,8 +4533,10 @@
     function getPinLabel(spot) {
       if (isFoodSpot(spot)) return getFoodEmoji(spot);
       if (isAnchorSpot(spot)) {
-        if ((spot.winter || "").includes("住宿") || (spot.winter || "").includes("連住")) return "🏨";
-        if ((spot.winter || "").includes("發車")) return "🚆";
+        if ((spot.winter || "").includes("住宿") || (spot.winter || "").includes("連住") || (spot.winter || "").includes("退房")) return "🏨";
+        if ((spot.winter || "").includes("返台") || (spot.winter || "").includes("機場")) return "✈️";
+        if ((spot.winter || "").includes("新幹線")) return "🚅";
+        if ((spot.winter || "").includes("發車") || (spot.winter || "").includes("Skyliner")) return "🚆";
         if ((spot.winter || "").includes("租還車") || (spot.winter || "").includes("還車")) return "🚗";
         if ((spot.winter || "").includes("裝備")) return "🎿";
         if ((spot.winter || "").includes("煙火") || (spot.winter || "").includes("花火")) return "🎆";
@@ -3961,11 +4555,13 @@
       if (activeDayMode === "D1") return spot.dayGroup === "D1" || (spot.dayGroup === "SHARED" && activeLegId !== "nagano_ski");
       if (activeDayMode === "D2") {
         if (activeLegId === "kawaguchiko") return spot.dayGroup === "D2" || spot.id === 18;
+        if (activeLegId === "nagano_ueno") return spot.dayGroup === "D2" || (spot.name || "").includes("MYSTAYS");
         return spot.dayGroup === "D2" || spot.dayGroup === "SHARED";
       }
       if (activeDayMode === "D3") {
         if (activeLegId === "kawaguchiko") return spot.dayGroup === "D3" || spot.dayGroup === "SHARED" || spot.id === 20;
         if (activeLegId === "nagano_ski") return spot.dayGroup === "D3" || (spot.name || "").includes("松ノ木亭");
+        if (activeLegId === "nagano_ueno") return spot.dayGroup === "D3" || (spot.name || "").includes("MYSTAYS");
         return spot.dayGroup === "D3" || spot.dayGroup === "SHARED";
       }
       if (activeDayMode === "D4") {
@@ -4036,7 +4632,7 @@
     }
 
     function buildNearestWalkHtml(spot) {
-      if (activeLegId !== "tokyo" || isUnplanned(spot)) return "";
+      if ((activeLegId !== "tokyo" && activeLegId !== "nagano_ueno") || isUnplanned(spot)) return "";
       const leg = getLeg();
       const candidates = leg.spots.filter((o) =>
         o.id !== spot.id &&
@@ -4464,6 +5060,11 @@
             D2: "⏰ 08:45 松本城散策 ｜ 🍱 松本午餐 ｜ 下午採買→Woody 領雪具 ｜ 🏨 入住松ノ木亭",
             D3: "🎿 栂池高原全日滑雪（Toomi 6hr 教練課） ｜ 🏨 續住松ノ木亭",
             D4: "⏰ 09:30 初雪 3hr 課→自由滑 ｜ 🚗 最晚 20:00 長野站東口還車 ｜ 🏨 東橫INN 長野"
+          },
+          nagano_ueno: {
+            D1: "⏰ 08:30 退房→善光寺＆城山動物園 ｜ 🚅 16:11/16:20 新幹線（1h25m） ｜ 🍽️ ねぎし牛舌 ｜ 🏨 MYSTAYS 上野",
+            D2: "⏰ 09:00 科博館＆上野公園 ｜ 🍱 阿美橫丁採買 ｜ 🍰 14:30 HARBS ｜ 🛍️ 秋葉原 Yodobashi ｜ 🏨 19:30 回飯店",
+            D3: "🍱 11:15 上野早午餐 ｜ ⏰ 12:30 飯店出發→Skyliner（41分） ｜ ✈️ 15:40 成田第2航廈返台"
           }
         };
         const timeText = dayTimeSummary[activeLegId] && dayTimeSummary[activeLegId][gk];
@@ -4490,7 +5091,9 @@
 
     function fitVisibleSpots() {
       const leg = getLeg();
-      const vis = leg.spots.filter((s) => matchesDayMode(s) && s.region !== leg.remoteRegion);
+      const isSpecificDay = ["D1", "D2", "D3", "D4"].includes(activeDayMode);
+      let vis = leg.spots.filter((s) => matchesDayMode(s) && s.region !== leg.remoteRegion && (!isSpecificDay || !isUnplanned(s)));
+      if (vis.length === 0) vis = leg.spots.filter((s) => matchesDayMode(s) && s.region !== leg.remoteRegion);
       const fallback = vis.length > 0 ? vis : leg.spots.filter((s) => matchesDayMode(s));
       if (fallback.length === 0) return;
       const bounds = L.latLngBounds(fallback.map((s) => [s.lat, s.lng]));
