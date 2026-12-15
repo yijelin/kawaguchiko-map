@@ -3172,14 +3172,14 @@
     "title": "清里・松本・栂池滑雪行程地圖",
     "subtitle": "🔵 D1 清里→松本 ｜ 🟠 D2 松本/安曇野→栂池 ｜ 🟢 D3 滑雪Day1 ｜ 🟣 D4 滑雪→長野還車",
     "remoteRegion": "",
-    "coreLabel": "全程（20）",
-    "allLabel": "全程（20）",
+    "coreLabel": "全程（22）",
+    "allLabel": "全程（22）",
     "routeBtnLabel": "🚗 車程",
     "itinTabLabel": "📅 松本・栂池 4 天行程",
     "hasFood": true,
-    "spotCount": 18,
+    "spotCount": 20,
     "foodCount": 2,
-    "totalCount": 20,
+    "totalCount": 22,
     "dayMeta": {
       "D1": {
         "color": "#1a73e8",
@@ -3257,7 +3257,7 @@
         "dotClass": "dashed",
         "dotStyle": "background:#94a3b8;",
         "strong": "",
-        "text": "順路備案（海蒂村）",
+        "text": "備案／休息站（海蒂村・安曇野松川・白馬）",
         "muted": true
       },
       {
@@ -3607,6 +3607,40 @@
         "dayPlan": "D1（1/25 一）",
         "dayGroup": "D1",
         "overlap": "10:00–20:00 年中無休・就在中央道諏訪 IC 旁 1 分鐘"
+      },
+      {
+        "id": 21,
+        "displayNum": 19,
+        "itemType": "spot",
+        "name": "道の駅 安曇野松川（寄って停まつかわ）",
+        "jp": "道の駅 安曇野松川",
+        "region": "安曇野・松川（途中休息站）",
+        "category": "休息站",
+        "lat": 36.424168,
+        "lng": 137.854446,
+        "note": "地址：長野県北安曇郡松川村 5375-1。位於北阿爾卑斯全景道路上，剛好在松本市區與栂池高原的正中間，適合 1/26 北上中段上廁所、買熱飲與在地農產。",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E9%81%93%E3%81%AE%E9%A7%85+%E5%AE%89%E6%9B%87%E9%87%8E%E6%9D%BE%E5%B7%9D",
+        "winter": "⚪ D2 中段休息站",
+        "dayPlan": "備案（D2 中途休息站）",
+        "dayGroup": "UNPLANNED",
+        "overlap": "松本→栂池正中段（出發約 35–40 分）・24H 廁所＆大停車場"
+      },
+      {
+        "id": 22,
+        "displayNum": 20,
+        "itemType": "spot",
+        "name": "道の駅 白馬",
+        "jp": "道の駅 白馬",
+        "region": "白馬（途中休息站）",
+        "category": "休息站",
+        "lat": 36.653503,
+        "lng": 137.847321,
+        "note": "地址：長野県北安曇郡白馬村神城 21462-1。位於進入白馬雪區的國道 148 號沿線，適合後段最後一次上廁所、買熱飲或白馬伴手禮。",
+        "url": "https://www.google.com/maps/search/?api=1&query=%E9%81%93%E3%81%AE%E9%A7%85+%E7%99%BD%E9%A6%AC",
+        "winter": "⚪ D2 後段休息站",
+        "dayPlan": "備案（D2 中途休息站）",
+        "dayGroup": "UNPLANNED",
+        "overlap": "國道 148 號旁・距栂池僅剩約 18–22 分"
       }
     ],
     "routes": [
@@ -3715,6 +3749,54 @@
         "distance": "約 52 公里",
         "detail": "【Day 4】1/28 下午滑完還完雪具，經白馬長野收費道路往長野站東口，最晚 20:00 前加滿油還車！",
         "color": "#7c3aed",
+        "mode": "driving",
+        "labelRatio": 0.5
+      },
+      {
+        "day": "UNPLANNED",
+        "from": 21,
+        "to": 13,
+        "label": "20分",
+        "time": "車程約 20 分鐘",
+        "distance": "約 16 公里",
+        "detail": "【D2 中段休息參考】從 Montbell 安曇野店北上約 20 分抵達道の駅 安曇野松川（距松本市區約 35–40 分）。",
+        "color": "#94a3b8",
+        "mode": "driving",
+        "labelRatio": 0.5
+      },
+      {
+        "day": "UNPLANNED",
+        "from": 21,
+        "to": 15,
+        "label": "55-65分",
+        "time": "雪地車程約 55–65 分鐘",
+        "distance": "約 46 公里",
+        "detail": "【D2 中段休息參考】從道の駅 安曇野松川續行北上至栂池松ノ木亭約 55–65 分鐘。",
+        "color": "#94a3b8",
+        "mode": "driving",
+        "labelRatio": 0.5
+      },
+      {
+        "day": "UNPLANNED",
+        "from": 22,
+        "to": 21,
+        "label": "35-40分",
+        "time": "車程約 35–40 分鐘",
+        "distance": "約 30 公里",
+        "detail": "【D2 休息站間距】從道の駅 安曇野松川往北開約 35–40 分即達道の駅 白馬。",
+        "color": "#94a3b8",
+        "mode": "driving",
+        "labelRatio": 0.5
+      },
+      {
+        "day": "UNPLANNED",
+        "from": 22,
+        "to": 15,
+        "label": "18-22分",
+        "time": "雪地車程約 18–22 分鐘",
+        "distance": "約 15 公里",
+        "detail": "【D2 後段休息參考】道の駅 白馬距栂池高原松ノ木亭僅剩約 18–22 分鐘車程。",
+        "color": "#94a3b8",
         "mode": "driving",
         "labelRatio": 0.5
       }

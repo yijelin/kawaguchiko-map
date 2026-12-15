@@ -2,7 +2,7 @@
 <kml xmlns="http://www.opengis.net/kml/2.2">
   <Document>
     <name>清里・松本・栂池滑雪行程地圖（依天數配色）</name>
-    <description>由 松本栂池景點清單.csv 同步產生的 20 個地點標註。</description>
+    <description>由 松本栂池景點清單.csv 同步產生的 22 個地點標註。</description>
     <Style id="style-d1">
       <IconStyle>
         <color>ffe8731a</color>
@@ -775,6 +775,78 @@ Google Maps：https://www.google.com/maps/search/?api=1&amp;query=Montbell+Suwa+
       </ExtendedData>
       <Point>
         <coordinates>138.128723,36.004478,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>道の駅 安曇野松川（寄って停まつかわ）</name>
+      <styleUrl>#style-unplanned</styleUrl>
+      <description>日文原名：道の駅 安曇野松川
+類型：spot｜行程歸屬：未排進行程（順路備案）｜區域：安曇野・松川（途中休息站）｜分類：休息站
+標籤：⚪ D2 中段休息站
+說明：松本→栂池正中段（出發約 35–40 分）・24H 廁所＆大停車場
+備註：地址：長野県北安曇郡松川村 5375-1。位於北阿爾卑斯全景道路上，剛好在松本市區與栂池高原的正中間，適合 1/26 北上中段上廁所、買熱飲與在地農產。
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E9%81%93%E3%81%AE%E9%A7%85+%E5%AE%89%E6%9B%87%E9%87%8E%E6%9D%BE%E5%B7%9D</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>道の駅 安曇野松川</value>
+        </Data>
+        <Data name="類型">
+          <value>spot</value>
+        </Data>
+        <Data name="行程天數">
+          <value>未排進行程（順路備案）</value>
+        </Data>
+        <Data name="區域">
+          <value>安曇野・松川（途中休息站）</value>
+        </Data>
+        <Data name="分類">
+          <value>休息站</value>
+        </Data>
+        <Data name="備註">
+          <value>地址：長野県北安曇郡松川村 5375-1。位於北阿爾卑斯全景道路上，剛好在松本市區與栂池高原的正中間，適合 1/26 北上中段上廁所、買熱飲與在地農產。</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=%E9%81%93%E3%81%AE%E9%A7%85+%E5%AE%89%E6%9B%87%E9%87%8E%E6%9D%BE%E5%B7%9D</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>137.854446,36.424168,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>道の駅 白馬</name>
+      <styleUrl>#style-unplanned</styleUrl>
+      <description>日文原名：道の駅 白馬
+類型：spot｜行程歸屬：未排進行程（順路備案）｜區域：白馬（途中休息站）｜分類：休息站
+標籤：⚪ D2 後段休息站
+說明：國道 148 號旁・距栂池僅剩約 18–22 分
+備註：地址：長野県北安曇郡白馬村神城 21462-1。位於進入白馬雪區的國道 148 號沿線，適合後段最後一次上廁所、買熱飲或白馬伴手禮。
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E9%81%93%E3%81%AE%E9%A7%85+%E7%99%BD%E9%A6%AC</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>道の駅 白馬</value>
+        </Data>
+        <Data name="類型">
+          <value>spot</value>
+        </Data>
+        <Data name="行程天數">
+          <value>未排進行程（順路備案）</value>
+        </Data>
+        <Data name="區域">
+          <value>白馬（途中休息站）</value>
+        </Data>
+        <Data name="分類">
+          <value>休息站</value>
+        </Data>
+        <Data name="備註">
+          <value>地址：長野県北安曇郡白馬村神城 21462-1。位於進入白馬雪區的國道 148 號沿線，適合後段最後一次上廁所、買熱飲或白馬伴手禮。</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=%E9%81%93%E3%81%AE%E9%A7%85+%E7%99%BD%E9%A6%AC</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>137.847321,36.653503,0</coordinates>
       </Point>
     </Placemark>
   </Document>
