@@ -2,7 +2,7 @@
 <kml xmlns="http://www.opengis.net/kml/2.2">
   <Document>
     <name>清里・松本・栂池滑雪行程地圖（依天數配色）</name>
-    <description>由 松本栂池景點清單.csv 同步產生的 23 個地點標註。</description>
+    <description>由 松本栂池景點清單.csv 同步產生的 26 個地點標註。</description>
     <Style id="style-d1">
       <IconStyle>
         <color>ffe8731a</color>
@@ -883,6 +883,114 @@ Google Maps：https://www.google.com/maps/place//data=!4m2!3m1!1s0x601c56ee2c6e8
       </ExtendedData>
       <Point>
         <coordinates>138.130295,36.003490,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Vif穂高 ふれあい体験館（こねこねハウス・蕎麥麵體驗）</name>
+      <styleUrl>#style-unplanned</styleUrl>
+      <description>日文原名：Vif穂高 ふれあい体験館
+類型：spot｜行程歸屬：未排進行程（順路備案）｜區域：安曇野・穗高｜分類：蕎麥麵體驗（備案）
+標籤：⚪ D2 蕎麥麵備案
+說明：1/26 週二有開・4 歲以上可（1 份 ¥6,800／4–5 人份含現場煮吃）・⚠ 1 月冬季僅電話預約
+備註：安曇野市穂高有明 7751-1。12/21–2/28 冬季場地從こねこねハウス改至 Vif穂高本館（時段 10:00–14:00，全程約 2 小時）。1 月冬季鎖定じゃらん線上名額，須於體驗日 2 天前中午 12:00 前電話預約（0263-81-5656，可請飯店櫃檯或白金秘書代打），對小孩最友善！[Vif穂高官網](https://vif-hotaka.jp/?mode=f4)
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=Vif%E7%A9%82%E9%AB%98+%E5%AE%89%E6%9B%87%E9%87%8E</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>Vif穂高 ふれあい体験館</value>
+        </Data>
+        <Data name="類型">
+          <value>spot</value>
+        </Data>
+        <Data name="行程天數">
+          <value>未排進行程（順路備案）</value>
+        </Data>
+        <Data name="區域">
+          <value>安曇野・穗高</value>
+        </Data>
+        <Data name="分類">
+          <value>蕎麥麵體驗（備案）</value>
+        </Data>
+        <Data name="備註">
+          <value>安曇野市穂高有明 7751-1。12/21–2/28 冬季場地從こねこねハウス改至 Vif穂高本館（時段 10:00–14:00，全程約 2 小時）。1 月冬季鎖定じゃらん線上名額，須於體驗日 2 天前中午 12:00 前電話預約（0263-81-5656，可請飯店櫃檯或白金秘書代打），對小孩最友善！[Vif穂高官網](https://vif-hotaka.jp/?mode=f4)</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=Vif%E7%A9%82%E9%AB%98+%E5%AE%89%E6%9B%87%E9%87%8E</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>137.839838,36.347266,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>体験倶楽部 道祖神（手打二八蕎麥麵＋現磨生山葵）</name>
+      <styleUrl>#style-unplanned</styleUrl>
+      <description>日文原名：体験倶楽部 道祖神
+類型：spot｜行程歸屬：未排進行程（順路備案）｜區域：安曇野・穗高｜分類：蕎麥麵體驗（備案）
+標籤：⚪ D2 蕎麥麵備案
+說明：1/26 週二可線上即訂（09:00/11:00/13:00/15:00）・¥2,500/人附生山葵・⚠ じゃらん標示限 12 歲↑
+備註：安曇野市穂高柏原 1139-3（年中無休、冬 9:00–15:00）。最大特色附安曇野產天然生山葵現磨配二八蕎麥麵，官網申請 6 人以上贈 1 人免費。⚠ 同行若有 5–8 歲小朋友，建議先用官網表單確認能否一同參加或旁觀共食。[じゃらん 1/26 直達](https://www.jalan.net/kankou/spt_guide000000181340/activity/l00001F00C/?showplan=spot_detail_calendar&amp;selectDate=20270126) [官網預約表單](https://sobauchi.sub.jp/htm/application.htm)
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E4%BD%93%E9%A8%93%E5%80%B6%E6%A5%BD%E9%83%A8+%E9%81%93%E7%A5%96%E7%A5%9E+%E5%AE%89%E6%9B%87%E9%87%8E</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>体験倶楽部 道祖神</value>
+        </Data>
+        <Data name="類型">
+          <value>spot</value>
+        </Data>
+        <Data name="行程天數">
+          <value>未排進行程（順路備案）</value>
+        </Data>
+        <Data name="區域">
+          <value>安曇野・穗高</value>
+        </Data>
+        <Data name="分類">
+          <value>蕎麥麵體驗（備案）</value>
+        </Data>
+        <Data name="備註">
+          <value>安曇野市穂高柏原 1139-3（年中無休、冬 9:00–15:00）。最大特色附安曇野產天然生山葵現磨配二八蕎麥麵，官網申請 6 人以上贈 1 人免費。⚠ 同行若有 5–8 歲小朋友，建議先用官網表單確認能否一同參加或旁觀共食。[じゃらん 1/26 直達](https://www.jalan.net/kankou/spt_guide000000181340/activity/l00001F00C/?showplan=spot_detail_calendar&amp;selectDate=20270126) [官網預約表單](https://sobauchi.sub.jp/htm/application.htm)</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=%E4%BD%93%E9%A8%93%E5%80%B6%E6%A5%BD%E9%83%A8+%E9%81%93%E7%A5%96%E7%A5%9E+%E5%AE%89%E6%9B%87%E9%87%8E</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>137.868857,36.319583,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>信州たかぎ（松本城旁蕎麥麵體驗）</name>
+      <styleUrl>#style-unplanned</styleUrl>
+      <description>日文原名：信州たかぎ そば打ち体験
+類型：spot｜行程歸屬：未排進行程（順路備案）｜區域：松本市區｜分類：蕎麥麵體驗（備案）
+標籤：⚪ D1 傍晚備案（週二休）
+說明：❌ 1/26（二）固定週二公休！若要參加須改排 1/25（一）16:30 或 17:30 場次
+備註：松本市大手 3-5-12，就在松本城旁步行 3 分，1 鉢 ¥3,600（2 鉢起訂）。因固定週二公休，D2（1/26）無法安排，僅能作為 D1（1/25 一）提早抵松本時的備選。[信州たかぎ官網](https://www.e-takagi.jp/)
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E4%BF%A1%E5%B7%9E%E3%81%9F%E3%81%8B%E3%81%8E+%E6%9D%BE%E6%9C%AC</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>信州たかぎ そば打ち体験</value>
+        </Data>
+        <Data name="類型">
+          <value>spot</value>
+        </Data>
+        <Data name="行程天數">
+          <value>未排進行程（順路備案）</value>
+        </Data>
+        <Data name="區域">
+          <value>松本市區</value>
+        </Data>
+        <Data name="分類">
+          <value>蕎麥麵體驗（備案）</value>
+        </Data>
+        <Data name="備註">
+          <value>松本市大手 3-5-12，就在松本城旁步行 3 分，1 鉢 ¥3,600（2 鉢起訂）。因固定週二公休，D2（1/26）無法安排，僅能作為 D1（1/25 一）提早抵松本時的備選。[信州たかぎ官網](https://www.e-takagi.jp/)</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=%E4%BF%A1%E5%B7%9E%E3%81%9F%E3%81%8B%E3%81%8E+%E6%9D%BE%E6%9C%AC</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>137.969602,36.236247,0</coordinates>
       </Point>
     </Placemark>
   </Document>
