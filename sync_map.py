@@ -346,9 +346,21 @@ LEG_CONFIGS = [
             },
             {
                 "day": "D1", "fromName": "清泉寮", "toName": "松本里士滿飯店（1/25 住宿）",
-                "label": "75-85分", "time": "高速約 75–85 分鐘", "distance": "約 80 公里",
-                "detail": "【Day 1】自清里經中央道／長野道北上松本市區，預約 18:00 報到入住里士滿飯店。",
+                "label": "直達 75-85分", "labelRatio": 0.45, "time": "高速直達約 75–85 分鐘", "distance": "約 80 公里",
+                "detail": "【Day 1 直達方案】自清泉寮經中央道／長野道直達松本里士滿飯店（預約 18:00 報到）。",
                 "color": "#1a73e8", "mode": "driving",
+            },
+            {
+                "day": "D1", "fromName": "清泉寮", "toName": "Montbell 諏訪店（諏訪ステーションパーク）",
+                "label": "35-40分", "time": "車程約 35–40 分鐘", "distance": "約 37 公里",
+                "detail": "【Day 1 順停 Montbell 諏訪店】從清泉寮往諏訪 IC 旁諏訪ステーションパーク約 35–40 分鐘（10:00–20:00）。",
+                "color": "#0284c7", "mode": "driving",
+            },
+            {
+                "day": "D1", "fromName": "Montbell 諏訪店（諏訪ステーションパーク）", "toName": "松本里士滿飯店（1/25 住宿）",
+                "label": "40-45分", "time": "高速約 40–45 分鐘", "distance": "約 39 公里",
+                "detail": "【Day 1 諏訪→松本】從諏訪 IC 上中央道／長野道往松本里士滿飯店約 40–45 分鐘（幾乎不繞路！）。",
+                "color": "#0284c7", "mode": "driving",
             },
             {
                 "day": "UNPLANNED", "fromName": "海蒂村（Heidi's Village）", "toName": "萌木の村",
