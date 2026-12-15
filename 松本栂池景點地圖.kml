@@ -2,7 +2,7 @@
 <kml xmlns="http://www.opengis.net/kml/2.2">
   <Document>
     <name>清里・松本・栂池滑雪行程地圖（依天數配色）</name>
-    <description>由 松本栂池景點清單.csv 同步產生的 22 個地點標註。</description>
+    <description>由 松本栂池景點清單.csv 同步產生的 23 個地點標註。</description>
     <Style id="style-d1">
       <IconStyle>
         <color>ffe8731a</color>
@@ -847,6 +847,42 @@ Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E9%81%93%E3%8
       </ExtendedData>
       <Point>
         <coordinates>137.847321,36.653503,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>スポーツデポ 諏訪インター店（大型運動＆滑雪用品）</name>
+      <styleUrl>#style-d1</styleUrl>
+      <description>日文原名：スポーツデポ 諏訪インター店
+類型：spot｜行程歸屬：Day 1（1/25 一）清里→松本｜區域：諏訪（往松本順路）｜分類：滑雪裝備採買
+標籤：🛍️ 順路採買
+說明：10:00–20:00・與 Montbell 諏訪店同在「諏訪ステーションパーク」（步行 2 分）
+備註：地址：長野県茅野市中沖 11-2（諏訪ステーションパーク內，電話 0266-82-2112）。Alpen 集團大型運動／雪具賣場，與 #18 Montbell 諏訪店同園區、車停一次就能兩間一起逛，適合順路補齊滑雪護具、雪襪、手套與保暖配件！
+Google Maps：https://www.google.com/maps/place//data=!4m2!3m1!1s0x601c56ee2c6e8eeb:0x997fdbc429ff610b</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>スポーツデポ 諏訪インター店</value>
+        </Data>
+        <Data name="類型">
+          <value>spot</value>
+        </Data>
+        <Data name="行程天數">
+          <value>Day 1（1/25 一）清里→松本</value>
+        </Data>
+        <Data name="區域">
+          <value>諏訪（往松本順路）</value>
+        </Data>
+        <Data name="分類">
+          <value>滑雪裝備採買</value>
+        </Data>
+        <Data name="備註">
+          <value>地址：長野県茅野市中沖 11-2（諏訪ステーションパーク內，電話 0266-82-2112）。Alpen 集團大型運動／雪具賣場，與 #18 Montbell 諏訪店同園區、車停一次就能兩間一起逛，適合順路補齊滑雪護具、雪襪、手套與保暖配件！</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/place//data=!4m2!3m1!1s0x601c56ee2c6e8eeb:0x997fdbc429ff610b</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>138.130295,36.003490,0</coordinates>
       </Point>
     </Placemark>
   </Document>

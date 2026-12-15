@@ -1079,7 +1079,7 @@
           <div class="itin-list">
             <div class="itin-step clickable key-meal" onclick="focusByName('萌木の村')"><span class="itin-time">12:00 午餐</span><div>河口湖出發北上清里（約 1 小時），建議直接在 <span class="itin-spot-link">萌木の村</span> 園區內的 <strong>ROCK</strong> 吃招牌牛肉咖哩午餐，吃完原地散步（14:00 爸媽 Anna 河口湖還車；你們家續駕 7 人座北上）</div></div>
             <div class="itin-step clickable" onclick="focusByName('清泉寮')"><span class="itin-time">下午</span><div>車程 5 分至 <span class="itin-spot-link">清泉寮</span> 吃濃郁霜淇淋＆看雪山（順路備案：<span class="itin-spot-link" onclick="event.stopPropagation();focusByName('海蒂村（Heidi\'s Village）')">海蒂村</span>）</div></div>
-            <div class="itin-step clickable" onclick="focusByName('Montbell 諏訪店（諏訪ステーションパーク）')"><span class="itin-time">順停採買</span><div>清泉寮→（35–40 分）→ <span class="itin-spot-link">🛍️ Montbell 諏訪店</span>（10:00–20:00，中央道諏訪 IC 旁 1 分鐘）→（40–45 分）→ 松本（若不停直達松本約 75–85 分）</div></div>
+            <div class="itin-step clickable" onclick="focusByName('Montbell 諏訪店（諏訪ステーションパーク）')"><span class="itin-time">順停採買</span><div>清泉寮→（35–40 分）→ <strong>諏訪ステーションパーク</strong>：<span class="itin-spot-link">🛍️ Montbell 諏訪店</span> ＋ <span class="itin-spot-link" onclick="event.stopPropagation();focusByName('スポーツデポ 諏訪インター店（大型運動＆滑雪用品）')">🛍️ スポーツデポ 諏訪インター店</span>（皆 10:00–20:00、同園區步行 2 分）→（40–45 分）→ 松本（直達約 75–85 分）</div></div>
             <div class="itin-step clickable key-return" onclick="focusByName('松本里士滿飯店（1/25 住宿）')"><span class="itin-time">18:00 報到</span><div><strong>🏨 入住 <span class="itin-spot-link">松本里士滿飯店</span></strong>（預約 18:00 報到、停車 ¥1,200、無早餐）→ <strong>🍽️ 松本市區晚餐</strong></div></div>
           </div>
         </div>
@@ -3172,14 +3172,14 @@
     "title": "清里・松本・栂池滑雪行程地圖",
     "subtitle": "🔵 D1 清里→松本 ｜ 🟠 D2 松本/安曇野→栂池 ｜ 🟢 D3 滑雪Day1 ｜ 🟣 D4 滑雪→長野還車",
     "remoteRegion": "",
-    "coreLabel": "全程（22）",
-    "allLabel": "全程（22）",
+    "coreLabel": "全程（23）",
+    "allLabel": "全程（23）",
     "routeBtnLabel": "🚗 車程",
     "itinTabLabel": "📅 松本・栂池 4 天行程",
     "hasFood": true,
-    "spotCount": 20,
+    "spotCount": 21,
     "foodCount": 2,
-    "totalCount": 22,
+    "totalCount": 23,
     "dayMeta": {
       "D1": {
         "color": "#1a73e8",
@@ -3641,6 +3641,23 @@
         "dayPlan": "備案（D2 中途休息站）",
         "dayGroup": "UNPLANNED",
         "overlap": "國道 148 號旁・距栂池僅剩約 18–22 分"
+      },
+      {
+        "id": 23,
+        "displayNum": 21,
+        "itemType": "spot",
+        "name": "スポーツデポ 諏訪インター店（大型運動＆滑雪用品）",
+        "jp": "スポーツデポ 諏訪インター店",
+        "region": "諏訪（往松本順路）",
+        "category": "滑雪裝備採買",
+        "lat": 36.00349,
+        "lng": 138.130295,
+        "note": "地址：長野県茅野市中沖 11-2（諏訪ステーションパーク內，電話 0266-82-2112）。Alpen 集團大型運動／雪具賣場，與 #18 Montbell 諏訪店同園區、車停一次就能兩間一起逛，適合順路補齊滑雪護具、雪襪、手套與保暖配件！",
+        "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x601c56ee2c6e8eeb:0x997fdbc429ff610b",
+        "winter": "🛍️ 順路採買",
+        "dayPlan": "D1（1/25 一）",
+        "dayGroup": "D1",
+        "overlap": "10:00–20:00・與 Montbell 諏訪店同在「諏訪ステーションパーク」（步行 2 分）"
       }
     ],
     "routes": [
@@ -4407,7 +4424,13 @@
           });
         }
         if (activeLegId === "nagano_ski" && gk === "D1") {
-          const d1Order = ["萌木の村", "清泉寮", "Montbell 諏訪店（諏訪ステーションパーク）", "松本里士滿飯店（1/25 住宿）"];
+          const d1Order = [
+            "萌木の村",
+            "清泉寮",
+            "Montbell 諏訪店（諏訪ステーションパーク）",
+            "スポーツデポ 諏訪インター店（大型運動＆滑雪用品）",
+            "松本里士滿飯店（1/25 住宿）"
+          ];
           sightItems.sort((a, b) => {
             const ia = d1Order.indexOf(a.name);
             const ib = d1Order.indexOf(b.name);
@@ -4437,7 +4460,7 @@
             D3: "⏰ 08:45 出發 ｜ 🍱 12:25 河口湖站 ｜ 🍽️ 松本晚餐 ｜ 🚗 14:00 還車結束"
           },
           nagano_ski: {
-            D1: "🍱 清里 ROCK 午餐 ｜ 下午萌木の村＆清泉寮 → Montbell 諏訪 ｜ 🏨 18:00 入住松本里士滿",
+            D1: "🍱 清里 ROCK 午餐 ｜ 下午萌木の村＆清泉寮 → 諏訪 Montbell＆Sports Depo ｜ 🏨 18:00 入住松本里士滿",
             D2: "⏰ 08:45 松本城散策 ｜ 🍱 松本午餐 ｜ 下午採買→Woody 領雪具 ｜ 🏨 入住松ノ木亭",
             D3: "🎿 栂池高原全日滑雪（Toomi 6hr 教練課） ｜ 🏨 續住松ノ木亭",
             D4: "⏰ 09:30 初雪 3hr 課→自由滑 ｜ 🚗 最晚 20:00 長野站東口還車 ｜ 🏨 東橫INN 長野"
