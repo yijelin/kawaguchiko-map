@@ -2,7 +2,7 @@
 <kml xmlns="http://www.opengis.net/kml/2.2">
   <Document>
     <name>河口湖冬季行程地圖（依天數配色）</name>
-    <description>由 河口湖景點清單.csv 同步產生的 26 個地點標註。</description>
+    <description>由 河口湖景點清單.csv 同步產生的 27 個地點標註。</description>
     <Style id="style-d1">
       <IconStyle>
         <color>ffe8731a</color>
@@ -991,6 +991,42 @@ Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E3%81%BB%E3%8
       </ExtendedData>
       <Point>
         <coordinates>138.759918,35.490543,0</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>JR 新宿站（富士回遊 3 號起點）</name>
+      <styleUrl>#style-d1</styleUrl>
+      <description>日文原名：JR 新宿駅（富士回遊3号）
+類型：anchor｜行程歸屬：Day 1（1/23 六）｜區域：新宿（遠程）｜分類：交通起點
+標籤：🚆 07:30 發車
+說明：07:30 富士回遊3 → 09:28 抵河口湖（12/23 09:00 搶票）
+備註：1/23（六）06:55 從 NY Hotel 1 Shinjuku 出發（建議計程車 5 分至 JR 新宿站南口），搭乘 07:30 富士回遊 3 號（FUJI EXCURSION 3），09:28 直達河口湖站（1 小時 58 分）。⚠ 12/23（三）台灣時間 09:00 準時搶票！ [🎫 JR-EAST 訂票網](https://www.eki-net.com/en/jreast-train-reservation/Top/Index)
+Google Maps：https://www.google.com/maps/search/?api=1&amp;query=JR+%E6%96%B0%E5%AE%BF%E9%A7%85</description>
+      <ExtendedData>
+        <Data name="日文原名">
+          <value>JR 新宿駅（富士回遊3号）</value>
+        </Data>
+        <Data name="類型">
+          <value>anchor</value>
+        </Data>
+        <Data name="行程天數">
+          <value>Day 1（1/23 六）</value>
+        </Data>
+        <Data name="區域">
+          <value>新宿（遠程）</value>
+        </Data>
+        <Data name="分類">
+          <value>交通起點</value>
+        </Data>
+        <Data name="備註">
+          <value>1/23（六）06:55 從 NY Hotel 1 Shinjuku 出發（建議計程車 5 分至 JR 新宿站南口），搭乘 07:30 富士回遊 3 號（FUJI EXCURSION 3），09:28 直達河口湖站（1 小時 58 分）。⚠ 12/23（三）台灣時間 09:00 準時搶票！ [🎫 JR-EAST 訂票網](https://www.eki-net.com/en/jreast-train-reservation/Top/Index)</value>
+        </Data>
+        <Data name="Google Maps 連結">
+          <value>https://www.google.com/maps/search/?api=1&amp;query=JR+%E6%96%B0%E5%AE%BF%E9%A7%85</value>
+        </Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>139.700571,35.689607,0</coordinates>
       </Point>
     </Placemark>
   </Document>

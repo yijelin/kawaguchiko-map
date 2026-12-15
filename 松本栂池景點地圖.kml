@@ -599,10 +599,10 @@ Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E3%82%A6%E3%8
     </Placemark>
     <Placemark>
       <name>松ノ木亭（栂池 D2–D3 連住）</name>
-      <styleUrl>#style-shared</styleUrl>
+      <styleUrl>#style-d2</styleUrl>
       <description>日文原名：松ノ木亭
-類型：anchor｜行程歸屬：栂池連住據點（D2–D3）｜區域：栂池高原｜分類：住宿
-標籤：🏨 1/26–28 連住
+類型：anchor｜行程歸屬：Day 2（1/26 二）松本・安曇野→栂池｜區域：栂池高原｜分類：住宿
+標籤：🏨 1/26–28 連住兩晚
 說明：¥63,140・21:00 後 Check-in 須事先聯絡
 備註：栂池高原兩晚住宿（1/26 入住～1/28 退房），近親の原雪道與纜車站。⚠ 21:00 後抵達務必提前通知飯店！
 Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E6%9D%BE%E3%83%8E%E6%9C%A8%E4%BA%AD+%E6%A0%82%E6%B1%A0</description>
@@ -614,7 +614,7 @@ Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E6%9D%BE%E3%8
           <value>anchor</value>
         </Data>
         <Data name="行程天數">
-          <value>栂池連住據點（D2–D3）</value>
+          <value>Day 2（1/26 二）松本・安曇野→栂池</value>
         </Data>
         <Data name="區域">
           <value>栂池高原</value>

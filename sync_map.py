@@ -244,7 +244,7 @@ LEG_CONFIGS = [
         "subtitle": "依天數配色：🔵 Day 1 ｜ 🟠 Day 2 ｜ 🟢 Day 3 ｜ ⚪ 未排進行程",
         "csv": "河口湖景點清單.csv",
         "kml": "河口湖景點地圖.kml",
-        "remoteRegion": "北杜市（遠程）",
+        "remoteRegion": "新宿（遠程）",
         "coreBtnPrefix": "河口湖＆朝霧",
         "allBtnPrefix": "全部含海蒂村",
         "routeBtnLabel": "🚗 車程",
@@ -272,6 +272,7 @@ LEG_CONFIGS = [
             {"dotClass": "food", "dotStyle": "background:#ffffff;border:2px solid #1a73e8;", "strong": "🍽️ D1 晚餐選項", "text": "白底藍框（內用／外帶）"},
         ],
         "routes": [
+            {"day": "D1", "fromName": "JR 新宿站（富士回遊 3 號起點）", "to": 3, "label": "🚆 富士回遊3 1h58m", "labelRatio": 0.86, "time": "07:30 → 09:28（1 小時 58 分）", "distance": "約 110 公里", "detail": "【Day 1 1/23 去程交通】06:55 從新宿 NY Hotel 搭計程車 5 分至 JR 新宿站南口，搭 07:30 富士回遊 3 號（FUJI EXCURSION 3）09:28 直達河口湖站！⚠ 訂票提醒：12/23（三）台灣時間 09:00 準時搶票（全車指定席僅 3 節車廂）。", "color": "#1a73e8", "mode": "transit"},
             {"day": "D1", "from": 17, "to": 4, "label": "8-10分", "time": "約 8–10 分鐘", "distance": "約 4.5 公里", "detail": "【Day 1】14:00 ニッポンレンタカー取車後沿湖岸往北至河口湖音樂與森林美術館。", "color": "#1a73e8", "mode": "driving"},
             {"day": "D1", "from": 4, "to": 18, "label": "6-8分", "time": "約 6–8 分鐘", "distance": "約 3.2 公里", "detail": "【Day 1】16:45 離開美術館前往富士晴 House B棟入住（旁有大超市補給）。", "color": "#1a73e8", "mode": "driving"},
             {"day": "D1", "from": 18, "to": 19, "label": "5分", "time": "約 5 分鐘（步行約 15 分）", "distance": "約 1.8 公里", "detail": "【Day 1】20:00–20:20 冬季花火主會場（建議 19:30 出發）。", "color": "#1a73e8", "mode": "driving"},
@@ -318,7 +319,6 @@ LEG_CONFIGS = [
             "D2": "Day 2（1/26 二）松本・安曇野→栂池",
             "D3": "Day 3（1/27 三）栂池滑雪 Day 1",
             "D4": "Day 4（1/28 四）滑雪→長野還車",
-            "SHARED": "栂池連住據點（D2–D3）",
             "UNPLANNED": "未排進行程（順路備案）",
         },
         "dayFilters": [
@@ -334,7 +334,6 @@ LEG_CONFIGS = [
             {"dotStyle": "background:#ea580c;", "strong": "Day 2（1/26 二）", "text": "松本城・安曇野採買→栂池"},
             {"dotStyle": "background:#15803d;", "strong": "Day 3（1/27 三）", "text": "栂池高原滑雪 Day 1（6hr 課）"},
             {"dotStyle": "background:#7c3aed;", "strong": "Day 4（1/28 四）", "text": "初雪 3hr→長野 20:00 還車"},
-            {"dotClass": "sq", "dotStyle": "background:linear-gradient(135deg,#ea580c 50%,#15803d 50%);", "strong": "栂池連住", "text": "松ノ木亭（1/26–28）"},
             {"dotClass": "dashed", "dotStyle": "background:#94a3b8;", "strong": "", "text": "順路備案（海蒂村）", "muted": True},
             {"dotClass": "food", "dotStyle": "background:#ffffff;border:2px solid #ea580c;", "strong": "🍽️ 午餐選項", "text": "清里 ROCK・松本午餐"},
         ],
@@ -485,6 +484,7 @@ def resolve_routes(cfg: dict, spots: list):
                 "detail": r["detail"],
                 "color": r["color"],
                 "mode": r.get("mode", "driving"),
+                "labelRatio": r.get("labelRatio", 0.5),
             }
         )
     return resolved
