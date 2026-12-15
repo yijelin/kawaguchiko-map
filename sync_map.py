@@ -335,7 +335,7 @@ LEG_CONFIGS = [
             {"dotStyle": "background:#15803d;", "strong": "Day 3（1/27 三）", "text": "栂池高原滑雪 Day 1（6hr 課）"},
             {"dotStyle": "background:#7c3aed;", "strong": "Day 4（1/28 四）", "text": "初雪 3hr→長野 20:00 還車"},
             {"dotClass": "dashed", "dotStyle": "background:#94a3b8;", "strong": "", "text": "順路備案（海蒂村）", "muted": True},
-            {"dotClass": "food", "dotStyle": "background:#ffffff;border:2px solid #ea580c;", "strong": "🍽️ 午餐選項", "text": "清里 ROCK・松本午餐"},
+            {"dotClass": "food", "dotStyle": "background:#ffffff;border:2px solid #ea580c;", "strong": "🍽️ 午餐選項", "text": "松本市區午餐"},
         ],
         "routes": [
             {

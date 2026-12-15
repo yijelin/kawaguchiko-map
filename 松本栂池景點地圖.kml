@@ -2,7 +2,7 @@
 <kml xmlns="http://www.opengis.net/kml/2.2">
   <Document>
     <name>清里・松本・栂池滑雪行程地圖（依天數配色）</name>
-    <description>由 松本栂池景點清單.csv 同步產生的 21 個地點標註。</description>
+    <description>由 松本栂池景點清單.csv 同步產生的 20 個地點標註。</description>
     <Style id="style-d1">
       <IconStyle>
         <color>ffe8731a</color>
@@ -58,49 +58,13 @@
       </IconStyle>
     </Style>
     <Placemark>
-      <name>🍽️ 清里 ROCK（萌木の村午餐）</name>
-      <styleUrl>#style-d1</styleUrl>
-      <description>日文原名：萌木の村 ROCK
-類型：food｜行程歸屬：Day 1（1/25 一）清里→松本｜區域：清里・北杜｜分類：午餐選項
-標籤：🍽️ D1 清里午餐
-說明：1/25 河口湖出發北上清里午餐據點
-備註：萌木の村內超人氣咖哩與精釀啤酒餐廳，適合自駕北上松本途中享用熱騰騰的招牌牛肉咖哩。
-Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E8%90%8C%E6%9C%A8%E3%81%AE%E6%9D%91+ROCK</description>
-      <ExtendedData>
-        <Data name="日文原名">
-          <value>萌木の村 ROCK</value>
-        </Data>
-        <Data name="類型">
-          <value>food</value>
-        </Data>
-        <Data name="行程天數">
-          <value>Day 1（1/25 一）清里→松本</value>
-        </Data>
-        <Data name="區域">
-          <value>清里・北杜</value>
-        </Data>
-        <Data name="分類">
-          <value>午餐選項</value>
-        </Data>
-        <Data name="備註">
-          <value>萌木の村內超人氣咖哩與精釀啤酒餐廳，適合自駕北上松本途中享用熱騰騰的招牌牛肉咖哩。</value>
-        </Data>
-        <Data name="Google Maps 連結">
-          <value>https://www.google.com/maps/search/?api=1&amp;query=%E8%90%8C%E6%9C%A8%E3%81%AE%E6%9D%91+ROCK</value>
-        </Data>
-      </ExtendedData>
-      <Point>
-        <coordinates>138.436800,35.920600,0</coordinates>
-      </Point>
-    </Placemark>
-    <Placemark>
       <name>萌木の村</name>
       <styleUrl>#style-d1</styleUrl>
       <description>日文原名：萌木の村
 類型：spot｜行程歸屬：Day 1（1/25 一）清里→松本｜區域：清里・北杜｜分類：園區／散策
 標籤：⭐ 冬季散策
-說明：清里森林童話聚落（與 ROCK 同園區）
-備註：清里經典森林系聚落、手作工坊與森林旋轉木馬，吃完 ROCK 午餐即可原地散步。
+說明：12:00 建議在園區內「ROCK」吃招牌牛肉咖哩午餐
+備註：清里經典森林系聚落、手作工坊與森林旋轉木馬。建議 12:00 左右直接在園區內的「萌木の村 ROCK」吃招牌牛肉咖哩＆精釀啤酒午餐，吃完原地散步。
 Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E8%90%8C%E6%9C%A8%E3%81%AE%E6%9D%91</description>
       <ExtendedData>
         <Data name="日文原名">
@@ -119,7 +83,7 @@ Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E8%90%8C%E6%9
           <value>園區／散策</value>
         </Data>
         <Data name="備註">
-          <value>清里經典森林系聚落、手作工坊與森林旋轉木馬，吃完 ROCK 午餐即可原地散步。</value>
+          <value>清里經典森林系聚落、手作工坊與森林旋轉木馬。建議 12:00 左右直接在園區內的「萌木の村 ROCK」吃招牌牛肉咖哩＆精釀啤酒午餐，吃完原地散步。</value>
         </Data>
         <Data name="Google Maps 連結">
           <value>https://www.google.com/maps/search/?api=1&amp;query=%E8%90%8C%E6%9C%A8%E3%81%AE%E6%9D%91</value>

@@ -2,7 +2,7 @@
 <kml xmlns="http://www.opengis.net/kml/2.2">
   <Document>
     <name>東京前 3 天行程地圖（依天數配色）</name>
-    <description>由 東京景點清單.csv 同步產生的 49 個地點標註。</description>
+    <description>由 東京景點清單.csv 同步產生的 41 個地點標註。</description>
     <Style id="style-d1">
       <IconStyle>
         <color>ffe8731a</color>
@@ -24,6 +24,15 @@
     <Style id="style-d3">
       <IconStyle>
         <color>ff3d8015</color>
+        <scale>1.1</scale>
+        <Icon>
+          <href>http://maps.google.com/mapfiles/kml/pushpin/wht-pushpin.png</href>
+        </Icon>
+      </IconStyle>
+    </Style>
+    <Style id="style-d4">
+      <IconStyle>
+        <color>ffed3a7c</color>
         <scale>1.1</scale>
         <Icon>
           <href>http://maps.google.com/mapfiles/kml/pushpin/wht-pushpin.png</href>
@@ -162,8 +171,8 @@ Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E8%8A%B1%E5%9
       <description>日文原名：東京駅・丸の内イルミネーション
 類型：spot｜行程歸屬：Day 1（1/20 三）｜區域：東京車站・丸之內｜分類：夜景／燈飾
 標籤：⭐ 冬季大推
-說明：18:30–19:30 夜景＋冬季霓彩燈飾
-備註：推薦於 KITTE 大樓展望台、丸之內大廈與新丸之內大廈欣賞東京車站夜景；連接皇居外苑與東京車站的「行幸通」同步點燈。[丸之內點燈資訊](https://www.gltjp.com/zh-hant/article/item/20327/)
+說明：17:00–18:30 站內/KITTE 晚餐 5 選 1 → 18:30–19:30 夜景燈飾
+備註：🍽️ 17:00–18:30 建議於東京車站／KITTE 晚餐（5 選 1）：(1) 六厘舍拉麵（一番街）(2) 玉丁本店味噌烏龍麵（KITTE）(3) 築地壽司清（一番街）(4) 矢場とん味噌豬排 (5) 根室花丸迴轉壽司（KITTE 5F）。餐後 18:30–19:30 於 KITTE 展望台、丸之內／新丸之內大廈看夜景並逛行幸通冬季霓彩燈飾。[丸之內點燈資訊](https://www.gltjp.com/zh-hant/article/item/20327/)
 Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E6%9D%B1%E4%BA%AC%E9%A7%85+%E4%B8%B8%E3%81%AE%E5%86%85</description>
       <ExtendedData>
         <Data name="日文原名">
@@ -182,7 +191,7 @@ Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E6%9D%B1%E4%B
           <value>夜景／燈飾</value>
         </Data>
         <Data name="備註">
-          <value>推薦於 KITTE 大樓展望台、丸之內大廈與新丸之內大廈欣賞東京車站夜景；連接皇居外苑與東京車站的「行幸通」同步點燈。[丸之內點燈資訊](https://www.gltjp.com/zh-hant/article/item/20327/)</value>
+          <value>🍽️ 17:00–18:30 建議於東京車站／KITTE 晚餐（5 選 1）：(1) 六厘舍拉麵（一番街）(2) 玉丁本店味噌烏龍麵（KITTE）(3) 築地壽司清（一番街）(4) 矢場とん味噌豬排 (5) 根室花丸迴轉壽司（KITTE 5F）。餐後 18:30–19:30 於 KITTE 展望台、丸之內／新丸之內大廈看夜景並逛行幸通冬季霓彩燈飾。[丸之內點燈資訊](https://www.gltjp.com/zh-hant/article/item/20327/)</value>
         </Data>
         <Data name="Google Maps 連結">
           <value>https://www.google.com/maps/search/?api=1&amp;query=%E6%9D%B1%E4%BA%AC%E9%A7%85+%E4%B8%B8%E3%81%AE%E5%86%85</value>
@@ -262,186 +271,6 @@ Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E3%81%A8%E3%8
       </ExtendedData>
       <Point>
         <coordinates>139.704600,35.691500,0</coordinates>
-      </Point>
-    </Placemark>
-    <Placemark>
-      <name>🍽️ 六厘舍 東京站店</name>
-      <styleUrl>#style-d1</styleUrl>
-      <description>日文原名：六厘舎 東京駅店
-類型：food｜行程歸屬：Day 1（1/20 三）｜區域：東京車站・丸之內｜分類：晚餐選項
-標籤：🍽️ 東京車站晚餐
-說明：東京車站一番街（拉麵）
-備註：17:00–18:30 東京車站晚餐候選 (1)：人氣濃厚沾麵／拉麵名店。
-Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E5%85%AD%E5%8E%98%E8%88%8E+%E6%9D%B1%E4%BA%AC%E9%A7%85%E5%BA%97</description>
-      <ExtendedData>
-        <Data name="日文原名">
-          <value>六厘舎 東京駅店</value>
-        </Data>
-        <Data name="類型">
-          <value>food</value>
-        </Data>
-        <Data name="行程天數">
-          <value>Day 1（1/20 三）</value>
-        </Data>
-        <Data name="區域">
-          <value>東京車站・丸之內</value>
-        </Data>
-        <Data name="分類">
-          <value>晚餐選項</value>
-        </Data>
-        <Data name="備註">
-          <value>17:00–18:30 東京車站晚餐候選 (1)：人氣濃厚沾麵／拉麵名店。</value>
-        </Data>
-        <Data name="Google Maps 連結">
-          <value>https://www.google.com/maps/search/?api=1&amp;query=%E5%85%AD%E5%8E%98%E8%88%8E+%E6%9D%B1%E4%BA%AC%E9%A7%85%E5%BA%97</value>
-        </Data>
-      </ExtendedData>
-      <Point>
-        <coordinates>139.768100,35.680800,0</coordinates>
-      </Point>
-    </Placemark>
-    <Placemark>
-      <name>🍽️ 玉丁本店（KITTE 丸之內店）</name>
-      <styleUrl>#style-d1</styleUrl>
-      <description>日文原名：玉丁本店 KITTE丸の内店
-類型：food｜行程歸屬：Day 1（1/20 三）｜區域：東京車站・丸之內｜分類：晚餐選項
-標籤：🍽️ 東京車站晚餐
-說明：KITTE 丸之內（味噌烏龍麵）
-備註：17:00–18:30 東京車站晚餐候選 (2)：名古屋味噌烏龍麵，冬天吃超暖胃，吃完順上 KITTE 看夜景。
-Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E7%8E%89%E4%B8%81%E6%9C%AC%E5%BA%97+KITTE%E4%B8%B8%E3%81%AE%E5%86%85%E5%BA%97</description>
-      <ExtendedData>
-        <Data name="日文原名">
-          <value>玉丁本店 KITTE丸の内店</value>
-        </Data>
-        <Data name="類型">
-          <value>food</value>
-        </Data>
-        <Data name="行程天數">
-          <value>Day 1（1/20 三）</value>
-        </Data>
-        <Data name="區域">
-          <value>東京車站・丸之內</value>
-        </Data>
-        <Data name="分類">
-          <value>晚餐選項</value>
-        </Data>
-        <Data name="備註">
-          <value>17:00–18:30 東京車站晚餐候選 (2)：名古屋味噌烏龍麵，冬天吃超暖胃，吃完順上 KITTE 看夜景。</value>
-        </Data>
-        <Data name="Google Maps 連結">
-          <value>https://www.google.com/maps/search/?api=1&amp;query=%E7%8E%89%E4%B8%81%E6%9C%AC%E5%BA%97+KITTE%E4%B8%B8%E3%81%AE%E5%86%85%E5%BA%97</value>
-        </Data>
-      </ExtendedData>
-      <Point>
-        <coordinates>139.764900,35.679700,0</coordinates>
-      </Point>
-    </Placemark>
-    <Placemark>
-      <name>🍽️ 築地壽司清 東京站一番街店</name>
-      <styleUrl>#style-d1</styleUrl>
-      <description>日文原名：築地寿司清 東京駅一番街店
-類型：food｜行程歸屬：Day 1（1/20 三）｜區域：東京車站・丸之內｜分類：晚餐選項
-標籤：🍽️ 東京車站晚餐
-說明：東京車站一番街（壽司）
-備註：17:00–18:30 東京車站晚餐候選 (3)：老字號江戶前壽司。
-Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E7%AF%89%E5%9C%B0%E5%AF%BF%E5%8F%B8%E6%B8%85+%E6%9D%B1%E4%BA%AC%E9%A7%85%E4%B8%80%E7%95%AA%E8%A1%97%E5%BA%97</description>
-      <ExtendedData>
-        <Data name="日文原名">
-          <value>築地寿司清 東京駅一番街店</value>
-        </Data>
-        <Data name="類型">
-          <value>food</value>
-        </Data>
-        <Data name="行程天數">
-          <value>Day 1（1/20 三）</value>
-        </Data>
-        <Data name="區域">
-          <value>東京車站・丸之內</value>
-        </Data>
-        <Data name="分類">
-          <value>晚餐選項</value>
-        </Data>
-        <Data name="備註">
-          <value>17:00–18:30 東京車站晚餐候選 (3)：老字號江戶前壽司。</value>
-        </Data>
-        <Data name="Google Maps 連結">
-          <value>https://www.google.com/maps/search/?api=1&amp;query=%E7%AF%89%E5%9C%B0%E5%AF%BF%E5%8F%B8%E6%B8%85+%E6%9D%B1%E4%BA%AC%E9%A7%85%E4%B8%80%E7%95%AA%E8%A1%97%E5%BA%97</value>
-        </Data>
-      </ExtendedData>
-      <Point>
-        <coordinates>139.768300,35.681500,0</coordinates>
-      </Point>
-    </Placemark>
-    <Placemark>
-      <name>🍽️ 矢場とん 東京站店</name>
-      <styleUrl>#style-d1</styleUrl>
-      <description>日文原名：矢場とん 東京駅グランルーフ店
-類型：food｜行程歸屬：Day 1（1/20 三）｜區域：東京車站・丸之內｜分類：晚餐選項
-標籤：🍽️ 東京車站晚餐
-說明：東京車站（名古屋味噌豬排）
-備註：17:00–18:30 東京車站晚餐候選 (4)：名古屋名物味噌炸豬排。
-Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E7%9F%A2%E5%A0%B4%E3%81%A8%E3%82%93+%E6%9D%B1%E4%BA%AC%E9%A7%85</description>
-      <ExtendedData>
-        <Data name="日文原名">
-          <value>矢場とん 東京駅グランルーフ店</value>
-        </Data>
-        <Data name="類型">
-          <value>food</value>
-        </Data>
-        <Data name="行程天數">
-          <value>Day 1（1/20 三）</value>
-        </Data>
-        <Data name="區域">
-          <value>東京車站・丸之內</value>
-        </Data>
-        <Data name="分類">
-          <value>晚餐選項</value>
-        </Data>
-        <Data name="備註">
-          <value>17:00–18:30 東京車站晚餐候選 (4)：名古屋名物味噌炸豬排。</value>
-        </Data>
-        <Data name="Google Maps 連結">
-          <value>https://www.google.com/maps/search/?api=1&amp;query=%E7%9F%A2%E5%A0%B4%E3%81%A8%E3%82%93+%E6%9D%B1%E4%BA%AC%E9%A7%85</value>
-        </Data>
-      </ExtendedData>
-      <Point>
-        <coordinates>139.768800,35.681000,0</coordinates>
-      </Point>
-    </Placemark>
-    <Placemark>
-      <name>🍽️ 根室花丸 KITTE 丸之內店</name>
-      <styleUrl>#style-d1</styleUrl>
-      <description>日文原名：回転寿司 根室花まる KITTE丸の内店
-類型：food｜行程歸屬：Day 1（1/20 三）｜區域：東京車站・丸之內｜分類：晚餐選項
-標籤：🍽️ 東京車站晚餐
-說明：KITTE 丸之內 5F（迴轉壽司）
-備註：17:00–18:30 東京車站晚餐候選 (5)：北海道超人氣迴轉壽司（建議提早抽整理券）。
-Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E6%A0%B9%E5%AE%A4%E8%8A%B1%E3%81%BE%E3%82%8B+KITTE%E4%B8%B8%E3%81%AE%E5%86%85%E5%BA%97</description>
-      <ExtendedData>
-        <Data name="日文原名">
-          <value>回転寿司 根室花まる KITTE丸の内店</value>
-        </Data>
-        <Data name="類型">
-          <value>food</value>
-        </Data>
-        <Data name="行程天數">
-          <value>Day 1（1/20 三）</value>
-        </Data>
-        <Data name="區域">
-          <value>東京車站・丸之內</value>
-        </Data>
-        <Data name="分類">
-          <value>晚餐選項</value>
-        </Data>
-        <Data name="備註">
-          <value>17:00–18:30 東京車站晚餐候選 (5)：北海道超人氣迴轉壽司（建議提早抽整理券）。</value>
-        </Data>
-        <Data name="Google Maps 連結">
-          <value>https://www.google.com/maps/search/?api=1&amp;query=%E6%A0%B9%E5%AE%A4%E8%8A%B1%E3%81%BE%E3%82%8B+KITTE%E4%B8%B8%E3%81%AE%E5%86%85%E5%BA%97</value>
-        </Data>
-      </ExtendedData>
-      <Point>
-        <coordinates>139.764600,35.679500,0</coordinates>
       </Point>
     </Placemark>
     <Placemark>
@@ -667,7 +496,7 @@ Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E6%B1%9F%E5%B
 類型：spot｜行程歸屬：Day 2（1/21 四）｜區域：江之島｜分類：展望台
 標籤：⭐ 冬季大推
 說明：冬季海風清澈有機會遠眺富士山
-備註：位於薩繆爾・科金花園內，登展望燈塔俯瞰湘南海岸與富士山，再步行至龍戀之鐘。
+備註：位於薩繆爾・科金花園內，登展望燈塔俯瞰湘南海岸與富士山，再步行至龍戀之鐘。🍡 園區山頂內即有「LONCAFE 江之島本店」（日本第一家法式吐司專賣店，推黑松露白醬／焦糖香蕉／蘋果派佐起司），可順道吃甜點休息。
 Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E6%B1%9F%E3%81%AE%E5%B3%B6%E3%82%B7%E3%83%BC%E3%82%AD%E3%83%A3%E3%83%B3%E3%83%89%E3%83%AB</description>
       <ExtendedData>
         <Data name="日文原名">
@@ -686,7 +515,7 @@ Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E6%B1%9F%E3%8
           <value>展望台</value>
         </Data>
         <Data name="備註">
-          <value>位於薩繆爾・科金花園內，登展望燈塔俯瞰湘南海岸與富士山，再步行至龍戀之鐘。</value>
+          <value>位於薩繆爾・科金花園內，登展望燈塔俯瞰湘南海岸與富士山，再步行至龍戀之鐘。🍡 園區山頂內即有「LONCAFE 江之島本店」（日本第一家法式吐司專賣店，推黑松露白醬／焦糖香蕉／蘋果派佐起司），可順道吃甜點休息。</value>
         </Data>
         <Data name="Google Maps 連結">
           <value>https://www.google.com/maps/search/?api=1&amp;query=%E6%B1%9F%E3%81%AE%E5%B3%B6%E3%82%B7%E3%83%BC%E3%82%AD%E3%83%A3%E3%83%B3%E3%83%89%E3%83%AB</value>
@@ -910,42 +739,6 @@ Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E6%B1%9F%E3%8
       </ExtendedData>
       <Point>
         <coordinates>139.482300,35.308100,0</coordinates>
-      </Point>
-    </Placemark>
-    <Placemark>
-      <name>🍽️ LONCAFE 江之島本店</name>
-      <styleUrl>#style-d2</styleUrl>
-      <description>日文原名：LONCAFE 江の島本店
-類型：food｜行程歸屬：Day 2（1/21 四）｜區域：江之島｜分類：甜點／小吃
-標籤：🍡 江之島山頂甜點
-說明：位於江之島山頂（科金花園內）
-備註：2003 年日本第一家法式吐司專賣店，外酥內嫩，推薦黑松露白醬、焦糖香蕉、蘋果派佐起司等 10 多種口味。
-Google Maps：https://www.google.com/maps/search/?api=1&amp;query=LONCAFE+%E6%B1%9F%E3%81%AE%E5%B3%B6%E6%9C%AC%E5%BA%97</description>
-      <ExtendedData>
-        <Data name="日文原名">
-          <value>LONCAFE 江の島本店</value>
-        </Data>
-        <Data name="類型">
-          <value>food</value>
-        </Data>
-        <Data name="行程天數">
-          <value>Day 2（1/21 四）</value>
-        </Data>
-        <Data name="區域">
-          <value>江之島</value>
-        </Data>
-        <Data name="分類">
-          <value>甜點／小吃</value>
-        </Data>
-        <Data name="備註">
-          <value>2003 年日本第一家法式吐司專賣店，外酥內嫩，推薦黑松露白醬、焦糖香蕉、蘋果派佐起司等 10 多種口味。</value>
-        </Data>
-        <Data name="Google Maps 連結">
-          <value>https://www.google.com/maps/search/?api=1&amp;query=LONCAFE+%E6%B1%9F%E3%81%AE%E5%B3%B6%E6%9C%AC%E5%BA%97</value>
-        </Data>
-      </ExtendedData>
-      <Point>
-        <coordinates>139.478700,35.299500,0</coordinates>
       </Point>
     </Placemark>
     <Placemark>
@@ -1674,8 +1467,8 @@ Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E3%83%80%E3%8
       <description>日文原名：アクアシティお台場
 類型：spot｜行程歸屬：Day 3（1/22 五）｜區域：台場｜分類：購物／餐飲
 標籤：⭐ 室內好逛
-說明：晚餐＆逛街主力（5F 拉麵／6F 壽司＆大阪燒）
-備註：5F「台場一丁目商店街」有札幌 MISONO（必吃豪華伊勢海老味噌拉麵）；6F 有「東京壽司街」與「鶴橋風月」大阪燒。19:00 搭百合海鷗號或臨海線直通埼京線返新宿。
+說明：17:00–18:30 晚餐主力（平城苑燒肉／龍蝦拉麵／壽司街）＋2F 鬆餅
+備註：🍡 甜點：2F「Eggs 'n Things」夏威夷火山鮮奶油鬆餅。🍽️ 17:00–18:30 晚餐首選：館內「平城苑」A5 和牛燒肉（可預訂）；另有 5F「台場一丁目商店街」札幌 MISONO（豪華伊勢海老味噌拉麵）、6F「東京壽司街」與「鶴橋風月」大阪燒。19:00 搭百合海鷗號或臨海線直通埼京線返新宿。
 Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E3%82%A2%E3%82%AF%E3%82%A2%E3%82%B7%E3%83%86%E3%82%A3%E3%81%8A%E5%8F%B0%E5%A0%B4</description>
       <ExtendedData>
         <Data name="日文原名">
@@ -1694,7 +1487,7 @@ Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E3%82%A2%E3%8
           <value>購物／餐飲</value>
         </Data>
         <Data name="備註">
-          <value>5F「台場一丁目商店街」有札幌 MISONO（必吃豪華伊勢海老味噌拉麵）；6F 有「東京壽司街」與「鶴橋風月」大阪燒。19:00 搭百合海鷗號或臨海線直通埼京線返新宿。</value>
+          <value>🍡 甜點：2F「Eggs 'n Things」夏威夷火山鮮奶油鬆餅。🍽️ 17:00–18:30 晚餐首選：館內「平城苑」A5 和牛燒肉（可預訂）；另有 5F「台場一丁目商店街」札幌 MISONO（豪華伊勢海老味噌拉麵）、6F「東京壽司街」與「鶴橋風月」大阪燒。19:00 搭百合海鷗號或臨海線直通埼京線返新宿。</value>
         </Data>
         <Data name="Google Maps 連結">
           <value>https://www.google.com/maps/search/?api=1&amp;query=%E3%82%A2%E3%82%AF%E3%82%A2%E3%82%B7%E3%83%86%E3%82%A3%E3%81%8A%E5%8F%B0%E5%A0%B4</value>
@@ -1738,78 +1531,6 @@ Google Maps：https://www.google.com/maps/search/?api=1&amp;query=bills+%E3%81%8
       </ExtendedData>
       <Point>
         <coordinates>139.775400,35.629000,0</coordinates>
-      </Point>
-    </Placemark>
-    <Placemark>
-      <name>🍽️ Eggs 'n Things 台場（AQUA CiTY 2F）</name>
-      <styleUrl>#style-d3</styleUrl>
-      <description>日文原名：Eggs 'n Things お台場店
-類型：food｜行程歸屬：Day 3（1/22 五）｜區域：台場｜分類：甜點／小吃
-標籤：🍡 台場甜點
-說明：AQUA CiTY 台場 2F
-備註：夏威夷風招牌火山鮮奶油鬆餅。
-Google Maps：https://www.google.com/maps/search/?api=1&amp;query=Eggs+%27n+Things+%E3%81%8A%E5%8F%B0%E5%A0%B4%E5%BA%97</description>
-      <ExtendedData>
-        <Data name="日文原名">
-          <value>Eggs 'n Things お台場店</value>
-        </Data>
-        <Data name="類型">
-          <value>food</value>
-        </Data>
-        <Data name="行程天數">
-          <value>Day 3（1/22 五）</value>
-        </Data>
-        <Data name="區域">
-          <value>台場</value>
-        </Data>
-        <Data name="分類">
-          <value>甜點／小吃</value>
-        </Data>
-        <Data name="備註">
-          <value>夏威夷風招牌火山鮮奶油鬆餅。</value>
-        </Data>
-        <Data name="Google Maps 連結">
-          <value>https://www.google.com/maps/search/?api=1&amp;query=Eggs+%27n+Things+%E3%81%8A%E5%8F%B0%E5%A0%B4%E5%BA%97</value>
-        </Data>
-      </ExtendedData>
-      <Point>
-        <coordinates>139.771700,35.627700,0</coordinates>
-      </Point>
-    </Placemark>
-    <Placemark>
-      <name>🍽️ 平城苑 台場（AQUA CiTY・可預訂）</name>
-      <styleUrl>#style-d3</styleUrl>
-      <description>日文原名：焼肉 平城苑 アクアシティお台場店
-類型：food｜行程歸屬：Day 3（1/22 五）｜區域：台場｜分類：晚餐選項
-標籤：🍽️ 台場晚餐
-說明：17:00–18:30 台場晚餐首選・可預訂
-備註：A5 和牛燒肉（可預訂）；若想換口味，同棟 5F 有札幌 MISONO 龍蝦拉麵、6F 有東京壽司街與鶴橋風月大阪燒。
-Google Maps：https://www.google.com/maps/search/?api=1&amp;query=%E5%B9%B3%E5%9F%8E%E8%8B%91+%E3%82%A2%E3%82%AF%E3%82%A2%E3%82%B7%E3%83%86%E3%82%A3%E3%81%8A%E5%8F%B0%E5%A0%B4</description>
-      <ExtendedData>
-        <Data name="日文原名">
-          <value>焼肉 平城苑 アクアシティお台場店</value>
-        </Data>
-        <Data name="類型">
-          <value>food</value>
-        </Data>
-        <Data name="行程天數">
-          <value>Day 3（1/22 五）</value>
-        </Data>
-        <Data name="區域">
-          <value>台場</value>
-        </Data>
-        <Data name="分類">
-          <value>晚餐選項</value>
-        </Data>
-        <Data name="備註">
-          <value>A5 和牛燒肉（可預訂）；若想換口味，同棟 5F 有札幌 MISONO 龍蝦拉麵、6F 有東京壽司街與鶴橋風月大阪燒。</value>
-        </Data>
-        <Data name="Google Maps 連結">
-          <value>https://www.google.com/maps/search/?api=1&amp;query=%E5%B9%B3%E5%9F%8E%E8%8B%91+%E3%82%A2%E3%82%AF%E3%82%A2%E3%82%B7%E3%83%86%E3%82%A3%E3%81%8A%E5%8F%B0%E5%A0%B4</value>
-        </Data>
-      </ExtendedData>
-      <Point>
-        <coordinates>139.771100,35.627400,0</coordinates>
       </Point>
     </Placemark>
   </Document>
